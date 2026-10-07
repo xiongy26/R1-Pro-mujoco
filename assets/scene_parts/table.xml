@@ -1,0 +1,16 @@
+<mujocoinclude model="home dining table">
+  <!-- 改造自本地资料库 object_table.xml：缩至家用 1.2m x 0.8m、桌面顶高 0.75m、
+       移除原相机（相机由主场景按契约命名提供）、纹理路径相对 meshdir=../assets -->
+  <asset>
+    <texture type="2d" name="light_wood" file="light_wood_v3.png" />
+    <material name="wood_table_mat" texture="light_wood" specular="0.5" shininess="0.5" rgba="0.5 0.5 0.5 1" />
+  </asset>
+
+  <worldbody>
+    <!-- 桌面近端 x=1.4，远端 x=2.6；机器人从 -x 侧接近（底座停靠 x≈1.0，离桌沿 0.4m） -->
+    <body name="front_object_table" pos="2.0 0 0">
+      <geom name="front_object_table" size="0.6 0.4 0.375" pos="0 0 0.375" type="box" material="wood_table_mat" />
+      <inertial pos="0 0 0" mass="1" diaginertia="0 0 0" />
+    </body>
+  </worldbody>
+</mujocoinclude>

@@ -1,0 +1,41 @@
+{
+ "target": [
+  0.47,
+  0.04,
+  0.802
+ ],
+ "results": [
+  {
+   "name": "deliver_j1_30",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.3,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.42,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   },
+   "grasp_site": [
+    0.47973499550402837,
+    0.04117817243539354,
+    0.7875788425448947
+   ],
+   "tip_dir": [
+    -0.12892719318655443,
+    0.9609916140866631,
+    0.24468938782085797
+   ],
+   "jaw_dir": [
+    -0.9651919976522758,
+    -0.06498471957624852,
+    -0.25334047029561824
+   ],
+   "dist_to_target_m": 0.017439266329060794
+  }
+ ]
+}

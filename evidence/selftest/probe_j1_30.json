@@ -1,0 +1,1 @@
+{"probes": [{"name": "deliver_j1_30", "joints": {"torso_joint1": 0.7, "torso_joint2": -1.4, "torso_joint3": -0.9, "torso_joint4": 0.99, "right_arm_joint1": -0.3, "right_arm_joint2": -1.1, "right_arm_joint3": 0.3, "right_arm_joint4": -1.42, "right_arm_joint5": -0.9, "right_arm_joint6": -0.5, "right_arm_joint7": 0.65}}]}

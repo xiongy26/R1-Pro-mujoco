@@ -1,0 +1,25 @@
+<mujocoinclude model="cup_fallback (mug_5 slot)">
+  <!-- R3 降级链末档（方案 8.R3 last resort）：自制圆柱杯，占用 body_obj_mug_5 契约名。
+       几何依据（修复轮 4）：夹爪最大开口 96.9mm，scale 0.11 杯宽 89.1mm 每侧间隙仅
+       3.9mm，无闭环下探的厘米级偏心必然犁撞杯口沿（自证 scripts/selftest_path_clearance.py
+       实测 0mm）；scale 0.10 亦仅 7.9mm<8mm。圆柱杯半径 25mm -> 每侧 23.4mm，
+       偏心容差 ±15mm，与 trim(8mm 门)+descend 漂移(约 5mm) 全链兼容。
+       body 原点即杯底中心（bottom_site z=0），静态读数=桌面高，A5 判据口径最简。 -->
+  <asset>
+    <material name="m_cup_fallback" rgba="0.25 0.45 0.75 1" specular="0.5" shininess="0.5" />
+  </asset>
+
+  <worldbody>
+    <body name="body_obj_mug_5" pos="1.62 0.05 0.75">
+      <freejoint />
+      <geom name="cup_fallback_vis" type="cylinder" size="0.025 0.045" pos="0 0 0.045"
+            material="m_cup_fallback" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom name="cup_fallback_col" type="cylinder" size="0.025 0.045" pos="0 0 0.045"
+            group="3" rgba="0.8 0.8 0.8 0" density="900" friction="0.9 0.005 0.0001"
+            solimp="0.998 0.998 0.001" solref="0.001 1" />
+      <site name="bottom_site_mug_5" size="0.005" pos="0 0 0" rgba="0 0 0 0" />
+      <site name="top_site_mug_5" size="0.005" pos="0 0 0.09" rgba="0 0 0 0" />
+      <site name="horizontal_radius_site_mug_5" size="0.005" pos="0.025 0 0.045" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujocoinclude>

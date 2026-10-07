@@ -1,0 +1,100 @@
+{
+ "probes": [
+  {
+   "name": "r01_j2_165_j4_150_j7_093",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.65,
+    "right_arm_joint3": 1.8708,
+    "right_arm_joint4": -1.5,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.7,
+    "right_arm_joint7": 0.93
+   }
+  },
+  {
+   "name": "r02_j2_165_j4_150_j7_043m",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.65,
+    "right_arm_joint3": 1.8708,
+    "right_arm_joint4": -1.5,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.7,
+    "right_arm_joint7": -0.43
+   }
+  },
+  {
+   "name": "r03_j2_185_j4_150_j7_093",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.85,
+    "right_arm_joint3": 1.8708,
+    "right_arm_joint4": -1.5,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.7,
+    "right_arm_joint7": 0.93
+   }
+  },
+  {
+   "name": "r04_j2_165_j4_160_j7_093",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.65,
+    "right_arm_joint3": 1.8708,
+    "right_arm_joint4": -1.6,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.7,
+    "right_arm_joint7": 0.93
+   }
+  },
+  {
+   "name": "r05_j2_175_j4_156_j7_093",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.75,
+    "right_arm_joint3": 1.8708,
+    "right_arm_joint4": -1.56,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.7,
+    "right_arm_joint7": 0.93
+   }
+  },
+  {
+   "name": "r06_j1_20_j2_175_j4_156_j7_093",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.2,
+    "right_arm_joint2": -1.75,
+    "right_arm_joint3": 1.8708,
+    "right_arm_joint4": -1.56,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.7,
+    "right_arm_joint7": 0.93
+   }
+  }
+ ]
+}

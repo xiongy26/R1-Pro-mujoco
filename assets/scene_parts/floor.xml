@@ -1,0 +1,14 @@
+<mujocoinclude model="floor and sky">
+  <!-- 改造自本地资料库 floor_isaac_style.xml：改 mujocoinclude 根、
+       资产路径相对主 XML 的 meshdir=../assets、visual 设置移交主 XML -->
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.9 0.9 0.9" rgb2="0.8 0.8 0.8" markrgb="0.8 0.8 0.8" width="1000" height="1000" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="1 1" reflectance="0.1" />
+  </asset>
+
+  <worldbody>
+    <light pos="1 -1 1.5" dir="-1 1 -1" diffuse="0.5 0.5 0.5" directional="true" />
+    <geom name="floor" group="1" size="0 0 0.05" type="plane" material="groundplane" />
+  </worldbody>
+</mujocoinclude>

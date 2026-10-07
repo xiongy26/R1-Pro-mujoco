@@ -1,0 +1,132 @@
+{
+ "probes": [
+  {
+   "name": "t01_j2_135_j4_156",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.35,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.56,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  },
+  {
+   "name": "t02_j2_135_j4_162",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.35,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.62,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  },
+  {
+   "name": "t03_j2_145_j4_156",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.45,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.56,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  },
+  {
+   "name": "t04_j2_145_j4_162",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.45,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.62,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  },
+  {
+   "name": "t05_j2_155_j4_156",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.55,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.56,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  },
+  {
+   "name": "t06_j2_155_j4_162",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.55,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.62,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  },
+  {
+   "name": "t07_j2_145_j4_168",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.45,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.68,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  },
+  {
+   "name": "t08_j2_155_j4_168",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.55,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.68,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.65
+   }
+  }
+ ]
+}

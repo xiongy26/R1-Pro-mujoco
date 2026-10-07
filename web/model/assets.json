@@ -1,0 +1,274 @@
+[
+  {
+    "vfs": "assets/r1_pro/meshes/base_link.obj",
+    "url": "/assets/r1_pro/meshes/base_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/base_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/base_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/steer_motor_link1.obj",
+    "url": "/assets/r1_pro/meshes/steer_motor_link1.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/steer_motor_link1_collision.STL",
+    "url": "/assets/r1_pro/meshes/steer_motor_link1_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/wheel_motor_link1.obj",
+    "url": "/assets/r1_pro/meshes/wheel_motor_link1.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/wheel_motor_link1_collision.STL",
+    "url": "/assets/r1_pro/meshes/wheel_motor_link1_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/steer_motor_link2.obj",
+    "url": "/assets/r1_pro/meshes/steer_motor_link2.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/steer_motor_link2_collision.STL",
+    "url": "/assets/r1_pro/meshes/steer_motor_link2_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/wheel_motor_link2.obj",
+    "url": "/assets/r1_pro/meshes/wheel_motor_link2.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/wheel_motor_link2_collision.STL",
+    "url": "/assets/r1_pro/meshes/wheel_motor_link2_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/steer_motor_link3.obj",
+    "url": "/assets/r1_pro/meshes/steer_motor_link3.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/steer_motor_link3_collision.STL",
+    "url": "/assets/r1_pro/meshes/steer_motor_link3_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/wheel_motor_link3.obj",
+    "url": "/assets/r1_pro/meshes/wheel_motor_link3.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/wheel_motor_link3_collision.STL",
+    "url": "/assets/r1_pro/meshes/wheel_motor_link3_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link1.obj",
+    "url": "/assets/r1_pro/meshes/torso_link1.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link1_collision.STL",
+    "url": "/assets/r1_pro/meshes/torso_link1_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link2.obj",
+    "url": "/assets/r1_pro/meshes/torso_link2.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link2_collision.STL",
+    "url": "/assets/r1_pro/meshes/torso_link2_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link3.obj",
+    "url": "/assets/r1_pro/meshes/torso_link3.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link3_collision.STL",
+    "url": "/assets/r1_pro/meshes/torso_link3_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link4.obj",
+    "url": "/assets/r1_pro/meshes/torso_link4.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/torso_link4_collision.STL",
+    "url": "/assets/r1_pro/meshes/torso_link4_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/zed_link.obj",
+    "url": "/assets/r1_pro/meshes/zed_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/zed_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/zed_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_base_link.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_base_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_base_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_base_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link1.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_link1.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link1_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_link1_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link2.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_link2.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link2_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_link2_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link3.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_link3.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link3_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_link3_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link4.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_link4.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link4_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_link4_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link5.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_link5.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link5_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_link5_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link6.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_link6.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link6_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_link6_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link7.obj",
+    "url": "/assets/r1_pro/meshes/left_arm_link7.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_arm_link7_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_arm_link7_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_gripper_link.obj",
+    "url": "/assets/r1_pro/meshes/left_gripper_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_gripper_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_gripper_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_realsense_link.obj",
+    "url": "/assets/r1_pro/meshes/left_realsense_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_realsense_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/left_realsense_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_gripper_finger_link1.obj",
+    "url": "/assets/r1_pro/meshes/left_gripper_finger_link1.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/left_gripper_finger_link2.obj",
+    "url": "/assets/r1_pro/meshes/left_gripper_finger_link2.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_base_link.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_base_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_base_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_base_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link1.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_link1.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link1_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_link1_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link2.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_link2.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link2_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_link2_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link3.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_link3.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link3_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_link3_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link4.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_link4.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link4_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_link4_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link5.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_link5.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link5_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_link5_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link6.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_link6.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link6_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_link6_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link7.obj",
+    "url": "/assets/r1_pro/meshes/right_arm_link7.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_arm_link7_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_arm_link7_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_gripper_link.obj",
+    "url": "/assets/r1_pro/meshes/right_gripper_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_gripper_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_gripper_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_realsense_link.obj",
+    "url": "/assets/r1_pro/meshes/right_realsense_link.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_realsense_link_collision.STL",
+    "url": "/assets/r1_pro/meshes/right_realsense_link_collision.STL"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_gripper_finger_link1.obj",
+    "url": "/assets/r1_pro/meshes/right_gripper_finger_link1.obj"
+  },
+  {
+    "vfs": "assets/r1_pro/meshes/right_gripper_finger_link2.obj",
+    "url": "/assets/r1_pro/meshes/right_gripper_finger_link2.obj"
+  }
+]

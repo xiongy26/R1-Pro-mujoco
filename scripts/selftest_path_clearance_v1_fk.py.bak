@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""路径级接近间隙自证（Q4）：对 REACH 两段式接近路径逐点 FK，核查指垫与杯
+AABB 的最小 3D 间隙 >= 8mm，直到最终抓取位点（xy 残差 <= 2cm）。
+
+路径：home --swing(五次多项式)--> ARM_SWING --descend--> ARM_PREGRASP，
+关节空间采样 12 + 10 = 22 点（含端点与中点）。自证输出写
+evidence/selftest/path_clearance.json（Q4 纪律：不混官方取证目录）。
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from r1pro_demo.render import import_mujoco_with_fallback  # noqa: E402
+
+mujoco = import_mujoco_with_fallback()  # noqa: E402
+
+from r1pro_demo.build_model import build, NamedModel  # noqa: E402
+from r1pro_demo import waypoints as W  # noqa: E402
+
+FINGER_HALF_OPEN = 0.0484   # OPEN 开口 96.9mm 之半（沿 jaw 方向的指垫偏移）
+CLEARANCE_MIN = 0.008       # 路径间隙下限 8mm
+N_SWING, N_DESCEND = 12, 10
+
+
+def quintic(tau: float) -> float:
+    tau = min(max(tau, 0.0), 1.0)
+    return tau * tau * tau * (10.0 - 15.0 * tau + 6.0 * tau * tau)
+
+
+def body_subtree_aabb(model, data, body_name: str):
+    """body 子树全部 geom 的世界 AABB 并集（保守：half 取 |R| 变换）。"""
+    bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, body_name)
+    subtree = {bid}
+    frontier = [bid]
+    while frontier:
+        parent = frontier.pop()
+        for child in range(model.nbody):
+            if model.body_parentid[child] == parent and child not in subtree:
+                subtree.add(child)
+                frontier.append(child)
+    lo = np.full(3, 1e9)
+    hi = np.full(3, -1e9)
+    for g in range(model.ngeom):
+        if model.geom_bodyid[g] not in subtree:
+            continue
+        R = data.geom_xmat[g].reshape(3, 3)
+        # geom_aabb center 相对 body frame（cylinder 等带 geom pos 的解析体实测口径），
+        # 需扣除 geom 局部 pos 再到世界系
+        center = data.geom_xpos[g] + R @ (model.geom_aabb[g, :3] - model.geom_pos[g])
+        half = np.abs(R) @ model.geom_aabb[g, 3:]
+        lo = np.minimum(lo, center - half)
+        hi = np.maximum(hi, center + half)
+    return lo, hi
+
+
+def point_aabb_distance(p: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> float:
+    d = np.maximum(np.maximum(lo - p, p - hi), 0.0)
+    return float(np.linalg.norm(d))
+
+
+def main() -> int:
+    model = build(PROJECT_ROOT / "models" / "home_scene.xml")
+    named = NamedModel(model)
+    data = mujoco.MjData(model)
+    mujoco.mj_resetDataKeyframe(model, data, 0)
+    # 底座置于 BASE_PREGRASP：site 世界坐标与杯世界 AABB 同系（否则 FK 口径错 1m 级）
+    for jname, val in zip(("base_slide_x", "base_slide_y", "base_hinge_z"), W.BASE_PREGRASP):
+        data.qpos[named.joint_qpos_adr(jname)] = val
+
+    # 静态杯（路径设计阶段杯未被扰动，用初始位姿 AABB）
+    mujoco.mj_forward(model, data)
+    cup_lo, cup_hi = body_subtree_aabb(model, data, "body_obj_mug_5")
+    cup_center_xy = (cup_lo[:2] + cup_hi[:2]) / 2.0
+
+    # 关节插值段定义
+    home_joints = dict(W.HOME_JOINTS)
+    swing_joints = {k: home_joints.get(k, 0.0) for k in W.ARM_SWING}
+    swing_joints.update(W.ARM_SWING)
+    pre_joints = {k: swing_joints.get(k, home_joints.get(k, 0.0)) for k in W.ARM_PREGRASP}
+    pre_joints.update(W.ARM_PREGRASP)
+    # 指关节在 swing 段张开（与运行一致）
+    open_joints = {k: home_joints.get(k, 0.0) for k in W.GRIPPER_OPEN}
+    open_joints.update(W.GRIPPER_OPEN)
+    swing_all = {**swing_joints, **open_joints}
+
+    segments = [("home->swing", home_joints, swing_all, N_SWING),
+                ("swing->pregrasp", swing_all, pre_joints, N_DESCEND)]
+    joint_names = sorted(set(home_joints) | set(swing_all) | set(pre_joints))
+    qadr = {j: named.joint_qpos_adr(j) for j in joint_names}
+
+    samples = []
+    all_ok = True
+    path_min = float("inf")
+    for seg_name, q0, q1, n in segments:
+        for i in range(n + 1):
+            if seg_name == "home->swing" and i == 0:
+                continue  # home 点与上一段末尾重复
+            tau = i / n
+            s = quintic(tau)
+            for j in joint_names:
+                data.qpos[qadr[j]] = q0.get(j, 0.0) + (q1.get(j, 0.0) - q0.get(j, 0.0)) * s
+            mujoco.mj_forward(model, data)
+            sid = named.site_id("grasp_site")
+            site = data.site_xpos[sid].copy()
+            jaw = data.site_xmat[sid].reshape(3, 3)[:, 1]
+            pad_a = site + jaw * FINGER_HALF_OPEN
+            pad_b = site - jaw * FINGER_HALF_OPEN
+            d_a = point_aabb_distance(pad_a, cup_lo, cup_hi)
+            d_b = point_aabb_distance(pad_b, cup_lo, cup_hi)
+            d_min = min(d_a, d_b)
+            path_min = min(path_min, d_min)
+            ok = d_min >= CLEARANCE_MIN
+            all_ok = all_ok and ok
+            samples.append({
+                "segment": seg_name, "tau": round(tau, 3),
+                "site": [round(float(v), 4) for v in site],
+                "pad_min_clearance_mm": round(d_min * 1000, 2),
+                "ok": ok,
+            })
+
+    # 终点（抓取位点）xy 残差门
+    mujoco.mj_resetDataKeyframe(model, data, 0)
+    for jname, val in zip(("base_slide_x", "base_slide_y", "base_hinge_z"), W.BASE_PREGRASP):
+        data.qpos[named.joint_qpos_adr(jname)] = val
+    for j in pre_joints:
+        data.qpos[qadr[j]] = pre_joints[j]
+    mujoco.mj_forward(model, data)
+    site = data.site_xpos[named.site_id("grasp_site")].copy()
+    xy_res = float(np.linalg.norm(site[:2] - cup_center_xy))
+    end_ok = xy_res <= 0.02
+    all_ok = all_ok and end_ok
+
+    result = {
+        "clearance_rule": "指垫(site±jaw*0.0484) 到杯 AABB 最小 3D 间隙 >= 8mm（全程 22 采样点）",
+        "cup_aabb_lo": [round(float(v), 4) for v in cup_lo],
+        "cup_aabb_hi": [round(float(v), 4) for v in cup_hi],
+        "path_min_clearance_mm": round(path_min * 1000, 2),
+        "end_site": [round(float(v), 4) for v in site],
+        "end_xy_residual_mm": round(xy_res * 1000, 2),
+        "end_xy_ok": end_ok,
+        "all_ok": all_ok,
+        "samples": samples,
+    }
+    out_dir = PROJECT_ROOT / "evidence" / "selftest"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "path_clearance.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    print(f"[selftest] 路径最小间隙 = {path_min * 1000:.1f} mm（要求 >= 8mm）")
+    worst = min(samples, key=lambda s: s["pad_min_clearance_mm"])
+    print(f"[selftest] 最差点: {worst['segment']} tau={worst['tau']} "
+          f"{worst['pad_min_clearance_mm']}mm @ site={worst['site']}")
+    print(f"[selftest] 终点 site={result['end_site']} xy 残差 {result['end_xy_residual_mm']}mm（要求 <= 20mm）")
+    print(f"[selftest] 结果: {'PASS' if all_ok else 'FAIL'}（明细: {out_dir / 'path_clearance.json'}）")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,393 @@
+{
+ "target": [
+  1.62,
+  0.05,
+  0.8
+ ],
+ "results": [
+  {
+   "name": "p01_base",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.2,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.5272133869446404,
+    0.023286329028241712,
+    0.7815196718392645
+   ],
+   "tip_dir": [
+    -0.08336355719083194,
+    0.9816981958587645,
+    0.17122841347199858
+   ],
+   "jaw_dir": [
+    -0.9586679542358755,
+    -0.032097249188566934,
+    -0.2827110187377356
+   ],
+   "dist_to_target_m": 1.0932692826649435
+  },
+  {
+   "name": "p02_j4_126",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.26,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.5166250086668668,
+    0.03126376343042992,
+    0.790842365135852
+   ],
+   "tip_dir": [
+    -0.13435680703961328,
+    0.9707964829082885,
+    0.1987522004281133
+   ],
+   "jaw_dir": [
+    -0.9511349011613102,
+    -0.07006886621987915,
+    -0.30072039135968986
+   ],
+   "dist_to_target_m": 1.1035720548910652
+  },
+  {
+   "name": "p03_j4_130",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.5092681713914996,
+    0.036132111039267216,
+    0.7970822339244413
+   ],
+   "tip_dir": [
+    -0.16827986367151282,
+    0.9616906349460768,
+    0.21640935779145093
+   ],
+   "jaw_dir": [
+    -0.9449139665760976,
+    -0.09484782163196342,
+    -0.3132754163688815
+   ],
+   "dist_to_target_m": 1.1108222300562236
+  },
+  {
+   "name": "p04_j4_134",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.5016866754181333,
+    0.04063133419102537,
+    0.8033302524481037
+   ],
+   "tip_dir": [
+    -0.20208163418974356,
+    0.951131008568144,
+    0.23347980140334912
+   ],
+   "jaw_dir": [
+    -0.9377453002677869,
+    -0.11915206196613018,
+    -0.3262461309424177
+   ],
+   "dist_to_target_m": 1.1183575253101112
+  },
+  {
+   "name": "p05_j4_138",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.38,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.49389264952302575,
+    0.04475423508844449,
+    0.8095764252100411
+   ],
+   "tip_dir": [
+    -0.2357080429721356,
+    0.9391344969240949,
+    0.24993622219552925
+   ],
+   "jaw_dir": [
+    -0.9296403705732375,
+    -0.14294270562247266,
+    -0.3396117847039186
+   ],
+   "dist_to_target_m": 1.1261602864457536
+  },
+  {
+   "name": "p06_j4_130_j1_35",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.5033286818886752,
+    0.03184670520685656,
+    0.7819387164007913
+   ],
+   "tip_dir": [
+    -0.17083643698922024,
+    0.9684350576803746,
+    0.18151708143432965
+   ],
+   "jaw_dir": [
+    -0.9522229198657598,
+    -0.114942586232639,
+    -0.28294825101505555
+   ],
+   "dist_to_target_m": 1.1169648986291296
+  },
+  {
+   "name": "p07_j4_130_j1_30",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.3,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.49701690746880406,
+    0.026897208260693854,
+    0.7671524949313182
+   ],
+   "tip_dir": [
+    -0.1744026550052149,
+    0.9737209558828055,
+    0.14646232963396155
+   ],
+   "jaw_dir": [
+    -0.9585242649055066,
+    -0.13383098313204567,
+    -0.2516356523652159
+   ],
+   "dist_to_target_m": 1.12370090490589
+  },
+  {
+   "name": "p08_j4_134_j1_35",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.49588070023770564,
+    0.03653989680296656,
+    0.7882046040158494
+   ],
+   "tip_dir": [
+    -0.20406551348804358,
+    0.9583240479249724,
+    0.1999307014281591
+   ],
+   "jaw_dir": [
+    -0.945195279441387,
+    -0.13970275721796693,
+    -0.2951084941973295
+   ],
+   "dist_to_target_m": 1.124261760375478
+  },
+  {
+   "name": "p09_j4_130_j2_116",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.16,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.5188822465351844,
+    0.023975795264723654,
+    0.8107889727971266
+   ],
+   "tip_dir": [
+    -0.16102407009917952,
+    0.9712064643076888,
+    0.17558260886446686
+   ],
+   "jaw_dir": [
+    -0.931071705766616,
+    -0.09047192686800487,
+    -0.35344067277215596
+   ],
+   "dist_to_target_m": 1.1014780833777509
+  },
+  {
+   "name": "p10_j4_134_j2_116",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.16,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.5111026829162293,
+    0.02881055794850243,
+    0.8165216236085475
+   ],
+   "tip_dir": [
+    -0.1957546965894036,
+    0.9617906622900222,
+    0.1914126973189359
+   ],
+   "jaw_dir": [
+    -0.9237457345914553,
+    -0.1153240391642224,
+    -0.365231685119105
+   ],
+   "dist_to_target_m": 1.1092227983307508
+  },
+  {
+   "name": "p11_mix",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.16,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.505757112490855,
+    0.025344021542369574,
+    0.8016028531338338
+   ],
+   "tip_dir": [
+    -0.19898210553890378,
+    0.967295876116033,
+    0.15730483058133038
+   ],
+   "jaw_dir": [
+    -0.9322978643710284,
+    -0.13737066813164955,
+    -0.33458928797300735
+   ],
+   "dist_to_target_m": 1.1145168005806774
+  },
+  {
+   "name": "p12_j4_142_j1_35",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.42,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   },
+   "grasp_site": [
+    0.4803695139896442,
+    0.044786233630667555,
+    0.8007844904155959
+   ],
+   "tip_dir": [
+    -0.2699569083520681,
+    0.9337420754900225,
+    0.235051066988809
+   ],
+   "jaw_dir": [
+    -0.9283910233836031,
+    -0.1876717668598868,
+    -0.32073262326185925
+   ],
+   "dist_to_target_m": 1.1396426823479218
+  }
+ ]
+}

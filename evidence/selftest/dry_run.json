@@ -1,0 +1,46 @@
+{
+ "method": "执行器干跑：真实 JointWaypointExecutor + 伺服动力学（R1 口径）",
+ "checks": {
+  "zero_contact": false,
+  "cup_shift_mm": 34.55,
+  "base_err_mm": 5.43,
+  "end_xy_residual_mm": 64.94,
+  "end_z_off_mm": 8.93,
+  "first_contact_t": 4.351999999999743
+ },
+ "end_site": [
+  1.6225,
+  0.0261,
+  0.7969
+ ],
+ "timeline": [
+  {
+   "t": 1.898,
+   "event": "lift_done",
+   "site": [
+    1.3766,
+    -0.3617,
+    0.9771
+   ]
+  },
+  {
+   "t": 5.346,
+   "event": "swing_done",
+   "site": [
+    1.6221,
+    -0.002,
+    0.8886
+   ]
+  },
+  {
+   "t": 9.848,
+   "event": "descend_done",
+   "site": [
+    1.621,
+    0.0159,
+    0.7969
+   ]
+  }
+ ],
+ "pass": false
+}

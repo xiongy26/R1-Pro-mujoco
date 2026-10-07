@@ -1,0 +1,58 @@
+<mujoco model="galaxea_r1_pro_home_scene">
+  <!-- 星海图 R1 Pro 家庭场景主 XML（方案 4.2 / 6.5）。
+       所有资产路径相对本文件目录：meshdir=../assets，angle=radian。
+       include 均置于顶层（照抄 example_scene_xarm7.xml 的组装模式）。 -->
+  <compiler angle="radian" meshdir="../assets"/>
+  <size memory="500M"/>
+  <option timestep="0.002" integrator="implicitfast" solver="Newton" iterations="50" ls_iterations="10" gravity="0 0 -9.81"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <include file="../assets/scene_parts/floor.xml"/>
+  <include file="../assets/scene_parts/table.xml"/>
+  <include file="../assets/scene_parts/furniture/sofa.xml"/>
+  <include file="../assets/scene_parts/furniture/cabinet.xml"/>
+  <include file="../assets/scene_parts/furniture/lamp.xml"/>
+  <include file="../assets/objects/mug_5/cup_fallback.xml"/>
+  <include file="../assets/objects/mug_6/model_new.xml"/>
+  <include file="../assets/r1_pro/r1_pro_robot.xml"/>
+
+  <worldbody>
+    <light pos="3 2 3" dir="-1 -1 -1" diffuse="0.35 0.35 0.35" directional="true"/>
+
+    <!-- 取证相机（方案 5.3 命名契约）：targetbody 模式锚定静态桌体，pos 为相对偏移 -->
+    <camera name="cam_top" mode="targetbody" target="front_object_table" pos="0 0 5.2" fovy="60"/>
+    <camera name="cam_front" mode="targetbody" target="front_object_table" pos="-2.0 0 0.9" fovy="60"/>
+    <camera name="cam_side" mode="targetbody" target="front_object_table" pos="1.6 -2.6 0.75" fovy="60"/>
+
+    <!-- 目标放置点：可视化圆环 + site（方案 5.3）；放置位 = 杯横移 28cm（近端右侧） -->
+    <body name="target_marker" pos="1.62 0.33 0.751">
+      <geom name="target_ring" type="cylinder" size="0.06 0.002" pos="0 0 0.002" rgba="0.2 0.9 0.3 0.4" contype="0" conaffinity="0"/>
+      <site name="target_place_site" size="0.012" rgba="0.1 0.8 0.2 0.9"/>
+    </body>
+  </worldbody>
+
+  <!-- home 关键帧：qpos 布局 = [mug5 freejoint 0-6] + [mug6 freejoint 7-13]
+       + [底座3(x,y,yaw) + 躯干4 + 左臂7 + 左指2 + 右臂7 + 右指2 (14-38)]；
+       ctrl 仅 25 维（执行器全在机器人上，顺序 = 22 个 act_<joint> 在前、3 个 act_base_* 在后）。 -->
+  <keyframe>
+    <key name="home"
+         qpos="1.62 0.05 0.75 1 0 0 0
+               2.35 -0.28 0.793 1 0 0 0
+               0 0 0
+               0.7 -1.4 -0.9 0.0
+               -0.4 1.3 -0.7 -1.57 1.3 -0.4 -0.8
+               0.02 0.02
+               -0.4 -1.3 0.7 -1.57 -1.3 -0.4 0.8
+               0.02 0.02"
+         ctrl="0.7 -1.4 -0.9 0.0
+               -0.4 1.3 -0.7 -1.57 1.3 -0.4 -0.8
+               0.02 0.02
+               -0.4 -1.3 0.7 -1.57 -1.3 -0.4 0.8
+               0.02 0.02
+               0 0 0"/>
+  </keyframe>
+</mujoco>

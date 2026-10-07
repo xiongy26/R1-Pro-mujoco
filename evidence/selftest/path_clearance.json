@@ -1,0 +1,277 @@
+{
+ "clearance_rule": "指垫(site±jaw*0.0484) 到杯 AABB 最小 3D 间隙 >= 8mm（全程 22 采样点）",
+ "cup_aabb_lo": [
+  1.595,
+  0.025,
+  0.758
+ ],
+ "cup_aabb_hi": [
+  1.645,
+  0.075,
+  0.848
+ ],
+ "path_min_clearance_mm": 11.81,
+ "end_site": [
+  1.6297,
+  0.0512,
+  0.7876
+ ],
+ "end_xy_residual_mm": 9.81,
+ "end_xy_ok": true,
+ "all_ok": true,
+ "samples": [
+  {
+   "segment": "home->swing",
+   "tau": 0.083,
+   "site": [
+    1.4216,
+    -0.3673,
+    0.8269
+   ],
+   "pad_min_clearance_mm": 423.55,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.167,
+   "site": [
+    1.4328,
+    -0.3578,
+    0.8401
+   ],
+   "pad_min_clearance_mm": 411.56,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.25,
+   "site": [
+    1.4565,
+    -0.3355,
+    0.8692
+   ],
+   "pad_min_clearance_mm": 385.01,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.333,
+   "site": [
+    1.4892,
+    -0.2978,
+    0.9139
+   ],
+   "pad_min_clearance_mm": 346.6,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.417,
+   "site": [
+    1.5236,
+    -0.2453,
+    0.9694
+   ],
+   "pad_min_clearance_mm": 304.59,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.5,
+   "site": [
+    1.5516,
+    -0.1823,
+    1.0283
+   ],
+   "pad_min_clearance_mm": 270.88,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.583,
+   "site": [
+    1.5684,
+    -0.1163,
+    1.0829
+   ],
+   "pad_min_clearance_mm": 255.77,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.667,
+   "site": [
+    1.574,
+    -0.0561,
+    1.1274
+   ],
+   "pad_min_clearance_mm": 260.1,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.75,
+   "site": [
+    1.5721,
+    -0.0091,
+    1.1588
+   ],
+   "pad_min_clearance_mm": 274.39,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.833,
+   "site": [
+    1.5681,
+    0.0208,
+    1.1774
+   ],
+   "pad_min_clearance_mm": 287.77,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 0.917,
+   "site": [
+    1.5656,
+    0.034,
+    1.1853
+   ],
+   "pad_min_clearance_mm": 294.65,
+   "ok": true
+  },
+  {
+   "segment": "home->swing",
+   "tau": 1.0,
+   "site": [
+    1.5651,
+    0.0363,
+    1.1866
+   ],
+   "pad_min_clearance_mm": 295.84,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.0,
+   "site": [
+    1.5651,
+    0.0363,
+    1.1866
+   ],
+   "pad_min_clearance_mm": 295.84,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.1,
+   "site": [
+    1.5661,
+    0.0365,
+    1.1846
+   ],
+   "pad_min_clearance_mm": 293.87,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.2,
+   "site": [
+    1.5716,
+    0.0378,
+    1.1724
+   ],
+   "pad_min_clearance_mm": 282.13,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.3,
+   "site": [
+    1.5824,
+    0.0404,
+    1.1438
+   ],
+   "pad_min_clearance_mm": 254.95,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.4,
+   "site": [
+    1.5965,
+    0.0436,
+    1.0952
+   ],
+   "pad_min_clearance_mm": 209.58,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.5,
+   "site": [
+    1.6102,
+    0.0467,
+    1.0276
+   ],
+   "pad_min_clearance_mm": 147.33,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.6,
+   "site": [
+    1.6206,
+    0.049,
+    0.949
+   ],
+   "pad_min_clearance_mm": 75.85,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.7,
+   "site": [
+    1.6266,
+    0.0503,
+    0.8743
+   ],
+   "pad_min_clearance_mm": 13.82,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.8,
+   "site": [
+    1.629,
+    0.0509,
+    0.8193
+   ],
+   "pad_min_clearance_mm": 11.81,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 0.9,
+   "site": [
+    1.6297,
+    0.0511,
+    0.7923
+   ],
+   "pad_min_clearance_mm": 11.94,
+   "ok": true
+  },
+  {
+   "segment": "swing->pregrasp",
+   "tau": 1.0,
+   "site": [
+    1.6297,
+    0.0512,
+    0.7876
+   ],
+   "pad_min_clearance_mm": 11.98,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+<mujoco model="r1_pro_robot_only">
+  <!-- 单机器人校验场景（T1：verify_assets.py 默认加载项） -->
+  <compiler angle="radian" meshdir="../assets"/>
+  <size memory="500M"/>
+  <option timestep="0.002" integrator="implicitfast" solver="Newton" iterations="50" ls_iterations="10" gravity="0 0 -9.81"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <include file="../assets/r1_pro/r1_pro_robot.xml"/>
+
+  <worldbody>
+    <light pos="1 -1 2" dir="-1 1 -1" diffuse="0.6 0.6 0.6" directional="true"/>
+    <light pos="-2 2 2" dir="1 -1 -1" diffuse="0.3 0.3 0.3" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" rgba="0.85 0.85 0.85 1"/>
+    <camera name="cam_closeup" mode="fixed" target="torso_link1" pos="2.0 0 0.9" fovy="50"/>
+  </worldbody>
+
+  <!-- 与 home_scene.xml 的 home 关键帧保持一致（底座为原点） -->
+  <keyframe>
+    <key name="home"
+         qpos="0 0 0
+               0.7 -1.4 -0.9 0.0
+               -0.4 1.3 -0.7 -1.57 1.3 -0.4 -0.8
+               0.02 0.02
+               -0.4 -1.3 0.7 -1.57 -1.3 -0.4 0.8
+               0.02 0.02"
+         ctrl="0.7 -1.4 -0.9 0.0
+               -0.4 1.3 -0.7 -1.57 1.3 -0.4 -0.8
+               0.02 0.02
+               -0.4 -1.3 0.7 -1.57 -1.3 -0.4 0.8
+               0.02 0.02
+               0 0 0"/>
+  </keyframe>
+</mujoco>

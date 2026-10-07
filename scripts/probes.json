@@ -1,0 +1,197 @@
+{
+ "_comment": "P4 修复轮3 FK 扫描：基型(j1=-0.4,j2=-1.10,j4=-1.20)出口 site 底座系落点 (0.527,0.023,0.782) 距杯心 5.96cm 导致指垫扫杯。目标：臂收回约 5.7cm 使落点≈(0.47,0.04,0.78)（=杯世界(1.62,0.05,0.78)-base(1.15,0.01,0)）。target 即底座系坐标（probe 在 base 原点复位）。",
+ "probes": [
+  {
+   "name": "p01_base",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.2,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p02_j4_126",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.26,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p03_j4_130",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p04_j4_134",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p05_j4_138",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.38,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p06_j4_130_j1_35",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p07_j4_130_j1_30",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.3,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p08_j4_134_j1_35",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p09_j4_130_j2_116",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.16,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.3,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p10_j4_134_j2_116",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.4,
+    "right_arm_joint2": -1.16,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p11_mix",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.16,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.34,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  },
+  {
+   "name": "p12_j4_142_j1_35",
+   "joints": {
+    "torso_joint1": 0.7,
+    "torso_joint2": -1.4,
+    "torso_joint3": -0.9,
+    "torso_joint4": 0.99,
+    "right_arm_joint1": -0.35,
+    "right_arm_joint2": -1.1,
+    "right_arm_joint3": 0.3,
+    "right_arm_joint4": -1.42,
+    "right_arm_joint5": -0.9,
+    "right_arm_joint6": -0.5,
+    "right_arm_joint7": 0.8
+   }
+  }
+ ]
+}

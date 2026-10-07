@@ -1,0 +1,4 @@
+# 本机 miniconda base 环境已实测可用的版本组合
+mujoco==3.14.0
+numpy>=2.0
+scipy>=1.15  # WASM 场景生成器的受限 IK 求解

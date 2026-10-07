@@ -1,0 +1,47 @@
+{
+ "success": false,
+ "failed_state": "FAILED",
+ "failure_reason": "swing gate: site-杯心 xy 4.7cm > 2cm",
+ "stage_timeline": [
+  {
+   "state": "INIT",
+   "t_enter": 0.0,
+   "t_exit": 0.5
+  },
+  {
+   "state": "NAVIGATE",
+   "t_enter": 0.5,
+   "t_exit": 6.504
+  },
+  {
+   "state": "ALIGN",
+   "t_enter": 6.504,
+   "t_exit": 8.55
+  },
+  {
+   "state": "REACH",
+   "t_enter": 8.55,
+   "t_exit": 12.55
+  },
+  {
+   "state": "FAILED",
+   "t_enter": 12.55,
+   "t_exit": 12.55
+  }
+ ],
+ "final_mug5_pos": [
+  1.6211,
+  0.0492,
+  0.7507
+ ],
+ "target_pos": [
+  1.62,
+  0.33,
+  0.751
+ ],
+ "checks": {},
+ "sim_time_s": 12.552,
+ "frames": 27,
+ "settled_steps": 0,
+ "wall_time_s": 7.59
+}
