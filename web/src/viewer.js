@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createLargePrinter} from './printer.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // 参数化圆角保留物理尺寸；渲染位姿始终来自 MuJoCo。
@@ -94,7 +95,9 @@ export function createViewer(container, sim) {
   const details = new Map();
   for (let i = 0; i < m.ngeom; i++) {
     if (m.geom_group[i] === 3 || m.geom_rgba[i * 4 + 3] === 0) continue;
-    const name = mjName('GEOM', i), s = m.geom_size.slice(i * 3, i * 3 + 3), t = m.geom_type[i];
+    const name = mjName('GEOM', i);
+    if (name.startsWith('printer_')) continue;
+    const s = m.geom_size.slice(i * 3, i * 3 + 3), t = m.geom_type[i];
     let g;
     if (t === 0) g = new THREE.PlaneGeometry(14, 14);
     else if (t === 2) g = sphere(s[0]);
@@ -203,11 +206,16 @@ export function createViewer(container, sim) {
   const shade = deco(new THREE.CylinderGeometry(.17, .25, .28, 32, 1, true), 0xe4d7b8, [-.32, 2.54, 1.47]); shade.rotation.x = Math.PI / 2; shade.material.side = THREE.DoubleSide;
   const lamp = new THREE.PointLight(0xffdba8, 1.0, 3.0, 2); lamp.position.set(-.32, 2.54, 1.40); scene.add(lamp);
 
+  const printerModel = createLargePrinter(scene);
+  const rackBody = sim.bodies.printed_shelf;
+  const routeLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x13cdd0})); scene.add(routeLine);
+  let routeVersion=-1;
   function preset(name) {
     const presets = {
       overview: [[5.7, -7.2, 5.5], [.05, .6, .62]],
       sweep: [[3.1, -3.4, 2.1], [.65, -.02, .50]],
-      table: [[3.5, -3.15, 2.55], [1.5, -.05, .90]],
+      table: [[3.7, -2.6, 3.0], [1.70, .50, .90]],
+      printer: [[-.1, -4.3, 2.7], [1.95, -1.90, 1.10]],
       sofa: [[.8, -2.6, 2.8], [-1.3, 1.65, .75]],
     };
     const p = presets[name] || presets.overview;
@@ -220,13 +228,26 @@ export function createViewer(container, sim) {
   new ResizeObserver(resize).observe(container); preset('overview');
   function render() {
     const d = sim.data;
+    const planning=sim.state.planning;
+    if(routeVersion!==planning.sensorSamples){routeVersion=planning.sensorSamples;routeLine.geometry.dispose();routeLine.geometry=new THREE.BufferGeometry().setFromPoints((planning.route??[]).map(p=>new THREE.Vector3(p[0],p[1],.025)));}
+    routeLine.visible=sim.state.running && planning.route?.length>1;
     for (let i = 0; i < meshes.length; i++) {
       const mesh = meshes[i]; if (!mesh) continue;
       const p = i * 3, q = i * 9, r = d.geom_xmat;
       matrix.set(r[q], r[q + 1], r[q + 2], d.geom_xpos[p], r[q + 3], r[q + 4], r[q + 5], d.geom_xpos[p + 1], r[q + 6], r[q + 7], r[q + 8], d.geom_xpos[p + 2], 0, 0, 0, 1);
       mesh.matrix.copy(matrix); mesh.matrixWorldNeedsUpdate = true;
     }
+    const printer = sim.state.printer;
+    const printing = printer.phase === '打印中';
+    // 逐层显露物理打印件；制造期间由仿真固定，冷却后释放自由刚体。
+    for (let i = 0; i < meshes.length; i++) {
+      if (meshes[i] && m.geom_bodyid[i] === rackBody) {
+        const localTop = m.geom_pos[i * 3 + 2] - m.geom_size[i * 3 + 2];
+        meshes[i].visible = printer.rackReleased || (printer.progress > 0 && localTop < -.13 + printer.progress * .31);
+      }
+    }
+    printerModel.update(printer, sim.data.time);
     controls.update(); renderer.render(scene, camera);
   }
-  return { render, preset, camera, controls, renderer, scene, meshes };
+  return { render, preset, camera, controls, renderer, scene, meshes, printerModel };
 }

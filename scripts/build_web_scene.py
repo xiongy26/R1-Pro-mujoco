@@ -108,6 +108,33 @@ for x in (.72, 1.24):
     fixed(f'dustpan_side_{x}', 'box', [x, .86, .050], [.012, .25, .05], '.22 .33 .34 1')
 fixed('dustpan_back', 'box', [.98, 1.11, .05], [.26, .012, .05], '.22 .33 .34 1')
 
+# 大型封闭式 FDM 打印机，前方留出机器人取件通道。
+printer_pos = [1.98, -1.95, .89]
+fixed('printer_plinth', 'box', [1.98, -1.95, .35], [.55, .47, .35], '.13 .18 .21 1')
+fixed('printer_bed', 'box', [1.98, -1.95, .70], [.48, .40, .05], '.22 .28 .30 1')
+for px in (2.49,):
+    for py in (-2.38, -1.52):
+        fixed(f'printer_column_{px}_{py}', 'box', [px, py, 1.35], [.035, .035, .55], '.16 .23 .27 1')
+fixed('printer_header', 'box', [1.98, -1.95, 1.91], [.55, .47, .045], '.19 .27 .30 1')
+fixed('printer_rail', 'box', [1.98, -1.95, 1.30], [.48, .025, .025], '.65 .70 .72 1', contype='0', conaffinity='0')
+fixed('printer_screen', 'box', [1.43, -1.96, .99], [.025, .15, .10], '.12 .55 .61 1', contype='0', conaffinity='0')
+fixed('printer_spool', 'cylinder', [2.53, -1.96, 1.64], [.14, .05], '.22 .64 .62 1', euler='0 1.5707963 0', contype='0', conaffinity='0')
+fixed('shelf_table_top', 'box', [1.98, 1.65, .725], [.40, .40, .025], '.59 .39 .22 1')
+for px in (1.65, 2.31):
+    for py in (1.32, 1.98):
+        fixed(f'shelf_table_leg_{px}_{py}', 'box', [px, py, .35], [.025, .025, .35], '.29 .22 .16 1')
+rack = {'name': 'printed_shelf', 'label': '双层置物架', 'area': 'printer',
+        'pos': printer_pos, 'target': [1.98, 1.65, .89], 'size': [.024, .045],
+        'graspHeight': .12, 'graspOffset': [-.07, 0, 0]}
+rack_body = ET.SubElement(world, 'body', name=rack['name'], pos=fmt(printer_pos))
+ET.SubElement(rack_body, 'freejoint', name='printed_shelf_joint')
+geom(rack_body, 'printed_shelf_geom', 'cylinder', [-.07, 0, .12], [.024, .045], '.21 .64 .60 1', mass='.025', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
+for z in (-.12, 0):
+    geom(rack_body, f'printed_shelf_deck_{z}', 'box', [0, 0, z], [.20, .30, .008], '.28 .68 .63 1', mass='.055')
+for px in (-.18, .18):
+    for py in (-.28, .28):
+        geom(rack_body, f'printed_shelf_post_{px}_{py}', 'box', [px, py, -.06], [.009, .009, .06], '.21 .58 .54 1', mass='.008')
+
 items = [
     {'name': 'desk_cup', 'label': '咖啡杯', 'kind': 'cup', 'area': 'desk', 'pos': [1.56, -.37, .75], 'size': [.025, .045], 'target': [1.93, -.23, .77], 'color': '.36 .52 .61 1'},
     {'name': 'desk_bottle', 'label': '水瓶', 'kind': 'bottle', 'area': 'desk', 'pos': [1.73, -.02, .75], 'size': [.026, .070], 'target': [1.93, -.03, .77], 'color': '.43 .60 .52 1'},
@@ -117,6 +144,10 @@ items = [
     {'name': 'sofa_book', 'label': '口袋书', 'kind': 'book', 'yaw': .22, 'area': 'sofa', 'pos': [-.96, 1.82, .50], 'size': [.080, .035, .020], 'target': [.15, 2.03, .57], 'color': '.50 .40 .63 1'},
 ]
 for item in items:
+    if item['area'] == 'desk':
+        item['target'][0] = 2.08
+        item['target'][1] += 1.68
+        item['target'][2] = .90
     b = ET.SubElement(world, 'body', name=item['name'], pos=fmt(item['pos']), euler=f"0 0 {item.get('yaw', 0)}")
     ET.SubElement(b, 'freejoint', name=item['name'] + '_joint')
     typ = 'box' if len(item['size']) == 3 else 'cylinder'
@@ -126,8 +157,20 @@ for item in items:
     geom(b, item['name'] + '_geom', typ, [0, 0, h], item['size'], item['color'],
          mass='.12' if item['kind'] != 'remote' else '.06', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
     if item['kind'] == 'bottle':
-        geom(b, 'bottle_neck_col', 'cylinder', [0, 0, .151], [.014, .012], item['color'], mass='.012', group='3')
-        geom(b, 'bottle_cap_col', 'cylinder', [0, 0, .167], [.015, .005], item['color'], mass='.005', group='3')
+        geom(b, 'bottle_neck_col', 'cylinder', [0, 0, .151], [.014, .012], item['color'], mass='.012', group='3', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
+        geom(b, 'bottle_cap_col', 'cylinder', [0, 0, .167], [.015, .005], item['color'], mass='.005', group='3', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
+# Motorized broom holder opens only after bilateral grip confirmation.
+for side, label in ((-1, 'left'), (1, 'right')):
+    rail = ET.SubElement(world, 'body', name=f'broom_stand_{label}', pos=fmt([.98+side*.032, -.85, .45]))
+    ET.SubElement(rail, 'joint', name=f'broom_stand_{label}_joint', type='slide', axis=f'{side} 0 0', range='0 .14', damping='5')
+    geom(rail, f'broom_stand_{label}', 'box', [0,0,0], [.004,.045,.035], '.28 .34 .33 1', mass='.15', friction='.5 .005 .001')
+    for cheek in (-1,1):
+        geom(rail, f'broom_stand_{label}_cheek_{cheek}', 'box', [0,cheek*.029,0], [.024,.004,.035], '.28 .34 .33 1', mass='.03', friction='.5 .005 .001')
+    ET.SubElement(root.find('actuator'), 'general', name=f'act_broom_stand_{label}', joint=f'broom_stand_{label}_joint', gainprm='1000', biasprm='0 -1000 -30', biastype='affine', ctrlrange='0 .14', ctrllimited='true', forcerange='-200 200', forcelimited='true')
+
+fixed('broom_stand_post','box',[.98,-1.025,.225],[.018,.018,.225],'.28 .34 .33 1')
+fixed('broom_stand_mount','box',[.98,-.965,.45],[.085,.06,.015],'.28 .34 .33 1')
+
 # 扫帚是自由刚体，手柄和刷头都参与碰撞。
 broom_pos = [.98, -.85, .026]
 broom = ET.SubElement(world, 'body', name='broom', pos=fmt(broom_pos))
@@ -162,9 +205,7 @@ eq = ET.SubElement(root, 'equality')
 ET.SubElement(eq, 'weld', name='tool_grip_lock', body1='right_gripper_link', body2='broom', active='false', solref='.008 1', torquescale='.6')
 
 ET.indent(root)
-(OUT / 'home.xml').write_text(ET.tostring(root, encoding='unicode'))
 manifest = [{'vfs': 'assets/' + e.get('file'), 'url': '/assets/' + e.get('file')} for e in root.iter('mesh')]
-(OUT / 'assets.json').write_text(json.dumps(manifest, indent=2))
 
 # 针对本场景解完整躯干与右臂 IK，左臂保持安全收拢。
 xml = ET.tostring(root, encoding='unicode').replace('meshdir="assets"', f'meshdir="{PROJECT_ROOT}/assets"')
@@ -205,25 +246,27 @@ def solve(point, base, rot=None):
 
 
 plans = {}
-for item in items:
+for item in items + [rack]:
     x = home.copy()
     p = np.array(item['pos'])
     h = item['graspHeight']
-    base = [.92, p[1] - .05, 0] if item['area'] == 'desk' else [p[0] - .05, min(p[1] - .70, 1.05), np.pi / 2]
-    pick = p + [0, 0, h]
-    high = p + [0, 0, h + (.24 if item['area'] == 'desk' else .42)]
+    base = [.92, p[1] - .05, 0] if item['area'] in ('desk', 'printer') else [p[0] - .05, min(p[1] - .70, 1.05), np.pi / 2]
+    offset = np.array(item.get('graspOffset', [0, 0, 0]))
+    pick = p + [0, 0, h] + offset
+    high = pick + [0, 0, .24 if item['area'] in ('desk', 'printer') else .42]
     rotation = Rotation.from_euler('z', item.get('yaw', 0)).as_matrix()
     grip = solve(pick, base, rotation)
     lift_path = [solve(pick + (high - pick) * t, base, rotation) for t in np.linspace(0, 1, 9)[1:]]
     above = lift_path[-1]
     dest = np.array(item['target'])
-    dest_base = base if item['area'] == 'desk' else [dest[0] - .08, dest[1] - .78, np.pi / 2]
-    release_z = dest[2] + h if item['area'] == 'desk' else .87
-    above_point = np.array([dest[0], dest[1], max(high[2], release_z + .15)])
+    dest_base = [1.04 if item['area'] == 'desk' else .92, max(dest[1] - .05, 1.55), 0] if item['area'] in ('desk', 'printer') else [dest[0] - .08, dest[1] - .78, np.pi / 2]
+    release_z = dest[2] + h if item['area'] in ('desk', 'printer') else .87
+    place_offset = offset + [0, 0, 0]
+    above_point = np.array([dest[0], dest[1], max(high[2], release_z + .15)]) + place_offset
     carry_point = high + np.array(dest_base[:2] + [0]) - np.array(base[:2] + [0])
     transfer_path = [solve(carry_point + (above_point - carry_point) * t, dest_base, rotation) for t in np.linspace(0, 1, 13)[1:]]
     place_above = transfer_path[-1]
-    lower_point = np.array([dest[0], dest[1], release_z])
+    lower_point = np.array([dest[0], dest[1], release_z]) + place_offset
     lower_path = [solve(above_point + (lower_point - above_point) * t, dest_base, rotation) for t in np.linspace(0, 1, 9)[1:]]
     place = lower_path[-1]
     item['base'] = base
@@ -246,6 +289,9 @@ plans['broom'] = {'retreatPath': broom_retreat, 'grasp': broom_grasp, 'above': b
                   'liftPath': broom_lift, 'downPath': broom_down_path,
                   'raisePath': list(reversed(broom_down_path[:-1])) + [broom_above]}
 config = {'home': HOME_QPOS_BY_JOINT, 'startBase': [0, -.60, 0], 'items': items, 'debris': debris,
+          'printer': {'rack': rack, 'printSeconds': 16, 'coolSeconds': 3},
           'plans': plans, 'toolGripAssist': True, 'broom': {'base': broom_base, 'initial': broom_pos, 'grip': broom_grip}}
+(OUT / 'home.xml').write_text(ET.tostring(root, encoding='unicode'))
+(OUT / 'assets.json').write_text(json.dumps(manifest, indent=2))
 (OUT / 'poses.json').write_text(json.dumps(config, indent=2, ensure_ascii=False))
 print('Generated lived-in home:', m.nq, 'qpos;', m.ngeom, 'geoms')

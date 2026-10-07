@@ -22,25 +22,44 @@ with sync_playwright() as p:
     page.click('[data-task="all"]')
     page.click('#start')
     page.evaluate('__home.pause(true)')
+    def until(checkpoint):
+        result = page.evaluate("""(checkpoint) => {
+          const sim=__home.sim;
+          const reached=()=>{
+            const s=sim.state;
+            if(checkpoint==='sweep') return s.status.includes('第 1 遍清扫');
+            if(checkpoint==='floor') return s.cleaned>=8 && !s.toolLocked;
+            if(checkpoint==='shelf') return s.printer.shelfAvailable;
+            if(checkpoint==='cup') return s.status==='确认物品抓稳' && s.active==='desk_cup';
+            if(checkpoint==='desk') return s.organized>=3;
+            if(checkpoint==='sofa') return s.status==='确认物品抓稳' && s.active==='sofa_plush';
+            return s.status==='完成';
+          };
+          for(let i=0;i<340000 && sim.state.running && !reached();i++) sim.step();
+          __home.drive(0);return sim.state;
+        }""", checkpoint)
+        assert not result['error'], result
+        return result
     page.click('[data-view="sweep"]')
-    result = page.evaluate('__home.drive(32)')
-    assert result['toolLocked'] and not result['error'], result
+    result = until('sweep')
+    assert result['toolLocked'], result
     page.screenshot(path=str(OUT / 'sweeping.png'))
-    result = page.evaluate('__home.drive(77)')
-    assert result['cleaned'] >= 8 and not result['toolLocked'] and not result['error'], result
+    result = until('floor')
+    assert result['cleaned'] >= 8 and not result['toolLocked'], result
     page.screenshot(path=str(OUT / 'floor-cleaned.png'))
     print('FLOOR', result['cleaned'], flush=True)
+    result = until('shelf')
+    assert result['printer']['shelfAvailable'], result
     page.click('[data-view="table"]')
-    page.evaluate('__home.drive(19)')
+    until('cup')
     page.screenshot(path=str(OUT / 'table-carry.png'))
-    result = page.evaluate('__home.drive(107)')
-    assert result['organized'] >= 3 and not result['error'], result
+    result = until('desk')
     page.screenshot(path=str(OUT / 'table-organized.png'))
     print('DESK', result['organized'], flush=True)
     page.click('[data-view="sofa"]')
-    page.evaluate('__home.drive(31)')
+    until('sofa')
     page.screenshot(path=str(OUT / 'sofa-carry.png'))
-    result = page.evaluate('__home.drive(137)')
+    result = until('complete')
     assert result['status'] == '完成' and result['organized'] == 6 and result['cleaned'] >= 8, result
     page.screenshot(path=str(OUT / 'sofa-organized.png'))
     page.click('[data-view="overview"]')
@@ -51,7 +70,7 @@ with sync_playwright() as p:
     page.evaluate('__home.pause(true)')
     restored = page.evaluate('__home.sim.state')
     assert restored['organized'] == 0 and restored['cleaned'] == 0
-    for name in ('sweep', 'table', 'sofa', 'overview'):
+    for name in ('sweep', 'table', 'sofa', 'printer', 'overview'):
         page.click(f'[data-view="{name}"]')
         assert page.locator(f'[data-view="{name}"]').evaluate('(el)=>el.classList.contains("active")')
     page.set_viewport_size({'width': 390, 'height': 844})
@@ -61,4 +80,4 @@ with sync_playwright() as p:
     assert not errors, errors
     (OUT / 'browser-result.json').write_text(json.dumps({'task': result, 'reset': restored, 'errors': errors}, ensure_ascii=False, indent=2))
     browser.close()
-    print('PASS: 完整家务、前后截图、暂停、重置、四个视角、手机布局、零页面错误')
+    print('PASS: 完整家务、前后截图、暂停、重置、五个视角、手机布局、零页面错误')
