@@ -36,7 +36,7 @@
       "area": "desk",
       "pos": [
         1.56,
-        -0.37,
+        -0.77,
         0.75
       ],
       "size": [
@@ -53,8 +53,8 @@
       "graspHeight": 0.058,
       "base": [
         0.92,
-        -0.42,
-        0
+        -0.8200000000000001,
+        0.0
       ],
       "destBase": [
         1.04,
@@ -70,7 +70,7 @@
       "area": "desk",
       "pos": [
         1.73,
-        -0.02,
+        -0.42000000000000004,
         0.75
       ],
       "size": [
@@ -87,8 +87,8 @@
       "graspHeight": 0.142,
       "base": [
         0.92,
-        -0.07,
-        0
+        -0.47000000000000003,
+        0.0
       ],
       "destBase": [
         1.04,
@@ -105,7 +105,7 @@
       "area": "desk",
       "pos": [
         1.59,
-        0.29,
+        -0.11000000000000004,
         0.75
       ],
       "size": [
@@ -123,8 +123,8 @@
       "graspHeight": 0.04,
       "base": [
         0.92,
-        0.24,
-        0
+        -0.16000000000000003,
+        0.0
       ],
       "destBase": [
         1.04,
@@ -238,13 +238,223 @@
         1.5707963267948966
       ],
       "close": 0.023000000000000003
+    },
+    {
+      "name": "chore_kitchen",
+      "label": "餐具杯",
+      "kind": "cup",
+      "area": "kitchen",
+      "room": "kitchen",
+      "pos": [
+        6.9,
+        -0.8,
+        0.75
+      ],
+      "target": [
+        6.9,
+        0.09999999999999998,
+        0.75
+      ],
+      "size": [
+        0.025,
+        0.045
+      ],
+      "color": ".28 .60 .63 1",
+      "halfHeight": 0.045,
+      "graspHeight": 0.058,
+      "base": [
+        6.1000000000000005,
+        -0.8500000000000001,
+        0
+      ],
+      "destBase": [
+        6.1000000000000005,
+        0.049999999999999975,
+        0
+      ],
+      "close": 0.013
+    },
+    {
+      "name": "chore_bath_a",
+      "label": "主卫漱口杯",
+      "kind": "cup",
+      "area": "bath_a",
+      "room": "bath_a",
+      "pos": [
+        11.0,
+        -2.3,
+        0.75
+      ],
+      "target": [
+        11.0,
+        -1.4,
+        0.75
+      ],
+      "size": [
+        0.025,
+        0.045
+      ],
+      "color": ".28 .60 .63 1",
+      "halfHeight": 0.045,
+      "graspHeight": 0.058,
+      "base": [
+        10.2,
+        -2.3499999999999996,
+        0
+      ],
+      "destBase": [
+        10.2,
+        -1.45,
+        0
+      ],
+      "close": 0.013
+    },
+    {
+      "name": "chore_bath_b",
+      "label": "客卫漱口杯",
+      "kind": "cup",
+      "area": "bath_b",
+      "room": "bath_b",
+      "pos": [
+        11.0,
+        1.2,
+        0.75
+      ],
+      "target": [
+        11.0,
+        2.1,
+        0.75
+      ],
+      "size": [
+        0.025,
+        0.045
+      ],
+      "color": ".28 .60 .63 1",
+      "halfHeight": 0.045,
+      "graspHeight": 0.058,
+      "base": [
+        10.2,
+        1.15,
+        0
+      ],
+      "destBase": [
+        10.2,
+        2.0500000000000003,
+        0
+      ],
+      "close": 0.013
+    },
+    {
+      "name": "chore_bed_a",
+      "label": "主卧水杯",
+      "kind": "cup",
+      "area": "bed_a",
+      "room": "bed_a",
+      "pos": [
+        0.65,
+        6,
+        0.75
+      ],
+      "target": [
+        0.65,
+        6.9,
+        0.75
+      ],
+      "size": [
+        0.025,
+        0.045
+      ],
+      "color": ".28 .60 .63 1",
+      "halfHeight": 0.045,
+      "graspHeight": 0.058,
+      "base": [
+        -0.15000000000000002,
+        5.95,
+        0
+      ],
+      "destBase": [
+        -0.15000000000000002,
+        6.8500000000000005,
+        0
+      ],
+      "close": 0.013
+    },
+    {
+      "name": "chore_bed_b",
+      "label": "次卧水杯",
+      "kind": "cup",
+      "area": "bed_b",
+      "room": "bed_b",
+      "pos": [
+        6.15,
+        6,
+        0.75
+      ],
+      "target": [
+        6.15,
+        6.9,
+        0.75
+      ],
+      "size": [
+        0.025,
+        0.045
+      ],
+      "color": ".28 .60 .63 1",
+      "halfHeight": 0.045,
+      "graspHeight": 0.058,
+      "base": [
+        5.3500000000000005,
+        5.95,
+        0
+      ],
+      "destBase": [
+        5.3500000000000005,
+        6.8500000000000005,
+        0
+      ],
+      "close": 0.013
+    },
+    {
+      "name": "chore_bed_c",
+      "label": "客卧水杯",
+      "kind": "cup",
+      "area": "bed_c",
+      "room": "bed_c",
+      "pos": [
+        11.700000000000001,
+        6,
+        0.75
+      ],
+      "target": [
+        11.700000000000001,
+        6.9,
+        0.75
+      ],
+      "size": [
+        0.025,
+        0.045
+      ],
+      "color": ".28 .60 .63 1",
+      "halfHeight": 0.045,
+      "graspHeight": 0.058,
+      "base": [
+        10.9,
+        5.95,
+        0
+      ],
+      "destBase": [
+        10.9,
+        6.8500000000000005,
+        0
+      ],
+      "close": 0.013
     }
   ],
   "debris": [
     {
       "name": "debris_0",
       "pos": [
-        0.87,
+        0.9450000000000001,
         -0.45,
         0.018
       ]
@@ -252,7 +462,7 @@
     {
       "name": "debris_1",
       "pos": [
-        1.04,
+        1.03,
         -0.4,
         0.018
       ]
@@ -260,7 +470,7 @@
     {
       "name": "debris_2",
       "pos": [
-        0.94,
+        0.98,
         -0.23,
         0.018
       ]
@@ -268,7 +478,7 @@
     {
       "name": "debris_3",
       "pos": [
-        1.09,
+        1.0550000000000002,
         -0.12,
         0.018
       ]
@@ -276,7 +486,7 @@
     {
       "name": "debris_4",
       "pos": [
-        0.86,
+        0.94,
         0.02,
         0.018
       ]
@@ -284,7 +494,7 @@
     {
       "name": "debris_5",
       "pos": [
-        1.04,
+        1.03,
         0.1,
         0.018
       ]
@@ -292,7 +502,7 @@
     {
       "name": "debris_6",
       "pos": [
-        0.92,
+        0.97,
         0.24,
         0.018
       ]
@@ -300,7 +510,7 @@
     {
       "name": "debris_7",
       "pos": [
-        1.08,
+        1.05,
         0.31,
         0.018
       ]
@@ -308,7 +518,7 @@
     {
       "name": "debris_8",
       "pos": [
-        0.88,
+        0.95,
         0.44,
         0.018
       ]
@@ -316,7 +526,7 @@
     {
       "name": "debris_9",
       "pos": [
-        1.04,
+        1.03,
         0.48,
         0.018
       ]
@@ -335,7 +545,7 @@
       "target": [
         1.98,
         1.65,
-        0.89
+        0.878
       ],
       "size": [
         0.024,
@@ -350,7 +560,7 @@
       "base": [
         0.92,
         -2.0,
-        0
+        0.0
       ],
       "destBase": [
         0.92,
@@ -3795,24 +4005,825 @@
           "right_arm_joint7": -1.1287669325602094
         }
       ]
+    },
+    "chore_kitchen": {
+      "grasp": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "above": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      },
+      "place": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "placeAbove": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      }
+    },
+    "chore_bath_a": {
+      "grasp": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "above": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      },
+      "place": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "placeAbove": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      }
+    },
+    "chore_bath_b": {
+      "grasp": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "above": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      },
+      "place": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "placeAbove": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      }
+    },
+    "chore_bed_a": {
+      "grasp": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "above": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      },
+      "place": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "placeAbove": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      }
+    },
+    "chore_bed_b": {
+      "grasp": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "above": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      },
+      "place": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "placeAbove": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      }
+    },
+    "chore_bed_c": {
+      "grasp": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "above": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      },
+      "place": {
+        "torso_joint1": 0.8908364631550424,
+        "torso_joint2": -1.2644844755081315,
+        "torso_joint3": -0.9545211680701813,
+        "torso_joint4": 0.19405233755051074,
+        "right_arm_joint1": -1.567817123582983,
+        "right_arm_joint2": 0.17439999997679093,
+        "right_arm_joint3": 1.052927131300343,
+        "right_arm_joint4": -0.527690071932755,
+        "right_arm_joint5": -2.1170424772044676,
+        "right_arm_joint6": 0.7452222770760485,
+        "right_arm_joint7": -1.3651394620644224
+      },
+      "placeAbove": {
+        "torso_joint1": 0.7755633695988224,
+        "torso_joint2": -1.2325901465010831,
+        "torso_joint3": -0.8502930930028779,
+        "torso_joint4": 0.37670883142379724,
+        "right_arm_joint1": -1.9181572967066318,
+        "right_arm_joint2": 0.17439999999999997,
+        "right_arm_joint3": 0.8898547407413909,
+        "right_arm_joint4": 0.004494516711746641,
+        "right_arm_joint5": -2.3174142858886153,
+        "right_arm_joint6": 1.0470999999999997,
+        "right_arm_joint7": -1.5706999999999998
+      }
+    },
+    "dustpan": {
+      "grasp": {
+        "torso_joint1": 0.8133280005982547,
+        "torso_joint2": -1.3615043265822206,
+        "torso_joint3": -0.9583396921872618,
+        "torso_joint4": 0.1498068145551062,
+        "right_arm_joint1": -0.8486278494675029,
+        "right_arm_joint2": 0.17439999999995365,
+        "right_arm_joint3": 1.164854985889382,
+        "right_arm_joint4": -0.730194980553924,
+        "right_arm_joint5": -0.344355415800143,
+        "right_arm_joint6": -0.4221336639070739,
+        "right_arm_joint7": -1.119093250228027
+      },
+      "above": {
+        "torso_joint1": 0.6939141067792994,
+        "torso_joint2": -1.4035373992701372,
+        "torso_joint3": -0.8964442276540123,
+        "torso_joint4": 0.14180578593746282,
+        "right_arm_joint1": -1.1162224465162904,
+        "right_arm_joint2": 0.15843873776172182,
+        "right_arm_joint3": 0.9809933532676977,
+        "right_arm_joint4": -0.8903508582330142,
+        "right_arm_joint5": -0.6444296880299486,
+        "right_arm_joint6": 0.05627921453482797,
+        "right_arm_joint7": -0.9681200187446853
+      },
+      "place": {
+        "torso_joint1": 0.8133280005982547,
+        "torso_joint2": -1.3615043265822206,
+        "torso_joint3": -0.9583396921872618,
+        "torso_joint4": 0.1498068145551062,
+        "right_arm_joint1": -0.8486278494675029,
+        "right_arm_joint2": 0.17439999999995365,
+        "right_arm_joint3": 1.164854985889382,
+        "right_arm_joint4": -0.730194980553924,
+        "right_arm_joint5": -0.344355415800143,
+        "right_arm_joint6": -0.4221336639070739,
+        "right_arm_joint7": -1.119093250228027
+      },
+      "placeAbove": {
+        "torso_joint1": 0.6939141067792994,
+        "torso_joint2": -1.4035373992701372,
+        "torso_joint3": -0.8964442276540123,
+        "torso_joint4": 0.14180578593746282,
+        "right_arm_joint1": -1.1162224465162904,
+        "right_arm_joint2": 0.15843873776172182,
+        "right_arm_joint3": 0.9809933532676977,
+        "right_arm_joint4": -0.8903508582330142,
+        "right_arm_joint5": -0.6444296880299486,
+        "right_arm_joint6": 0.05627921453482797,
+        "right_arm_joint7": -0.9681200187446853
+      }
     }
   },
   "toolGripAssist": true,
   "broom": {
     "base": [
-      0.31,
-      -0.85,
+      -2.17,
+      -3.3,
       0
     ],
     "initial": [
-      0.98,
-      -0.85,
+      -1.5,
+      -3.3,
       0.026
     ],
     "grip": [
-      0.98,
-      -0.85,
+      -1.5,
+      -3.3,
       1.101
+    ],
+    "dualSeed": {
+      "torso_joint1": 0.3842325128941529,
+      "torso_joint2": 0.19330415029156436,
+      "torso_joint3": 0.030027679714493907,
+      "torso_joint4": -0.26600643258638224,
+      "right_arm_joint1": -0.37949598808314355,
+      "right_arm_joint2": 0.17439999999999997,
+      "right_arm_joint3": 1.3249728370713456,
+      "right_arm_joint4": -1.7451999810735797,
+      "right_arm_joint5": 0.15851161944996622,
+      "right_arm_joint6": 0.1689403695426882,
+      "right_arm_joint7": -1.0418937482548023,
+      "left_arm_joint1": -0.36958237952953793,
+      "left_arm_joint2": -0.17439999999999997,
+      "left_arm_joint3": -0.6460659332281833,
+      "left_arm_joint4": -0.5674338406057221,
+      "left_arm_joint5": -0.5469176833075969,
+      "left_arm_joint6": -0.8654773027138075,
+      "left_arm_joint7": 1.3144551369231245
+    },
+    "work": [
+      1.0,
+      -0.85,
+      0.026
+    ],
+    "workBase": [
+      0.33,
+      -0.85,
+      0
+    ]
+  },
+  "dustpan": {
+    "name": "dustpan",
+    "storage": [
+      0.2,
+      -3.3,
+      0
+    ],
+    "work": [
+      1.0,
+      0.75,
+      0
+    ],
+    "innerHalfWidth": 0.128,
+    "innerDepth": 0.238,
+    "graspHeight": 0.87,
+    "graspOffset": [
+      0,
+      0.503,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "base": [
+      -0.47000000000000003,
+      -2.847,
+      0
+    ],
+    "workBase": [
+      0.32999999999999996,
+      1.203,
+      0
+    ],
+    "close": 0.013
+  },
+  "layout": {
+    "bounds": [
+      -2.9,
+      13.5,
+      -4.1,
+      10.4
+    ],
+    "area": 244.02,
+    "rooms": [
+      {
+        "id": "living",
+        "name": "客厅",
+        "bounds": [
+          -3,
+          4.4,
+          -2.8,
+          2.8
+        ],
+        "visit": [
+          -0.65,
+          0.4,
+          0
+        ],
+        "use": "双手清扫、杂物收纳与工具取放"
+      },
+      {
+        "id": "kitchen",
+        "name": "厨房",
+        "bounds": [
+          4.4,
+          9.2,
+          -4.2,
+          2.8
+        ],
+        "visit": [
+          6,
+          -0.8,
+          0
+        ],
+        "use": "餐具杯归位：夹取、抬升、搬运、放稳"
+      },
+      {
+        "id": "bath_a",
+        "name": "主卫",
+        "bounds": [
+          9.2,
+          13.6,
+          -4.2,
+          -0.7
+        ],
+        "visit": [
+          10.1,
+          -2.3,
+          0
+        ],
+        "use": "主卫漱口杯归位：夹取、抬升、搬运、放稳"
+      },
+      {
+        "id": "bath_b",
+        "name": "客卫",
+        "bounds": [
+          9.2,
+          13.6,
+          -0.7,
+          2.8
+        ],
+        "visit": [
+          10.1,
+          1.2,
+          0
+        ],
+        "use": "客卫漱口杯归位：夹取、抬升、搬运、放稳"
+      },
+      {
+        "id": "bed_a",
+        "name": "主卧",
+        "bounds": [
+          -3,
+          2.5,
+          5,
+          10.5
+        ],
+        "visit": [
+          -0.25,
+          6,
+          0
+        ],
+        "use": "主卧水杯归位：夹取、抬升、搬运、放稳"
+      },
+      {
+        "id": "bed_b",
+        "name": "次卧",
+        "bounds": [
+          2.5,
+          8,
+          5,
+          10.5
+        ],
+        "visit": [
+          5.25,
+          6,
+          0
+        ],
+        "use": "次卧水杯归位：夹取、抬升、搬运、放稳"
+      },
+      {
+        "id": "bed_c",
+        "name": "客卧",
+        "bounds": [
+          8,
+          13.6,
+          5,
+          10.5
+        ],
+        "visit": [
+          10.8,
+          6,
+          0
+        ],
+        "use": "客卧水杯归位：夹取、抬升、搬运、放稳"
+      }
+    ],
+    "chores": [
+      {
+        "name": "chore_kitchen",
+        "label": "餐具杯",
+        "kind": "cup",
+        "area": "kitchen",
+        "room": "kitchen",
+        "pos": [
+          6.9,
+          -0.8,
+          0.75
+        ],
+        "target": [
+          6.9,
+          0.09999999999999998,
+          0.75
+        ],
+        "size": [
+          0.025,
+          0.045
+        ],
+        "color": ".28 .60 .63 1",
+        "halfHeight": 0.045,
+        "graspHeight": 0.058
+      },
+      {
+        "name": "chore_bath_a",
+        "label": "主卫漱口杯",
+        "kind": "cup",
+        "area": "bath_a",
+        "room": "bath_a",
+        "pos": [
+          11.0,
+          -2.3,
+          0.75
+        ],
+        "target": [
+          11.0,
+          -1.4,
+          0.75
+        ],
+        "size": [
+          0.025,
+          0.045
+        ],
+        "color": ".28 .60 .63 1",
+        "halfHeight": 0.045,
+        "graspHeight": 0.058
+      },
+      {
+        "name": "chore_bath_b",
+        "label": "客卫漱口杯",
+        "kind": "cup",
+        "area": "bath_b",
+        "room": "bath_b",
+        "pos": [
+          11.0,
+          1.2,
+          0.75
+        ],
+        "target": [
+          11.0,
+          2.1,
+          0.75
+        ],
+        "size": [
+          0.025,
+          0.045
+        ],
+        "color": ".28 .60 .63 1",
+        "halfHeight": 0.045,
+        "graspHeight": 0.058
+      },
+      {
+        "name": "chore_bed_a",
+        "label": "主卧水杯",
+        "kind": "cup",
+        "area": "bed_a",
+        "room": "bed_a",
+        "pos": [
+          0.65,
+          6,
+          0.75
+        ],
+        "target": [
+          0.65,
+          6.9,
+          0.75
+        ],
+        "size": [
+          0.025,
+          0.045
+        ],
+        "color": ".28 .60 .63 1",
+        "halfHeight": 0.045,
+        "graspHeight": 0.058
+      },
+      {
+        "name": "chore_bed_b",
+        "label": "次卧水杯",
+        "kind": "cup",
+        "area": "bed_b",
+        "room": "bed_b",
+        "pos": [
+          6.15,
+          6,
+          0.75
+        ],
+        "target": [
+          6.15,
+          6.9,
+          0.75
+        ],
+        "size": [
+          0.025,
+          0.045
+        ],
+        "color": ".28 .60 .63 1",
+        "halfHeight": 0.045,
+        "graspHeight": 0.058
+      },
+      {
+        "name": "chore_bed_c",
+        "label": "客卧水杯",
+        "kind": "cup",
+        "area": "bed_c",
+        "room": "bed_c",
+        "pos": [
+          11.700000000000001,
+          6,
+          0.75
+        ],
+        "target": [
+          11.700000000000001,
+          6.9,
+          0.75
+        ],
+        "size": [
+          0.025,
+          0.045
+        ],
+        "color": ".28 .60 .63 1",
+        "halfHeight": 0.045,
+        "graspHeight": 0.058
+      }
+    ],
+    "hall": {
+      "name": "走廊",
+      "bounds": [
+        -3,
+        13.6,
+        2.85,
+        5
+      ]
+    },
+    "doors": [
+      {
+        "center": [
+          3.65,
+          2.85
+        ],
+        "width": 1.2
+      },
+      {
+        "center": [
+          6.7,
+          2.85
+        ],
+        "width": 1.2
+      },
+      {
+        "center": [
+          -0.25,
+          5
+        ],
+        "width": 1.4
+      },
+      {
+        "center": [
+          5.25,
+          5
+        ],
+        "width": 1.4
+      },
+      {
+        "center": [
+          10.8,
+          5
+        ],
+        "width": 1.4
+      },
+      {
+        "center": [
+          9.2,
+          -2.3
+        ],
+        "width": 1.4
+      },
+      {
+        "center": [
+          9.2,
+          1.2
+        ],
+        "width": 1.4
+      },
+      {
+        "center": [
+          4.4,
+          1.3
+        ],
+        "width": 1.2
+      }
+    ]
+  },
+  "toolStation": {
+    "name": "清洁工具区",
+    "visit": [
+      -0.8,
+      -2.55,
+      0
+    ],
+    "bounds": [
+      -1.9,
+      0.5,
+      -3.55,
+      -3.05
     ]
   }
 }

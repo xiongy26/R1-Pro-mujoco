@@ -66,11 +66,11 @@ export function createViewer(container, sim) {
   container.append(renderer.domElement);
   const camera = new THREE.PerspectiveCamera(44, 1, .03, 60); camera.up.set(0, 0, 1);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.minDistance = 1; controls.maxDistance = 15; controls.maxPolarAngle = Math.PI * .49;
+  controls.enableDamping = true; controls.minDistance = .15; controls.maxDistance = 60; controls.maxPolarAngle = Math.PI;
   scene.add(new THREE.HemisphereLight(0xfff5e6, 0x897e70, 1.7));
   const sun = new THREE.DirectionalLight(0xffeed6, 3.1); sun.position.set(-3.3, -4, 7);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .1, far: 20 });
+  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: .1, far: 35 });
   sun.shadow.bias = -.0002; scene.add(sun);
   const fill = new THREE.DirectionalLight(0xeaf2ff, .8); fill.position.set(3, 2, 4); scene.add(fill);
   const m = sim.model, meshes = [], matrix = new THREE.Matrix4();
@@ -99,7 +99,7 @@ export function createViewer(container, sim) {
     if (name.startsWith('printer_')) continue;
     const s = m.geom_size.slice(i * 3, i * 3 + 3), t = m.geom_type[i];
     let g;
-    if (t === 0) g = new THREE.PlaneGeometry(14, 14);
+    if (t === 0) g = new THREE.PlaneGeometry(16.7, 14.8);
     else if (t === 2) g = sphere(s[0]);
     else if (t === 3) { g = new THREE.CapsuleGeometry(s[0], 2 * s[1], 5, 16); g.rotateX(Math.PI / 2); }
     else if (t === 4) { g = sphere(1); g.scale(...s); }
@@ -146,37 +146,17 @@ export function createViewer(container, sim) {
   for (let z = -.04; z <= .04; z += .008) deco(new THREE.TorusGeometry(.0242, .0012, 5, 24), 0x405147, [0, 0, z], toolHandle);
   for (let z of [.48, .50, .52]) deco(cylinder(.013, .014), 0xa5b1a1, [0, 0, z], shaft);
   const brush = details.get('broom_head');
-  brush.geometry = roundedBox(.38, .064, .022, .008); brush.geometry.translate(0, 0, .014); brush.geometry.rotateY(-Math.PI / 2);
+  brush.geometry = roundedBox(.24, .04, .022, .008); brush.geometry.translate(0, 0, .014);
   const fibers = new THREE.InstancedMesh(cylinder(.0015, .032), material(0x596c48), 208);
   fibers.castShadow = false;
   const fiberMatrix = new THREE.Matrix4();
   let fiberCount = 0;
-  for (let x = -.178; x < .179; x += .007) for (const y of [-.019, -.006, .006, .019]) {
+  for (let x = -.11; x < .111; x += .007) for (const y of [-.014, -.005, .005, .014]) {
     fiberMatrix.makeTranslation(x, y, -.008); fibers.setMatrixAt(fiberCount++, fiberMatrix);
   }
-  fibers.count = fiberCount; fibers.rotation.y = -Math.PI / 2; brush.add(fibers);
+  fibers.count = fiberCount; brush.add(fibers);
 
 
-  // 窗框、柔软帘褶、插座、挂画、织物靠垫与茶几用品。
-  deco(roundedBox(2.15, .05, 1.23, .012), 0xddd9ca, [.60, 2.75, 1.88]);
-  const glass = deco(new THREE.BoxGeometry(2.04, .025, 1.10), 0xbfcfc6, [.60, 2.716, 1.88]);
-  glass.material.roughness = .25;
-  for (const x of [-.39, .60, 1.59]) deco(new THREE.BoxGeometry(.035, .055, 1.10), 0xf1eee4, [x, 2.68, 1.88]);
-  deco(new THREE.BoxGeometry(2.05, .05, .035), 0xf1eee4, [.60, 2.68, 1.88]);
-  deco(roundedBox(2.25, .20, .038, .01), 0xe2ded0, [.60, 2.67, 1.28]);
-  for (const start of [-.64, 1.80]) {
-    const geometry = new THREE.PlaneGeometry(.35, 1.72, 24, 20), p = geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setZ(i, .038 * Math.sin(p.getX(i) * 90));
-    geometry.computeVertexNormals();
-    const curtain = deco(geometry, 0xe7e0d0, [start, 2.58, 1.70], scene, fabric);
-    curtain.rotation.x = Math.PI / 2; curtain.material.side = THREE.DoubleSide;
-  }
-  const art = deco(new THREE.BoxGeometry(.025, 1.25, .80), 0x5c5649, [-2.965, 1.05, 1.91]);
-  deco(new THREE.BoxGeometry(.027, 1.15, .70), 0xe8ddc4, [-2.944, 1.05, 1.91]);
-  for (let i = 0; i < 3; i++) {
-    const a = deco(sphere(.16), [0x8a9c86, 0xb89268, 0x657d80][i], [-2.918, .76 + i * .27, 1.93 + (i % 2) * .12]);
-    a.scale.set(.04, 1, .8);
-  }
   for (const x of [-2.54, -1.97]) {
     const pillow = deco(roundedBox(.37, .13, .36, .07), x < -2.4 ? 0xc6b591 : 0x7e978c, [x, 2.20, .70], scene, fabric);
     pillow.rotation.x = -.25; pillow.rotation.y = x < -2.4 ? -.13 : .09;
@@ -206,19 +186,42 @@ export function createViewer(container, sim) {
   const shade = deco(new THREE.CylinderGeometry(.17, .25, .28, 32, 1, true), 0xe4d7b8, [-.32, 2.54, 1.47]); shade.rotation.x = Math.PI / 2; shade.material.side = THREE.DoubleSide;
   const lamp = new THREE.PointLight(0xffdba8, 1.0, 3.0, 2); lamp.position.set(-.32, 2.54, 1.40); scene.add(lamp);
 
-  const printerModel = createLargePrinter(scene);
+  const mapLabels=[];
+  for(const room of sim.config.layout.rooms){
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#f7f6eeeb';ctx.fillRect(0,0,512,96);
+    ctx.font='bold 42px sans-serif';ctx.textAlign='center';ctx.fillStyle='#365648';ctx.fillText(room.name,256,62);
+    const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),depthTest:false,transparent:true}));
+    const b=room.bounds;label.position.set((b[0]+b[1])/2,b[2]+.35,.12);label.scale.set(1.3,.245,1);scene.add(label);mapLabels.push(label);
+  }
+  {
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#edf2e8ed';ctx.fillRect(0,0,512,96);
+    ctx.font='bold 38px sans-serif';ctx.fillStyle='#355944';ctx.textAlign='center';ctx.fillText('清洁工具固定归位区',256,62);
+    const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),depthTest:false,transparent:true}));
+    label.position.set(-.65,-3.65,.1);label.scale.set(1.8,.34,1);scene.add(label);mapLabels.push(label);
+  }
+  const printerModel = createLargePrinter(scene, sim.config.printer.rack.pos);
   const rackBody = sim.bodies.printed_shelf;
   const routeLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x13cdd0})); scene.add(routeLine);
-  let routeVersion=-1;
+  let routeVersion=-1, following=false, cameraMode='overview';
+  controls.addEventListener('start',()=>preset('free'));
   function preset(name) {
+    mapLabels.forEach(label=>label.visible=name==='overview');
+    cameraMode=name; following=name==='follow';
+    container.dispatchEvent(new CustomEvent('camera-mode-change',{detail:name}));
+    if(following || name==='free')return;
     const presets = {
-      overview: [[5.7, -7.2, 5.5], [.05, .6, .62]],
-      sweep: [[3.1, -3.4, 2.1], [.65, -.02, .50]],
+      overview: [[18, -16, 19], [5.3, 3.15, .25]],
+      sweep: [[3.25, -2.65, 3], [.25, 0, .85]],
       table: [[3.7, -2.6, 3.0], [1.70, .50, .90]],
       printer: [[-.1, -4.3, 2.7], [1.95, -1.90, 1.10]],
       sofa: [[.8, -2.6, 2.8], [-1.3, 1.65, .75]],
     };
-    const p = presets[name] || presets.overview;
+    const printer=sim.config.printer.rack.pos;presets.printer=[[printer[0]-2.1,printer[1]-2.3,2.7],[printer[0],printer[1],1.1]];
+    const room=sim.config.layout.rooms.find(r=>r.id===name);
+    const center=room ? [(room.bounds[0]+room.bounds[1])/2,(room.bounds[2]+room.bounds[3])/2] : null;
+    const p = presets[name] || (room ? [[center[0]+3.5,center[1]-4.8,5.5],[...center,.35]] : presets.overview);
     camera.position.set(...p[0]); controls.target.set(...p[1]); controls.update();
   }
   function resize() {
@@ -247,7 +250,8 @@ export function createViewer(container, sim) {
       }
     }
     printerModel.update(printer, sim.data.time);
+    if(following){const b=sim.navigationMap().base;camera.position.lerp(new THREE.Vector3(b[0]+3,b[1]-3.8,5),.08);controls.target.lerp(new THREE.Vector3(b[0]+.4,b[1]+.25,.6),.08);}
     controls.update(); renderer.render(scene, camera);
   }
-  return { render, preset, camera, controls, renderer, scene, meshes, printerModel };
+  return { render, preset, camera, controls, renderer, scene, meshes, printerModel, get cameraMode(){return cameraMode;} };
 }
