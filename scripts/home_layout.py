@@ -36,11 +36,11 @@ def build_layout(fixed):
     wall('bath_divider','y',-.7,9.2,13.6)
     for idx,room in enumerate(rooms[4:]):
         x0,x1,_,_=room['bounds'];x=(x0+x1)/2
-        fixed(f'bed_{idx}_frame','box',[x,9.15,.24],[.94,1.0,.20],'.48 .34 .24 1')
-        fixed(f'bed_{idx}_mattress','box',[x,9.15,.50],[.90,.96,.10],'.88 .87 .81 1')
+        fixed(f'bed_{idx}_frame','box',[x,9.15,.24],[.94,.97,.20],'.48 .34 .24 1')
+        fixed(f'bed_{idx}_mattress','box',[x,9.15,.54],[.90,.96,.10],'.88 .87 .81 1')
         fixed(f'bed_{idx}_headboard','box',[x,10.18,.63],[.96,.06,.43],'.55 .44 .33 1')
-        fixed(f'bed_{idx}_duvet','box',[x,8.9,.615],[.89,.68,.025],['.48 .60 .57 1','.68 .57 .46 1','.53 .61 .70 1'][idx])
-        for side in (-1,1):fixed(f'bed_{idx}_pillow_{side}','box',[x+side*.43,9.78,.64],[.34,.23,.06],'.92 .90 .83 1')
+        fixed(f'bed_{idx}_duvet','box',[x,8.9,.665],[.89,.60,.025],['.48 .60 .57 1','.68 .57 .46 1','.53 .61 .70 1'][idx])
+        for side in (-1,1):fixed(f'bed_{idx}_pillow_{side}','box',[x+side*.43,9.78,.70],[.34,.23,.06],'.92 .90 .83 1')
         fixed(f'wardrobe_{idx}','box',[x0+.35,9.05,.90],[.29,.72,.90],'.62 .49 .34 1')
         fixed(f'bedside_{idx}','box',[x+1.27,9.6,.32],[.25,.29,.32],'.63 .48 .33 1')
         fixed(f'bedroom_desk_{idx}','box',[x1-.55,7.3,.73],[.43,.30,.025],'.62 .46 .30 1')
@@ -49,18 +49,18 @@ def build_layout(fixed):
     fixed('kitchen_worktop','box',[6.8,-3.7,.92],[1.08,.37,.02],'.91 .89 .82 1')
     fixed('kitchen_fridge','box',[5.05,-3.6,.90],[.35,.36,.90],'.73 .78 .78 1')
     fixed('kitchen_sink','box',[7.35,-3.7,.95],[.34,.25,.012],'.35 .44 .47 1')
-    fixed('kitchen_tap','cylinder',[7.65,-3.93,1.06],[.018,.12],'.57 .65 .67 1')
+    fixed('kitchen_tap','cylinder',[7.65,-3.42,1.06],[.018,.12],'.57 .65 .67 1')
     for x in (6.05,6.55):fixed('kitchen_hob_'+str(x),'cylinder',[x,-3.7,.953],[.17,.006],'.14 .18 .19 1')
     for idx,cy in enumerate((-2.45,1.05)):
         fixed(f'bath_{idx}_vanity','box',[13.1,cy+.7,.40],[.31,.33,.40],'.74 .80 .78 1')
-        fixed(f'bath_{idx}_basin','ellipsoid',[13.08,cy+.7,.84],[.29,.30,.08],'.94 .95 .90 1')
+        fixed(f'bath_{idx}_basin','ellipsoid',[13.08,cy+.7,.88],[.29,.30,.08],'.94 .95 .90 1')
         fixed(f'bath_{idx}_toilet_base','ellipsoid',[12.92,cy-.6,.23],[.23,.30,.23],'.94 .95 .90 1')
-        fixed(f'bath_{idx}_toilet_seat','ellipsoid',[12.92,cy-.6,.43],[.25,.34,.045],'.94 .95 .90 1')
-        fixed(f'bath_{idx}_toilet_tank','box',[13.26,cy-.6,.58],[.10,.25,.30],'.94 .95 .90 1')
+        fixed(f'bath_{idx}_toilet_seat','ellipsoid',[12.92,cy-.6,.505],[.25,.34,.045],'.94 .95 .90 1')
+        fixed(f'bath_{idx}_toilet_tank','box',[13.28,cy-.6,.58],[.10,.25,.30],'.94 .95 .90 1')
     for idx,cy in enumerate((-1.3,2.2)):
         fixed(f'bath_{idx}_shower_tray','box',[11.9,cy,.025],[.52,.34,.025],'.90 .93 .91 1')
-        fixed(f'bath_{idx}_shower_pipe','cylinder',[11.35,cy+.20,1.0],[.018,.90],'.58 .68 .70 1')
-        fixed(f'bath_{idx}_shower_head','ellipsoid',[11.45,cy+.20,1.90],[.12,.09,.025],'.58 .68 .70 1')
+        fixed(f'bath_{idx}_shower_pipe','cylinder',[11.35,cy+.20,1.0],[.018,.88],'.58 .68 .70 1')
+        fixed(f'bath_{idx}_shower_head','ellipsoid',[11.45,cy+.20,1.905],[.12,.09,.025],'.58 .68 .70 1')
     chores=[]
     labels=['餐具杯','主卫漱口杯','客卫漱口杯','主卧水杯','次卧水杯','客卧水杯']
     for room,label in zip(rooms[1:],labels):

@@ -68,34 +68,34 @@ def fixed(name, typ, pos, size, color, **kwargs):
 fixed('floor', 'plane', [5.3, 3.15, 0], [8.35, 7.4, .1], '.70 .58 .43 1', friction='.4 .005 .0001')
 layout = build_layout(fixed)
 # 沙发面向房间，坐垫顶高 0.50 m。
-fixed('sofa_plinth', 'box', [-1.65, 1.96, .16], [1.08, .44, .14], '.23 .27 .25 1')
-fixed('sofa_base', 'box', [-1.65, 1.96, .30], [1.10, .46, .14], '.50 .59 .55 1')
-fixed('sofa_back', 'box', [-1.65, 2.34, .67], [1.13, .12, .40], '.46 .55 .51 1')
-for i, x in enumerate((-2.83, -.47)):
-    fixed(f'sofa_arm_{i}', 'box', [x, 1.97, .54], [.11, .47, .27], '.46 .55 .51 1')
+fixed('sofa_plinth', 'box', [-1.65, 1.84, .09], [1.08, .38, .07], '.23 .27 .25 1')
+fixed('sofa_base', 'box', [-1.65, 1.84, .30], [1.08, .38, .14], '.50 .59 .55 1')
+fixed('sofa_back', 'box', [-1.65, 2.35, .67], [1.08, .12, .40], '.46 .55 .51 1')
+for i, x in enumerate((-2.84, -.46)):
+    fixed(f'sofa_arm_{i}', 'box', [x, 1.84, .54], [.11, .40, .27], '.46 .55 .51 1')
 for i, x in enumerate((-2.30, -1.64, -.98)):
-    fixed(f'sofa_cushion_{i}', 'box', [x, 1.90, .455], [.315, .36, .045], '.57 .65 .60 1')
+    fixed(f'sofa_cushion_{i}', 'box', [x, 1.84, .47], [.315, .36, .03], '.57 .65 .60 1')
 # 餐桌有真实桌腿，避免把桌下全部封成实体。
 fixed('table_top', 'box', [2.0, -.1, .725], [.65, .50, .025], '.59 .39 .22 1')
 for x in (1.44, 2.56):
     for y in (-.49, .29):
         fixed(f'table_leg_{x}_{y}', 'box', [x, y, .35], [.035, .035, .35], '.29 .22 .16 1')
 # 沙发旁边的边几和收纳篮；篮底是放置判据对应的物理表面。
-fixed('side_table_top', 'box', [.0, 1.96, .505], [.38, .38, .025], '.48 .32 .20 1')
+fixed('side_table_top', 'box', [.0, 1.96, .505], [.33, .33, .025], '.48 .32 .20 1')
 for x in (-.27, .27):
     for y in (1.69, 2.23):
         fixed(f'side_table_leg_{x}_{y}', 'box', [x, y, .24], [.025, .025, .24], '.23 .20 .15 1')
 fixed('basket_bottom', 'box', [0, 1.96, .55], [.28, .27, .02], '.57 .43 .27 1')
 for name, pos, size in [('basket_left', [-.28, 1.96, .67], [.018, .27, .10]),
                         ('basket_right', [.28, 1.96, .67], [.018, .27, .10]),
-                        ('basket_back', [0, 2.23, .67], [.28, .018, .10]),
-                        ('basket_front', [0, 1.69, .67], [.28, .018, .10])]:
+                        ('basket_back', [0, 2.23, .67], [.262, .018, .10]),
+                        ('basket_front', [0, 1.69, .67], [.262, .018, .10])]:
     fixed(name, 'box', pos, size, '.64 .50 .32 1')
 # 桌面收纳托盘。
 fixed('tray_bottom', 'box', [1.98, -.03, .760], [.20, .30, .01], '.35 .46 .44 1')
-for name, pos, size in [('tray_back', [2.18, -.03, .783], [.009, .30, .023]),
-                        ('tray_left', [1.98, -.33, .783], [.20, .009, .023]),
-                        ('tray_right', [1.98, .27, .783], [.20, .009, .023])]:
+for name, pos, size in [('tray_back', [2.18, -.03, .793], [.009, .30, .023]),
+                        ('tray_left', [1.98, -.33, .793], [.191, .009, .023]),
+                        ('tray_right', [1.98, .27, .793], [.191, .009, .023])]:
     fixed(name, 'box', pos, size, '.38 .49 .46 1')
 # 餐桌向前移 40 cm，给收纳台与餐桌之间留出 1.25 m 通行空间。
 for g in world.findall('geom'):
@@ -107,7 +107,7 @@ for x in (-2.48, -1.52):
     fixed(f'coffee_leg_{x}', 'box', [x, -.35, .18], [.035, .25, .18], '.26 .21 .17 1')
 fixed('rug', 'box', [-1.80, -.35, .006], [1.15, .74, .006], '.73 .72 .63 1', contype='0', conaffinity='0')
 fixed('cabinet_body', 'box', [2.54, 2.45, .44], [.72, .30, .40], '.53 .35 .20 1')
-fixed('cabinet_top', 'box', [2.54, 2.45, .86], [.75, .33, .025], '.57 .39 .22 1')
+fixed('cabinet_top', 'box', [2.54, 2.45, .865], [.75, .33, .025], '.57 .39 .22 1')
 # 家用长柄簸箕：外宽 28 cm、深 25 cm、挡边 4 cm，柜旁固定收纳位。
 # 工具区的簸箕是自由刚体，由夹爪搬运。
 dustpan_storage = [.2, -3.3, 0]
@@ -133,12 +133,12 @@ fixed('cleaning_dock', 'box', [.2, -3.3, .001], [.20, .175, .001], '.28 .44 .38 
 
 # 大型封闭式 FDM 打印机，前方留出机器人取件通道。
 printer_pos = [1.98, -1.95, .89]
-fixed('printer_plinth', 'box', [1.98, -1.95, .35], [.55, .47, .35], '.13 .18 .21 1')
+fixed('printer_plinth', 'box', [1.98, -1.95, .325], [.55, .47, .325], '.13 .18 .21 1')
 fixed('printer_bed', 'box', [1.98, -1.95, .70], [.48, .40, .05], '.22 .28 .30 1')
 for px in (2.49,):
     for py in (-2.38, -1.52):
-        fixed(f'printer_column_{px}_{py}', 'box', [px, py, 1.35], [.035, .035, .55], '.16 .23 .27 1')
-fixed('printer_header', 'box', [1.98, -1.95, 1.91], [.55, .47, .045], '.19 .27 .30 1')
+        fixed(f'printer_column_{px}_{py}', 'box', [px, py, 1.325], [.035, .035, .525], '.16 .23 .27 1')
+fixed('printer_header', 'box', [1.98, -1.95, 1.895], [.55, .47, .045], '.19 .27 .30 1')
 fixed('printer_rail', 'box', [1.98, -1.95, 1.30], [.48, .025, .025], '.65 .70 .72 1', contype='0', conaffinity='0')
 fixed('printer_screen', 'box', [1.43, -1.96, .99], [.025, .15, .10], '.12 .55 .61 1', contype='0', conaffinity='0')
 fixed('printer_spool', 'cylinder', [2.53, -1.96, 1.64], [.14, .05], '.22 .64 .62 1', euler='0 1.5707963 0', contype='0', conaffinity='0')
@@ -194,7 +194,7 @@ for side, label in ((-1, 'left'), (1, 'right')):
     ET.SubElement(root.find('actuator'), 'general', name=f'act_broom_stand_{label}', joint=f'broom_stand_{label}_joint', gainprm='1000', biasprm='0 -1000 -30', biastype='affine', ctrlrange='0 .14', ctrllimited='true', forcerange='-200 200', forcelimited='true')
 
 fixed('broom_stand_post','box',[.98,-1.025,.225],[.018,.018,.225],'.28 .34 .33 1')
-fixed('broom_stand_mount','box',[.98,-.965,.45],[.085,.06,.015],'.28 .34 .33 1')
+fixed('broom_stand_mount','box',[.98,-.965,.465],[.085,.06,.015],'.28 .34 .33 1')
 
 # 扫帚是自由刚体，手柄和刷头都参与碰撞。
 broom_pos = [-1.5, -3.3, .026]
