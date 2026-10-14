@@ -108,6 +108,30 @@ for x in (-2.48, -1.52):
 fixed('rug', 'box', [-1.80, -.35, .006], [1.15, .74, .006], '.73 .72 .63 1', contype='0', conaffinity='0')
 fixed('cabinet_body', 'box', [2.54, 2.45, .44], [.72, .30, .40], '.53 .35 .20 1')
 fixed('cabinet_top', 'box', [2.54, 2.45, .865], [.75, .33, .025], '.57 .39 .22 1')
+# 电视柜与电视正对沙发，构成完整的客厅起居面。
+fixed('tv_cabinet', 'box', [-2.0, -1.90, .27], [.60, .25, .17], '.50 .36 .22 1')
+fixed('tv_cabinet_kick', 'box', [-2.0, -1.90, .04], [.54, .21, .04], '.32 .26 .20 1')
+for dx in (-.15, .15):
+    fixed(f'tv_cabinet_door_{dx}', 'box', [-2.0 + dx, -1.644, .24], [.28, .004, .19], '.55 .41 .26 1', contype='0', conaffinity='0')
+fixed('tv_stand', 'box', [-2.0, -1.92, .46], [.08, .06, .015], '.15 .15 .16 1', contype='0', conaffinity='0')
+fixed('tv_frame', 'box', [-2.0, -1.93, .73], [.42, .018, .26], '.10 .11 .12 1', contype='0', conaffinity='0')
+fixed('tv_screen', 'box', [-2.0, -1.908, .73], [.40, .004, .24], '.16 .22 .26 1', contype='0', conaffinity='0')
+# 沙发西侧落地灯与角落盆栽，填补空角（盆栽盆实体，叶冠为装饰）。
+fixed('floor_lamp_base', 'cylinder', [-2.62, 2.52, .015], [.11, .015], '.25 .27 .28 1', contype='0', conaffinity='0')
+fixed('floor_lamp_pole', 'cylinder', [-2.62, 2.52, .70], [.012, .685], '.25 .27 .28 1', contype='0', conaffinity='0')
+fixed('floor_lamp_shade', 'cylinder', [-2.62, 2.52, 1.42], [.14, .16], '.88 .82 .68 1', contype='0', conaffinity='0')
+fixed('plant_pot', 'cylinder', [-2.70, -2.55, .10], [.12, .10], '.72 .44 .30 1')
+fixed('plant_soil', 'cylinder', [-2.70, -2.55, .205], [.105, .005], '.30 .22 .16 1', contype='0', conaffinity='0')
+fixed('plant_foliage_a', 'sphere', [-2.70, -2.55, .40], [.17], '.36 .52 .30 1', contype='0', conaffinity='0')
+fixed('plant_foliage_b', 'sphere', [-2.58, -2.44, .32], [.12], '.40 .56 .33 1', contype='0', conaffinity='0')
+fixed('plant_foliage_c', 'sphere', [-2.80, -2.62, .32], [.11], '.33 .48 .28 1', contype='0', conaffinity='0')
+# 沙发上方墙面挂画与餐桌花瓶（纯装饰）。
+fixed('art_frame_a', 'box', [-1.65, 2.786, 1.35], [.55, .008, .34], '.45 .35 .25 1', contype='0', conaffinity='0')
+fixed('art_inner_a', 'box', [-1.65, 2.778, 1.35], [.51, .004, .30], '.78 .72 .60 1', contype='0', conaffinity='0')
+fixed('art_frame_b', 'box', [.9, 2.786, 1.25], [.22, .008, .28], '.45 .35 .25 1', contype='0', conaffinity='0')
+fixed('art_inner_b', 'box', [.9, 2.778, 1.25], [.18, .004, .24], '.62 .70 .66 1', contype='0', conaffinity='0')
+fixed('table_vase', 'cylinder', [2.32, -.18, .775], [.032, .055], '.60 .66 .68 1', contype='0', conaffinity='0')
+fixed('table_vase_bloom', 'sphere', [2.32, -.18, .86], [.055], '.70 .48 .42 1', contype='0', conaffinity='0')
 # 家用长柄簸箕：外宽 28 cm、深 25 cm、挡边 4 cm，柜旁固定收纳位。
 # 工具区的簸箕是自由刚体，由夹爪搬运。
 dustpan_storage = [.2, -3.3, 0]
@@ -414,8 +438,20 @@ def solve(point, base, rot=None):
         r = Rotation.from_matrix(desired.T @ d.site_xmat[site].reshape(3, 3)).as_rotvec()
         return np.r_[9 * (d.site_xpos[site] - point), r, weights * (q - anchor), .025 * (q[:3] - home[:3])]
 
-    result = least_squares(error, x, bounds=(bounds[:, 0] + 1e-4, bounds[:, 1] - 1e-4), max_nfev=1200)
-    x = result.x
+    # 求解器偶发停滞在新版 scipy 上：确定性扰动重启，取残差最小解，不通过即报错。
+    rng = np.random.default_rng(7)
+    best = None
+    seed = x.copy()
+    for attempt in range(4):
+        result = least_squares(error, seed, bounds=(bounds[:, 0] + 1e-4, bounds[:, 1] - 1e-4), max_nfev=1200)
+        res = error(result.x)
+        score = np.linalg.norm(res)
+        if best is None or score < best[0]:
+            best = (score, result.x.copy())
+        if np.linalg.norm(res[:3]) / 9 < .0035 and np.linalg.norm(res[3:6]) < .06:
+            break
+        seed = np.clip(anchor + rng.uniform(-.5, .5, len(anchor)), bounds[:, 0] + 1e-3, bounds[:, 1] - 1e-3)
+    x = best[1]
     error(x)
     dist = np.linalg.norm(d.site_xpos[site] - point)
     angle = np.linalg.norm(Rotation.from_matrix(desired.T @ d.site_xmat[site].reshape(3, 3)).as_rotvec())

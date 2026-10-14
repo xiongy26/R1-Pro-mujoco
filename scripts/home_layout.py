@@ -14,6 +14,13 @@ def build_layout(fixed):
         x0,x1,y0,y1=room['bounds']
         fixed('room_floor_'+room['id'],'box',[(x0+x1)/2,(y0+y1)/2,.001],[(x1-x0)/2,(y1-y0)/2,.001],color,contype='0',conaffinity='0')
     fixed('hall_floor','box',[5.3,3.925,.002],[8.3,1.075,.002],'.87 .83 .74 1',contype='0',conaffinity='0')
+    # 走廊鞋柜与长条地毯，避免走廊空旷。
+    fixed('hall_shoe_cabinet','box',[7.6,4.70,.35],[.55,.18,.25],'.58 .46 .32 1')
+    fixed('hall_shoe_cabinet_top','box',[7.6,4.70,.615],[.58,.20,.015],'.62 .50 .35 1')
+    fixed('hall_shoe_cabinet_kick','box',[7.6,4.70,.05],[.51,.15,.05],'.38 .30 .22 1')
+    for dx in (-.37,0,.37):
+        fixed(f'hall_shoe_door_{dx}','box',[7.6+dx,4.516,.35],[.17,.004,.24],'.62 .50 .35 1',contype='0',conaffinity='0')
+    fixed('hall_runner','box',[5.3,3.9,.004],[2.6,.70,.004],'.62 .56 .46 1',contype='0',conaffinity='0')
     # Cutaway wall height preserves the view; door openings have physical clearance.
     def wall(name,axis,coordinate,start,end,gaps=()):
         cursor=start
@@ -41,34 +48,100 @@ def build_layout(fixed):
         fixed(f'bed_{idx}_headboard','box',[x,10.18,.63],[.96,.06,.43],'.55 .44 .33 1')
         fixed(f'bed_{idx}_duvet','box',[x,8.9,.665],[.89,.60,.025],['.48 .60 .57 1','.68 .57 .46 1','.53 .61 .70 1'][idx])
         for side in (-1,1):fixed(f'bed_{idx}_pillow_{side}','box',[x+side*.43,9.78,.70],[.34,.23,.06],'.92 .90 .83 1')
-        fixed(f'wardrobe_{idx}','box',[x0+.35,9.05,.90],[.29,.72,.90],'.62 .49 .34 1')
+        fixed(f'wardrobe_{idx}','box',[x0+.38,9.05,.95],[.29,.72,.85],'.62 .49 .34 1')
+        fixed(f'wardrobe_{idx}_plinth','box',[x0+.38,9.05,.05],[.26,.69,.05],'.40 .30 .21 1')
+        for dy in (-.18,.18):
+            fixed(f'wardrobe_{idx}_door_{dy}','box',[x0+.674,9.05+dy,.95],[.004,.175,.82],'.68 .54 .38 1',contype='0',conaffinity='0')
+            fixed(f'wardrobe_{idx}_handle_{dy}','box',[x0+.682,9.05+dy-.14,.98],[.006,.012,.09],'.25 .22 .18 1',contype='0',conaffinity='0')
         fixed(f'bedside_{idx}','box',[x+1.27,9.6,.32],[.25,.29,.32],'.63 .48 .33 1')
+        # 床头台灯（纯装饰，不参与碰撞与导航）。
+        fixed(f'bedside_lamp_{idx}_base','cylinder',[x+1.27,9.6,.655],[.05,.015],'.35 .30 .26 1',contype='0',conaffinity='0')
+        fixed(f'bedside_lamp_{idx}_stem','cylinder',[x+1.27,9.6,.85],[.008,.18],'.35 .30 .26 1',contype='0',conaffinity='0')
+        fixed(f'bedside_lamp_{idx}_shade','cylinder',[x+1.27,9.6,1.07],[.07,.07],'.90 .84 .68 1',contype='0',conaffinity='0')
         fixed(f'bedroom_desk_{idx}','box',[x1-.55,7.3,.73],[.43,.30,.025],'.62 .46 .30 1')
         for dx in (-.35,.35):fixed(f'bedroom_desk_leg_{idx}_{dx}','box',[x1-.55+dx,7.3,.35],[.025,.25,.35],'.34 .29 .23 1')
+        # 书桌配椅，椅子推进桌下，不占通道。
+        fixed(f'bedroom_chair_{idx}_seat','box',[x1-.55,6.98,.44],[.17,.17,.022],'.55 .40 .26 1')
+        fixed(f'bedroom_chair_{idx}_back','box',[x1-.55,6.81,.70],[.17,.02,.26],'.55 .40 .26 1')
+        for dx in (-.15,.15):fixed(f'bedroom_chair_{idx}_leg_{dx}','box',[x1-.55+dx,6.95,.21],[.022,.022,.21],'.38 .30 .22 1')
+        fixed(f'bed_rug_{idx}','box',[x+1.02,8.55,.004],[.50,.42,.004],'.60 .52 .42 1',contype='0',conaffinity='0')
     fixed('kitchen_counter','box',[6.8,-3.7,.45],[1.05,.34,.45],'.63 .68 .65 1')
     fixed('kitchen_worktop','box',[6.8,-3.7,.92],[1.08,.37,.02],'.91 .89 .82 1')
-    fixed('kitchen_fridge','box',[5.05,-3.6,.90],[.35,.36,.90],'.73 .78 .78 1')
-    fixed('kitchen_sink','box',[7.35,-3.7,.95],[.34,.25,.012],'.35 .44 .47 1')
-    fixed('kitchen_tap','cylinder',[7.65,-3.42,1.06],[.018,.12],'.57 .65 .67 1')
-    for x in (6.05,6.55):fixed('kitchen_hob_'+str(x),'cylinder',[x,-3.7,.953],[.17,.006],'.14 .18 .19 1')
+    # 沿真实东墙的 L 形橱柜：水槽、龙头和灶台都靠墙布置，符合居家厨房习惯。
+    fixed('kitchen_counter_east','box',[8.84,-.55,.50],[.30,1.00,.40],'.63 .68 .65 1')
+    fixed('kitchen_counter_east_kick','box',[8.84,-.55,.05],[.26,.96,.05],'.45 .50 .48 1')
+    fixed('kitchen_worktop_east','box',[8.81,-.55,.92],[.33,1.03,.02],'.91 .89 .82 1')
+    fixed('kitchen_backsplash','box',[9.128,-.55,1.15],[.006,1.03,.21],'.85 .87 .84 1',contype='0',conaffinity='0')
+    fixed('kitchen_upper_cabinet','box',[8.86,-.55,1.62],[.28,.98,.26],'.78 .82 .80 1',contype='0',conaffinity='0')
+    fixed('kitchen_upper_seam','box',[8.86,-.55,1.62],[.282,.006,.26],'.60 .64 .62 1',contype='0',conaffinity='0')
+    fixed('kitchen_upper_rail','box',[8.85,-.55,1.346],[.26,.97,.012],'.68 .72 .70 1',contype='0',conaffinity='0')
+    fixed('kitchen_sink','box',[8.81,-.30,.928],[.20,.22,.014],'.35 .44 .47 1')
+    fixed('kitchen_tap','cylinder',[9.06,-.30,1.02],[.015,.08],'.57 .65 .67 1')
+    fixed('kitchen_tap_spout','cylinder',[8.98,-.30,1.08],[.011,.085],'.57 .65 .67 1',euler='0 1.5707963 0',contype='0',conaffinity='0')
+    for hi,y in enumerate((-0.95,-1.35)):
+        fixed(f'kitchen_hob_{hi}','cylinder',[8.81,y,.928],[.17,.006],'.14 .18 .19 1')
+    # 冰箱靠北墙独立摆放，带门缝、拉手和底座。
+    fixed('kitchen_fridge','box',[5.5,2.42,.94],[.35,.34,.86],'.78 .82 .83 1')
+    fixed('kitchen_fridge_plinth','box',[5.5,2.42,.04],[.33,.32,.04],'.30 .33 .34 1')
+    fixed('kitchen_fridge_seam','box',[5.5,2.075,1.22],[.33,.004,.008],'.55 .60 .61 1',contype='0',conaffinity='0')
+    fixed('kitchen_fridge_handle_top','box',[5.22,2.06,1.38],[.018,.014,.20],'.45 .50 .51 1',contype='0',conaffinity='0')
+    fixed('kitchen_fridge_handle_bottom','box',[5.22,2.06,.72],[.018,.014,.32],'.45 .50 .51 1',contype='0',conaffinity='0')
+    # 西北角高身食品柜。
+    fixed('kitchen_pantry','box',[4.75,2.56,.95],[.28,.22,.85],'.60 .50 .38 1')
+    fixed('kitchen_pantry_plinth','box',[4.75,2.56,.05],[.25,.19,.05],'.40 .30 .21 1')
+    fixed('kitchen_pantry_top','box',[4.75,2.56,1.815],[.30,.24,.015],'.65 .54 .41 1')
+    for dy in (-.14,.14):
+        fixed(f'kitchen_pantry_door_{dy}','box',[4.75+dy,2.343,.90],[.135,.004,.78],'.64 .54 .41 1',contype='0',conaffinity='0')
+    # 南侧备餐台面上的小道具（纯装饰）。
+    fixed('kitchen_board','box',[6.35,-3.72,.949],[.13,.19,.009],'.78 .62 .42 1',contype='0',conaffinity='0')
+    fixed('kitchen_kettle','cylinder',[7.45,-3.68,1.005],[.055,.065],'.75 .76 .77 1',contype='0',conaffinity='0')
+    fixed('kitchen_kettle_knob','sphere',[7.45,-3.68,1.085],[.014],'.45 .50 .51 1',contype='0',conaffinity='0')
     for idx,cy in enumerate((-2.45,1.05)):
-        fixed(f'bath_{idx}_vanity','box',[13.1,cy+.7,.40],[.31,.33,.40],'.74 .80 .78 1')
-        fixed(f'bath_{idx}_basin','ellipsoid',[13.08,cy+.7,.88],[.29,.30,.08],'.94 .95 .90 1')
-        fixed(f'bath_{idx}_toilet_base','ellipsoid',[12.92,cy-.6,.23],[.23,.30,.23],'.94 .95 .90 1')
-        fixed(f'bath_{idx}_toilet_seat','ellipsoid',[12.92,cy-.6,.505],[.25,.34,.045],'.94 .95 .90 1')
-        fixed(f'bath_{idx}_toilet_tank','box',[13.28,cy-.6,.58],[.10,.25,.30],'.94 .95 .90 1')
+        fixed(f'bath_{idx}_vanity','box',[13.28,cy+.7,.45],[.31,.33,.35],'.74 .80 .78 1')
+        fixed(f'bath_{idx}_vanity_kick','box',[13.28,cy+.7,.05],[.27,.29,.05],'.45 .52 .50 1')
+        for dy in (-.16,.16):
+            fixed(f'bath_{idx}_vanity_door_{dy}','box',[12.966,cy+.7+dy,.45],[.004,.155,.33],'.80 .86 .84 1',contype='0',conaffinity='0')
+            fixed(f'bath_{idx}_vanity_handle_{dy}','box',[12.958,cy+.7+dy-.12,.60],[.006,.012,.05],'.30 .36 .36 1',contype='0',conaffinity='0')
+        fixed(f'bath_{idx}_basin','ellipsoid',[13.26,cy+.7,.88],[.29,.30,.08],'.94 .95 .90 1')
+        fixed(f'bath_{idx}_faucet_base','cylinder',[13.56,cy+.7,.89],[.015,.09],'.57 .65 .67 1',contype='0',conaffinity='0')
+        fixed(f'bath_{idx}_faucet_spout','cylinder',[13.48,cy+.7,.985],[.011,.08],'.57 .65 .67 1',euler='0 1.5707963 0',contype='0',conaffinity='0')
+        fixed(f'bath_{idx}_mirror_frame','box',[13.586,cy+.7,1.45],[.006,.40,.40],'.55 .44 .33 1',contype='0',conaffinity='0')
+        fixed(f'bath_{idx}_mirror','box',[13.577,cy+.7,1.45],[.004,.37,.37],'.82 .88 .90 1',contype='0',conaffinity='0')
+        # 落地式马桶：底座 + 靠墙水箱连体，消除悬空观感。
+        fixed(f'bath_{idx}_toilet_pedestal','box',[12.92,cy-.6,.11],[.13,.16,.11],'.90 .91 .87 1')
+        fixed(f'bath_{idx}_toilet_bowl','ellipsoid',[13.06,cy-.58,.30],[.27,.24,.14],'.94 .95 .90 1')
+        fixed(f'bath_{idx}_toilet_seat','ellipsoid',[13.06,cy-.58,.455],[.21,.27,.035],'.96 .97 .93 1')
+        fixed(f'bath_{idx}_toilet_tank','box',[13.49,cy-.6,.58],[.10,.25,.30],'.94 .95 .90 1')
+        fixed(f'bath_{idx}_toilet_button','box',[13.49,cy-.6,.892],[.05,.06,.012],'.80 .82 .80 1',contype='0',conaffinity='0')
+        # 毛巾杆挂在各自北墙。
+        towel_y = -.752 if idx == 0 else 2.788
+        fixed(f'bath_{idx}_towel','box',[10.6,towel_y,.80],[.20,.012,.14],'.66 .74 .72 1',contype='0',conaffinity='0')
+        fixed(f'bath_{idx}_towel_bar','cylinder',[10.6,towel_y+(.012 if idx==0 else -.012),.92],[.008,.22],'.70 .74 .75 1',euler='0 1.5707963 0',contype='0',conaffinity='0')
     for idx,cy in enumerate((-1.3,2.2)):
         fixed(f'bath_{idx}_shower_tray','box',[11.9,cy,.025],[.52,.34,.025],'.90 .93 .91 1')
-        fixed(f'bath_{idx}_shower_pipe','cylinder',[11.35,cy+.20,1.0],[.018,.88],'.58 .68 .70 1')
-        fixed(f'bath_{idx}_shower_head','ellipsoid',[11.45,cy+.20,1.905],[.12,.09,.025],'.58 .68 .70 1')
+        fixed(f'bath_{idx}_shower_drain','cylinder',[11.9,cy,.052],[.028,.004],'.40 .46 .47 1',contype='0',conaffinity='0')
+        # 立柱落地，加横臂和花洒头，配两面玻璃挡水板。
+        fixed(f'bath_{idx}_shower_pipe','cylinder',[11.52,cy+.22,.95],[.016,.93],'.58 .68 .70 1')
+        fixed(f'bath_{idx}_shower_arm','cylinder',[11.60,cy+.22,1.865],[.009,.08],'.58 .68 .70 1',euler='0 1.5707963 0')
+        fixed(f'bath_{idx}_shower_head','ellipsoid',[11.68,cy+.22,1.83],[.10,.10,.02],'.58 .68 .70 1')
+        fixed(f'bath_{idx}_shower_glass_s','box',[11.9,cy-.355,.97],[.52,.012,.90],'.75 .88 .90 .22',contype='0',conaffinity='0')
+        fixed(f'bath_{idx}_shower_glass_w','box',[11.382,cy-.01,.97],[.012,.34,.90],'.75 .88 .90 .22',contype='0',conaffinity='0')
     chores=[]
     labels=['餐具杯','主卫漱口杯','客卫漱口杯','主卧水杯','次卧水杯','客卧水杯']
     for room,label in zip(rooms[1:],labels):
         x,y,_=room['visit']; source=[x+.9,y,.75]; target=[x+.9,y+.9,.75]
-        for role,point in [('source',source),('storage',target)]:
-            fixed(f"chore_{room['id']}_{role}",'box',[point[0],point[1],.725],[.26,.28,.025],'.65 .51 .36 1')
-            for dx in (-.20,.20):
-                fixed(f"chore_{room['id']}_{role}_leg_{dx}",'box',[point[0]+dx,point[1],.35],[.025,.23,.35],'.43 .35 .26 1')
+        cx=x+.9
+        # 连体边柜：两块任务台面 + 中间衔接柜体，整体是一条完整的餐边柜，
+        # 杯位坐标与台面高度保持不变（抓取计划依赖此契约）。
+        for role,py in (('source',y),('storage',y+.9)):
+            fixed(f"chore_{room['id']}_{role}",'box',[cx,py,.725],[.26,.28,.025],'.65 .51 .36 1')
+            fixed(f"chore_{room['id']}_{role}_cabinet",'box',[cx,py,.40],[.24,.25,.30],'.63 .49 .35 1')
+            fixed(f"chore_{room['id']}_{role}_kick",'box',[cx,py,.05],[.20,.21,.05],'.32 .26 .20 1')
+            fixed(f"chore_{room['id']}_{role}_door",'box',[cx-.246,py,.40],[.004,.115,.28],'.68 .54 .38 1',contype='0',conaffinity='0')
+            fixed(f"chore_{room['id']}_{role}_handle",'box',[cx-.253,py-.09,.55],[.006,.012,.05],'.25 .22 .18 1',contype='0',conaffinity='0')
+        fixed(f"chore_{room['id']}_filler_cabinet",'box',[cx,y+.45,.40],[.24,.14,.30],'.63 .49 .35 1')
+        fixed(f"chore_{room['id']}_filler_kick",'box',[cx,y+.45,.05],[.20,.10,.05],'.32 .26 .20 1')
+        fixed(f"chore_{room['id']}_baserail",'box',[cx,y+.45,.106],[.24,.72,.006],'.48 .37 .26 1')
         room['use']=label+'归位：夹取、抬升、搬运、放稳'
         chores.append({'name':'chore_'+room['id'],'label':label,'kind':'cup','area':room['id'],'room':room['id'],
                        'pos':source,'target':target,'size':[.025,.045],'color':'.28 .60 .63 1'})
