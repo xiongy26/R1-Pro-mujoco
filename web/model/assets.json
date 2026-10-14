@@ -282,5 +282,9 @@
   {
     "vfs": "assets/props/vase.obj",
     "url": "/assets/props/vase.obj"
+  },
+  {
+    "vfs": "assets/props/print.obj",
+    "url": "/assets/props/print.obj"
   }
 ]

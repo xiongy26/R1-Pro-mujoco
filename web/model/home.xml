@@ -74,6 +74,7 @@
     <mesh name="prop_mug" file="props/mug.obj" />
     <mesh name="prop_bottle" file="props/bottle.obj" />
     <mesh name="prop_vase" file="props/vase.obj" />
+    <mesh name="prop_print" file="props/print.obj" />
   </asset>
   <worldbody>
     <body name="base_link" pos="0 0 0.02" gravcomp="1">
@@ -649,7 +650,8 @@
     <geom name="shelf_table_leg_2.31_1.98" type="box" pos="2.31 1.98 0.35" size="0.025 0.025 0.35" rgba=".29 .22 .16 1" />
     <body name="printed_shelf" pos="1.98 -1.95 0.89">
       <freejoint name="printed_shelf_joint" />
-      <geom name="printed_shelf_geom" type="cylinder" pos="-0.07 0 0.12" size="0.024 0.045" rgba=".21 .64 .60 1" mass=".025" friction="3 .08 .04" condim="6" priority="1" solref=".002 1" solimp=".995 .999 .001" />
+      <geom name="printed_shelf_geom" type="cylinder" pos="-0.07 0 0.12" size="0.024 0.045" rgba=".21 .64 .60 0" mass=".025" friction="3 .08 .04" condim="6" priority="1" solref=".002 1" solimp=".995 .999 .001" />
+      <geom name="printed_shelf_visual" type="mesh" mesh="prop_print" pos="-0.07 0 0.075" rgba=".21 .64 .60 1" group="2" mass="0" contype="0" conaffinity="0" />
       <geom name="printed_shelf_deck_-0.12" type="box" pos="0 0 -0.12" size="0.2 0.3 0.008" rgba=".28 .68 .63 1" mass=".055" />
       <geom name="printed_shelf_deck_0" type="box" pos="0 0 0" size="0.2 0.3 0.008" rgba=".28 .68 .63 1" mass=".055" />
       <geom name="printed_shelf_post_-0.18_-0.28" type="box" pos="-0.18 -0.28 -0.06" size="0.009 0.009 0.06" rgba=".21 .58 .54 1" mass=".008" />

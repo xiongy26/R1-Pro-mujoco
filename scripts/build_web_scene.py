@@ -136,7 +136,15 @@ verts, faces = revolve(smooth_profile([
     (.0185, .124), (.0165, .10), (0.0, .095)]))
 write_obj(PROPS_DIR / 'vase.obj', verts, faces)
 
-for name, file in (('prop_mug', 'props/mug.obj'), ('prop_bottle', 'props/bottle.obj'), ('prop_vase', 'props/vase.obj')):
+# 刚下机的小花瓶打印件：轮廓收在碰撞圆柱包络内，口径带内凹。
+verts, faces = revolve(smooth_profile([
+    (0.0, 0.0), (.0165, 0.0), (.0218, .003), (.0240, .012), (.0245, .032), (.0235, .055),
+    (.0210, .070), (.0180, .078), (.0198, .083), (.0185, .0875), (.0140, .090),
+    (.0128, .086), (.0138, .081), (.0110, .074), (.0070, .069), (0.0, .067)]))
+write_obj(PROPS_DIR / 'print.obj', verts, faces)
+
+for name, file in (('prop_mug', 'props/mug.obj'), ('prop_bottle', 'props/bottle.obj'),
+                   ('prop_vase', 'props/vase.obj'), ('prop_print', 'props/print.obj')):
     ET.SubElement(next(el for el in root.iter('asset')), 'mesh', name=name, file=file)
 
 
@@ -264,7 +272,10 @@ rack = {'name': 'printed_shelf', 'label': '双层置物架', 'area': 'printer',
         'graspHeight': .12, 'graspOffset': [-.07, 0, 0]}
 rack_body = ET.SubElement(world, 'body', name=rack['name'], pos=fmt(printer_pos))
 ET.SubElement(rack_body, 'freejoint', name='printed_shelf_joint')
-geom(rack_body, 'printed_shelf_geom', 'cylinder', [-.07, 0, .12], [.024, .045], '.21 .64 .60 1', mass='.025', friction='3 .08 .04', condim='6', priority='1', solref='.002 1', solimp='.995 .999 .001')
+geom(rack_body, 'printed_shelf_geom', 'cylinder', [-.07, 0, .12], [.024, .045], '.21 .64 .60 0', mass='.025', friction='3 .08 .04', condim='6', priority='1', solref='.002 1', solimp='.995 .999 .001')
+# 打印件外观：小花瓶网格贴住碰撞圆柱包络（底对底、同高），圆柱只承担碰撞与抓取契约。
+ET.SubElement(rack_body, 'geom', name='printed_shelf_visual', type='mesh', mesh='prop_print',
+              pos=fmt([-.07, 0, .075]), rgba='.21 .64 .60 1', group='2', mass='0', contype='0', conaffinity='0')
 for z in (-.12, 0):
     geom(rack_body, f'printed_shelf_deck_{z}', 'box', [0, 0, z], [.20, .30, .008], '.28 .68 .63 1', mass='.055')
 for px in (-.18, .18):
