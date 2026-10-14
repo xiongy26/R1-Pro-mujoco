@@ -91,12 +91,13 @@ for name, pos, size in [('basket_left', [-.28, 1.96, .67], [.018, .27, .10]),
                         ('basket_back', [0, 2.23, .67], [.262, .018, .10]),
                         ('basket_front', [0, 1.69, .67], [.262, .018, .10])]:
     fixed(name, 'box', pos, size, '.64 .50 .32 1')
-# 桌面收纳托盘。
-fixed('tray_bottom', 'box', [1.98, -.03, .760], [.20, .30, .01], '.35 .46 .44 1')
+# 桌面收纳托盘：四边围栏的木色托盘（开口朝向曾让它远看像簸箕，故补齐围栏并换色区分）。
+fixed('tray_bottom', 'box', [1.98, -.03, .760], [.20, .30, .01], '.48 .32 .20 1')
 for name, pos, size in [('tray_back', [2.18, -.03, .793], [.009, .30, .023]),
+                        ('tray_front', [1.78, -.03, .793], [.009, .30, .023]),
                         ('tray_left', [1.98, -.33, .793], [.191, .009, .023]),
                         ('tray_right', [1.98, .27, .793], [.191, .009, .023])]:
-    fixed(name, 'box', pos, size, '.38 .49 .46 1')
+    fixed(name, 'box', pos, size, '.55 .38 .24 1')
 # 餐桌向前移 40 cm，给收纳台与餐桌之间留出 1.25 m 通行空间。
 for g in world.findall('geom'):
     if g.get('name','').startswith(('table_', 'tray_')):
