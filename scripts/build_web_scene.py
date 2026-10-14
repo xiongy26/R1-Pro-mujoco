@@ -229,7 +229,8 @@ ET.SubElement(world, 'geom', name='table_vase_visual', type='mesh', mesh='prop_v
 for i, (dx, dy, col) in enumerate([(-.012, .006, '.79 .36 .40 1'), (.011, .009, '.84 .72 .32 1'), (.002, -.013, '.83 .81 .76 1')]):
     fixed(f'vase_stem_{i}', 'cylinder', [2.32 + dx, -.18 + dy, .868], [.0022, .048], '.48 .60 .36 1', contype='0', conaffinity='0')
     fixed(f'vase_bloom_{i}', 'ellipsoid', [2.32 + dx, -.18 + dy, .924], [.014, .013, .012], col, contype='0', conaffinity='0')
-# 家用长柄簸箕：外宽 28 cm、深 25 cm、挡边 4 cm，柜旁固定收纳位。
+# 家用长柄簸箕：外宽 28 cm、深 25 cm，前唇 2 cm、侧壁向后渐升到 7 cm、后背 10 cm，
+# 手柄（Φ22 mm、约 24° 后倾）从后背外侧一直连到顶部握把，柜旁固定收纳位。
 # 工具区的簸箕是自由刚体，由夹爪搬运。
 dustpan_storage = [.2, -3.3, 0]
 dustpan_work = [1.0, .75, 0]
@@ -237,19 +238,26 @@ dustpan = ET.SubElement(world, 'body', name='dustpan', pos=fmt(dustpan_storage))
 ET.SubElement(dustpan, 'freejoint', name='dustpan_joint')
 def pan(name, pos, size, **kwargs):
     kwargs.setdefault('mass', '.03')
-    return geom(dustpan, 'dustpan_' + name, 'box', pos, size, '.22 .33 .34 1',
+    return geom(dustpan, 'dustpan_' + name, 'box', pos, size, '.70 .74 .71 1',
                 solref='.004 1', solimp='.995 .999 .001', **kwargs)
 pan('ramp', [0, -.075, .005], [.128, .05, .002], euler='.06 0 0', friction='.65 .005 .0001')
 pan('base', [0, .05, .006], [.128, .075, .004])
+# 侧壁：前唇 1.8 cm 平齐、上段墙升至 8.5 cm，顶端一条由唇沿斜升到后背顶（10 cm）
+# 的模塑沿口板，围出连续的簸箕斗体。
 for side in (-1, 1):
-    pan('side_' + str(side), [side * .134, 0, .022], [.006, .125, .020])
-pan('back', [0, .119, .022], [.14, .006, .020])
+    pan('side_rail_' + str(side), [side * .134, 0, .011], [.006, .125, .009], mass='.012')
+    pan('side_wall_' + str(side), [side * .134, .034, .052], [.006, .079, .033], mass='.02')
+    pan('side_rim_' + str(side), [side * .134, .034, .06], [.0065, .0885, .003],
+        euler='.4689 0 0', mass='.008')
+pan('back', [0, .119, .05], [.14, .006, .05])
 # Rubber feet keep a household plastic dustpan steady without fixing it to the world.
 for x in (-.105,.105):
     for y in (-.08,.08):
         geom(dustpan,f'dustpan_foot_{x}_{y}','cylinder',[x,y,.001],[.012,.001],'.12 .15 .14 1',mass='.03',friction='8 .15 .06',condim='6',solref='.004 1')
-geom(dustpan, 'dustpan_handle', 'cylinder', [0, .303, .46], [.009, .451], '.28 .34 .33 1', mass='.02', quat='0.97298 -0.23089 0 0')
-geom(dustpan, 'dustpan_grip', 'cylinder', [0, .503, .87], [.024, .045], '.16 .23 .20 1', mass='.015', friction='4 .15 .06', condim='6', priority='1', solref='.002 1', solimp='.995 .999 .001')
+# 手柄下端嵌进后背外侧的固定座，上端到握把中心，夹爪抓取契约点 [0,.503,.87] 不变。
+geom(dustpan, 'dustpan_handle', 'cylinder', [0, .3125, .45], [.011, .4612], '.28 .34 .33 1', mass='.025', quat='0.97742 -0.21131 0 0')
+geom(dustpan, 'dustpan_neck', 'box', [0, .131, .036], [.015, .016, .024], '.28 .34 .33 1', mass='.01')
+geom(dustpan, 'dustpan_grip', 'cylinder', [0, .503, .87], [.024, .045], '.16 .23 .20 1', mass='.015', quat='0.97742 -0.21131 0 0', friction='4 .15 .06', condim='6', priority='1', solref='.002 1', solimp='.995 .999 .001')
 fixed('cleaning_dock', 'box', [.2, -3.3, .001], [.20, .175, .001], '.28 .44 .38 1', contype='0', conaffinity='0')
 
 # 大型封闭式 FDM 打印机，前方留出机器人取件通道。
