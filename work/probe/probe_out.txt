@@ -1,0 +1,5 @@
+folded travel: right hand=(-0.17,-0.90,0.86)
+kitchen grasp upright: dist=0.0000 angle=0.0004 torso=[0.281, 0.177, -0.098, 0.297]
+kitchen above  upright: dist=0.0000 angle=0.0003 torso=[0.233, 0.129, -0.056, 0.25]
+dustpan grasp upright: dist=0.0000 angle=0.0005 torso=[0.245, 0.208, -0.15, 0.226]
+done

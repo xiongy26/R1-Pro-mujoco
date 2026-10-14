@@ -470,22 +470,28 @@ def chore_seeds(config):
     adrs = [int(m.joint(n).qposadr[0]) for n in names]
     bounds = np.array([m.joint(n).range for n in names])
     site = m.site('grasp_site').id
-    home = d.qpos[adrs].copy()
-    x = home.copy()
+    # 自然起始姿态：直立躯干 + 垂臂收肘；抓取时躯干只在必要时小幅前倾，不再弓背。
+    natural = dict(config['home'])
+    for i in range(1, 5): natural[f'torso_joint{i}'] = 0.
+    for i, q in enumerate((.95, -.12, 0., -1.25, 0., -.15, 0.), 1): natural[f'right_arm_joint{i}'] = q
+    for n,q in natural.items(): d.qpos[m.joint(n).qposadr] = q
+    mujoco.mj_forward(m, d)
+    x = d.qpos[adrs].copy()
+    start = x.copy()
     def solve(point, base, rot=None):
         nonlocal x
         for n, q in zip(('base_slide_x', 'base_slide_y', 'base_hinge_z'), base):
             d.qpos[m.joint(n).qposadr] = q
         desired = np.eye(3) if rot is None else rot
         anchor = x.copy()
-        # 姿态正则约束避免不必要地扭转躯干；允许弯腰够到沙发坐垫。
+        # 姿态正则避免不必要地扭转躯干；躯干向直立回拉，够低位物品时位置误差仍占优、允许弯腰。
         weights = np.array([.04, .04, .04, .04] + [.006] * 7)
 
         def error(q):
             d.qpos[adrs] = q
             mujoco.mj_forward(m, d)
             r = Rotation.from_matrix(desired.T @ d.site_xmat[site].reshape(3, 3)).as_rotvec()
-            return np.r_[9 * (d.site_xpos[site] - point), r, weights * (q - anchor), .025 * (q[:3] - home[:3])]
+            return np.r_[9 * (d.site_xpos[site] - point), r, weights * (q - anchor), .05 * q[:4]]
 
         result = least_squares(error, x, bounds=(bounds[:, 0] + 1e-4, bounds[:, 1] - 1e-4), max_nfev=1200)
         x = result.x
@@ -502,7 +508,7 @@ def chore_seeds(config):
     for item in config['items']:
         if item.get('room'):
             config['plans'][item['name']]={'grasp':grasp,'above':above,'place':grasp,'placeAbove':above}
-    x=home.copy()
+    x=start.copy()
     point=np.array(dustpan_storage)+[0,.503,.87]
     base=[dustpan_storage[0]-.67,dustpan_storage[1]+.453,0]
     rot=Rotation.from_euler('y',-np.pi/2).as_matrix()

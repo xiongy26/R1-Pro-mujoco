@@ -289,7 +289,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       add('先抬臂，避开物品和家具',3,grip(.05),{cartesian:{item,raise:true},object:item.name});
       navigation(`靠近${item.room ? config.layout.rooms.find(r=>r.id===item.room).name : area === 'desk' ? '桌面' : '沙发'}上的${item.label}`, item.base, 6);
       sequence.at(-1).goalObject=item;
-      cart(`对准${item.label}`,4,item,false,liftHeight,{object:item.name}); sequence.at(-1).target=grip(.05);
+      cart(`对准${item.label}`,4,item,false,liftHeight,{object:item.name,arc:item.room?.16:0}); sequence.at(-1).target=grip(.05);
       cart(`接近${item.label}`,3,item,false,0);
       add(`夹持${item.label}`, 2, grip(item.close), { check: 'grip' });
       cart(`提起${item.label}`,4,item,false,liftHeight,{carrying:true, fixedPick:true});
@@ -311,7 +311,14 @@ export async function createSimulation(read, onProgress = () => {}) {
 
   function travelPose() {
     const travel={...config.home};
-    for(const side of ['left','right']) for(const [i,q] of [[1,0],[2,0],[3,0],[4,-1],[5,0],[6,0],[7,0]])travel[side+'_arm_joint'+i]=q;
+    // 行进姿态：躯干直立，双臂垂于体侧微屈肘（joint1=0 是平举前伸，需偏置下垂）。
+    const fold={torso_joint1:0,torso_joint2:0,torso_joint3:0,torso_joint4:0};
+    for(const side of ['left','right']){
+      fold[side+'_arm_joint1']=.95;fold[side+'_arm_joint2']=side==='left'?.12:-.12;
+      fold[side+'_arm_joint3']=0;fold[side+'_arm_joint4']=-1.25;fold[side+'_arm_joint5']=0;
+      fold[side+'_arm_joint6']=-.15;fold[side+'_arm_joint7']=0;
+    }
+    for(const [n,q] of Object.entries(fold))travel[n]=q;
     return travel;
   }
   function buildTour() {
@@ -619,6 +626,8 @@ export async function createSimulation(read, onProgress = () => {}) {
       controller.brushXY??=[0,0];for(let k=0;k<2;k++){controller.brushXY[k]=Math.max(-.2,Math.min(.2,controller.brushXY[k]+(xy[k]-object[k])*.08));desired[k]+=controller.brushXY[k];}
     }
     if(stage.retract) {desired=cartStart.map((v,k)=>v+(k===0?-(stage.retractDistance??.24):k===2?.02:0)*blend);rotation=cartRotation;}
+    // 对准中段沿抬升弧线横移：关节空间大幅换姿时手臂物理滞后会下坠，鼓包使其保持高位不扫过物品。
+    if(stage.arc && !stage.carrying) desired[2]+=Math.sin(Math.PI*Math.min(1,blend))*stage.arc;
     if(stage.cartesian) rotation=blendRotation(cartRotation,rotation,blend);
     const actualError=desired.map((v,k)=>v-data.site_xpos[handSite*3+k]);
     if(stage.carrying) { const ground=stage.brush && !stage.cartesian.height ? contacts('broom').brushSupportForce : null;for(let k=0;k<3;k++){cartIntegral[k]=stage.panSupportZ!==undefined && k===2 ? 0 : Math.max(-.05,Math.min(.05,cartIntegral[k]+(ground!==null && k===2 ? Math.max(-.001,Math.min(.001,(ground-2)*.0005)) : actualError[k]*.12)));desired[k]+=cartIntegral[k];} }

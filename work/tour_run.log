@@ -1,0 +1,32 @@
+0.0 收拢双臂，准备全屋巡回
+3.0 前往客厅
+12.4 客厅：双手清扫、杂物收纳与工具取放
+15.4 前往厨房
+62.3 厨房：餐具杯归位：夹取、抬升、搬运、放稳
+65.3 前往主卫
+94.3 主卫：主卫漱口杯归位：夹取、抬升、搬运、放稳
+97.3 前往客卫
+139.4 客卫：客卫漱口杯归位：夹取、抬升、搬运、放稳
+142.4 前往客卧
+199.5 客卧：客卧水杯归位：夹取、抬升、搬运、放稳
+202.5 前往次卧
+250.8 次卧：次卧水杯归位：夹取、抬升、搬运、放稳
+253.8 前往主卧
+300.8 主卧：主卧水杯归位：夹取、抬升、搬运、放稳
+303.8 全屋巡回完成，返回客厅待命区
+399.7 完成
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 必须有真实双侧接触
+    at file:///home/xy/multica_workspaces_desktop-multica.xiongy.space/merope-sal5-517836feb70a/mero-36-8e026be79038/worktree/scripts/test_web_sim.mjs:77:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
