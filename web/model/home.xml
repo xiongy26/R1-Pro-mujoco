@@ -71,6 +71,9 @@
     <mesh name="right_realsense_link_collision" file="r1_pro/meshes/right_realsense_link_collision.STL" />
     <mesh name="right_gripper_finger_link1" file="r1_pro/meshes/right_gripper_finger_link1.obj" />
     <mesh name="right_gripper_finger_link2" file="r1_pro/meshes/right_gripper_finger_link2.obj" />
+    <mesh name="prop_mug" file="props/mug.obj" />
+    <mesh name="prop_bottle" file="props/bottle.obj" />
+    <mesh name="prop_vase" file="props/vase.obj" />
   </asset>
   <worldbody>
     <body name="base_link" pos="0 0 0.02" gravcomp="1">
@@ -413,6 +416,10 @@
     <geom name="kitchen_board" type="box" pos="6.35 -3.72 0.949" size="0.13 0.19 0.009" rgba=".78 .62 .42 1" contype="0" conaffinity="0" />
     <geom name="kitchen_kettle" type="cylinder" pos="7.45 -3.68 1.005" size="0.055 0.065" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
     <geom name="kitchen_kettle_knob" type="sphere" pos="7.45 -3.68 1.085" size="0.014" rgba=".45 .50 .51 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_spout" type="cylinder" pos="7.528 -3.68 1.048" size="0.0065 0.034" rgba=".75 .76 .77 1" euler="0 0.85 0" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_handle_l" type="cylinder" pos="7.45 -3.636 1.072" size="0.0042 0.032" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_handle_r" type="cylinder" pos="7.45 -3.724 1.072" size="0.0042 0.032" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_handle_bar" type="cylinder" pos="7.45 -3.68 1.102" size="0.0042 0.048" rgba=".75 .76 .77 1" euler="1.5707963 0 0" contype="0" conaffinity="0" />
     <geom name="bath_0_vanity" type="box" pos="13.28 -1.75 0.45" size="0.31 0.33 0.35" rgba=".74 .80 .78 1" />
     <geom name="bath_0_vanity_kick" type="box" pos="13.28 -1.75 0.05" size="0.27 0.29 0.05" rgba=".45 .52 .50 1" />
     <geom name="bath_0_vanity_door_-0.16" type="box" pos="12.966 -1.91 0.45" size="0.004 0.155 0.33" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
@@ -590,12 +597,28 @@
     <geom name="plant_foliage_a" type="sphere" pos="-2.7 -2.55 0.4" size="0.17" rgba=".36 .52 .30 1" contype="0" conaffinity="0" />
     <geom name="plant_foliage_b" type="sphere" pos="-2.58 -2.44 0.32" size="0.12" rgba=".40 .56 .33 1" contype="0" conaffinity="0" />
     <geom name="plant_foliage_c" type="sphere" pos="-2.8 -2.62 0.32" size="0.11" rgba=".33 .48 .28 1" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_stem_0" type="cylinder" pos="-2.75 -2.52 0.32" size="0.005 0.12" rgba=".45 .58 .34 1" euler="0.010 0.017 0" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_stem_1" type="cylinder" pos="-2.64 -2.53 0.335" size="0.005 0.135" rgba=".45 .58 .34 1" euler="-0.006 0.018 0" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_stem_2" type="cylinder" pos="-2.69 -2.61 0.31" size="0.005 0.11" rgba=".45 .58 .34 1" euler="-0.009 -0.002 0" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_0" type="ellipsoid" pos="-2.8 -2.5 0.34" size="0.048 0.013 0.026" rgba=".32 .50 .30 1" euler="0 -0.50 2.68" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_1" type="ellipsoid" pos="-2.61 -2.61 0.38" size="0.048 0.013 0.026" rgba=".38 .55 .32 1" euler="0 0.60 -0.59" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_2" type="ellipsoid" pos="-2.74 -2.44 0.44" size="0.048 0.013 0.026" rgba=".32 .50 .30 1" euler="0 1.10 1.92" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_3" type="ellipsoid" pos="-2.58 -2.47 0.47" size="0.048 0.013 0.026" rgba=".38 .55 .32 1" euler="0 0.90 0.59" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_4" type="ellipsoid" pos="-2.83 -2.59 0.5" size="0.048 0.013 0.026" rgba=".32 .50 .30 1" euler="0 0.30 -2.84" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_5" type="ellipsoid" pos="-2.67 -2.41 0.53" size="0.048 0.013 0.026" rgba=".38 .55 .32 1" euler="0 -0.80 1.36" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_6" type="ellipsoid" pos="-2.76 -2.68 0.56" size="0.048 0.013 0.026" rgba=".32 .50 .30 1" euler="0 1.40 -2.00" contype="0" conaffinity="0" />
+    <geom name="plant_foliage_leaf_7" type="ellipsoid" pos="-2.59 -2.66 0.6" size="0.048 0.013 0.026" rgba=".38 .55 .32 1" euler="0 -0.40 -0.79" contype="0" conaffinity="0" />
     <geom name="art_frame_a" type="box" pos="-1.65 2.786 1.35" size="0.55 0.008 0.34" rgba=".45 .35 .25 1" contype="0" conaffinity="0" />
     <geom name="art_inner_a" type="box" pos="-1.65 2.778 1.35" size="0.51 0.004 0.3" rgba=".78 .72 .60 1" contype="0" conaffinity="0" />
     <geom name="art_frame_b" type="box" pos="0.9 2.786 1.25" size="0.22 0.008 0.28" rgba=".45 .35 .25 1" contype="0" conaffinity="0" />
     <geom name="art_inner_b" type="box" pos="0.9 2.778 1.25" size="0.18 0.004 0.24" rgba=".62 .70 .66 1" contype="0" conaffinity="0" />
-    <geom name="table_vase" type="cylinder" pos="2.32 -0.18 0.775" size="0.032 0.055" rgba=".60 .66 .68 1" contype="0" conaffinity="0" />
-    <geom name="table_vase_bloom" type="sphere" pos="2.32 -0.18 0.86" size="0.055" rgba=".70 .48 .42 1" contype="0" conaffinity="0" />
+    <geom name="table_vase_visual" type="mesh" mesh="prop_vase" pos="2.32 -0.18 0.75" rgba=".60 .66 .68 1" group="2" contype="0" conaffinity="0" />
+    <geom name="vase_stem_0" type="cylinder" pos="2.308 -0.174 0.868" size="0.0022 0.048" rgba=".48 .60 .36 1" contype="0" conaffinity="0" />
+    <geom name="vase_bloom_0" type="ellipsoid" pos="2.308 -0.174 0.924" size="0.014 0.013 0.012" rgba=".79 .36 .40 1" contype="0" conaffinity="0" />
+    <geom name="vase_stem_1" type="cylinder" pos="2.331 -0.171 0.868" size="0.0022 0.048" rgba=".48 .60 .36 1" contype="0" conaffinity="0" />
+    <geom name="vase_bloom_1" type="ellipsoid" pos="2.331 -0.171 0.924" size="0.014 0.013 0.012" rgba=".84 .72 .32 1" contype="0" conaffinity="0" />
+    <geom name="vase_stem_2" type="cylinder" pos="2.322 -0.193 0.868" size="0.0022 0.048" rgba=".48 .60 .36 1" contype="0" conaffinity="0" />
+    <geom name="vase_bloom_2" type="ellipsoid" pos="2.322 -0.193 0.924" size="0.014 0.013 0.012" rgba=".83 .81 .76 1" contype="0" conaffinity="0" />
     <body name="dustpan" pos="0.2 -3.3 0">
       <freejoint name="dustpan_joint" />
       <geom name="dustpan_ramp" type="box" pos="0 -0.075 0.005" size="0.128 0.05 0.002" rgba=".22 .33 .34 1" solref=".004 1" solimp=".995 .999 .001" euler=".06 0 0" friction=".65 .005 .0001" mass=".03" />
@@ -636,53 +659,94 @@
     </body>
     <body name="desk_cup" pos="1.56 -0.77 0.75" euler="0 0 0">
       <freejoint name="desk_cup_joint" />
-      <geom name="desk_cup_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".36 .52 .61 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="desk_cup_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".36 .52 .61  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="desk_cup_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".36 .52 .61 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="desk_bottle" pos="1.73 -0.42 0.75" euler="0 0 0">
       <freejoint name="desk_bottle_joint" />
-      <geom name="desk_bottle_geom" type="cylinder" pos="0 0 0.07" size="0.026 0.07" rgba=".43 .60 .52 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="desk_bottle_geom" type="cylinder" pos="0 0 0.07" size="0.026 0.07" rgba=".43 .60 .52  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="bottle_neck_col" type="cylinder" pos="0 0 0.151" size="0.014 0.012" rgba=".43 .60 .52 1" mass=".012" group="3" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="bottle_cap_col" type="cylinder" pos="0 0 0.167" size="0.015 0.005" rgba=".43 .60 .52 1" mass=".005" group="3" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="desk_bottle_visual" type="mesh" mesh="prop_bottle" pos="0 0 0" rgba=".43 .60 .52 1" group="2" mass="0" contype="0" conaffinity="0" />
+      <geom name="desk_bottle_label" type="cylinder" pos="0 0 0.05" size="0.0266 0.021" rgba=".87 .85 .74 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="desk_bottle_cap" type="cylinder" pos="0 0 0.1665" size="0.0155 0.0058" rgba=".93 .93 .91 1" contype="0" conaffinity="0" mass="0" group="2" />
     </body>
     <body name="desk_toy" pos="1.59 -0.11 0.75" euler="0 0 -0.2">
       <freejoint name="desk_toy_joint" />
       <geom name="desk_toy_geom" type="box" pos="0 0 0.035" size="0.029 0.027 0.035" rgba=".76 .43 .25 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="desk_toy_stud_-0.0145_-0.013" type="cylinder" pos="-0.0145 -0.013 0.0742" size="0.0072 0.0042" rgba=".80 .49 .29 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="desk_toy_stud_-0.0145_0.013" type="cylinder" pos="-0.0145 0.013 0.0742" size="0.0072 0.0042" rgba=".80 .49 .29 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="desk_toy_stud_0.0145_-0.013" type="cylinder" pos="0.0145 -0.013 0.0742" size="0.0072 0.0042" rgba=".80 .49 .29 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="desk_toy_stud_0.0145_0.013" type="cylinder" pos="0.0145 0.013 0.0742" size="0.0072 0.0042" rgba=".80 .49 .29 1" contype="0" conaffinity="0" mass="0" group="2" />
     </body>
     <body name="sofa_plush" pos="-2.26 1.77 0.5" euler="0 0 0">
       <freejoint name="sofa_plush_joint" />
-      <geom name="sofa_plush_geom" type="cylinder" pos="0 0 0.065" size="0.04 0.065" rgba=".70 .52 .37 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="sofa_plush_geom" type="cylinder" pos="0 0 0.065" size="0.04 0.065" rgba=".70 .52 .37  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="sofa_plush_body" type="ellipsoid" pos="0 0 0.055" size="0.04 0.04 0.056" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_head" type="ellipsoid" pos="0 0 0.128" size="0.032 0.03 0.031" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_ear_-0.022" type="sphere" pos="-0.022 0 0.153" size="0.012" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_ear_0.022" type="sphere" pos="0.022 0 0.153" size="0.012" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_eye_-0.011" type="sphere" pos="-0.011 -0.0285 0.132" size="0.0045" rgba=".16 .14 .12 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_eye_0.011" type="sphere" pos="0.011 -0.0285 0.132" size="0.0045" rgba=".16 .14 .12 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_muzzle" type="ellipsoid" pos="0 -0.0305 0.121" size="0.009 0.007 0.006" rgba=".88 .78 .62 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_arm_-0.043" type="ellipsoid" pos="-0.043 0 0.058" size="0.012 0.03 0.012" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_arm_0.043" type="ellipsoid" pos="0.043 0 0.058" size="0.012 0.03 0.012" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_leg_-0.019" type="ellipsoid" pos="-0.019 0 0.012" size="0.013 0.019 0.012" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_plush_leg_0.019" type="ellipsoid" pos="0.019 0 0.012" size="0.013 0.019 0.012" rgba=".70 .52 .37 1" contype="0" conaffinity="0" mass="0" group="2" />
     </body>
     <body name="sofa_remote" pos="-1.62 1.64 0.5" euler="0 0 -0.28">
       <freejoint name="sofa_remote_joint" />
       <geom name="sofa_remote_geom" type="box" pos="0 0 0.012" size="0.075 0.025 0.012" rgba=".18 .20 .21 1" mass=".06" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="sofa_remote_btn_0_0" type="cylinder" pos="-0.052 -0.012 0.0252" size="0.0032 0.0022" rgba=".75 .28 .22 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_0_1" type="cylinder" pos="-0.052 0 0.0252" size="0.0032 0.0022" rgba=".75 .28 .22 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_0_2" type="cylinder" pos="-0.052 0.012 0.0252" size="0.0032 0.0022" rgba=".75 .28 .22 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_1_0" type="cylinder" pos="-0.026 -0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_1_1" type="cylinder" pos="-0.026 0 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_1_2" type="cylinder" pos="-0.026 0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_2_0" type="cylinder" pos="0 -0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_2_1" type="cylinder" pos="0 0 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_2_2" type="cylinder" pos="0 0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_3_0" type="cylinder" pos="0.026 -0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_3_1" type="cylinder" pos="0.026 0 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_3_2" type="cylinder" pos="0.026 0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_4_0" type="cylinder" pos="0.052 -0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_4_1" type="cylinder" pos="0.052 0 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
+      <geom name="sofa_remote_btn_4_2" type="cylinder" pos="0.052 0.012 0.0252" size="0.0032 0.0022" rgba=".55 .60 .58 1" contype="0" conaffinity="0" mass="0" group="2" />
     </body>
     <body name="sofa_book" pos="-0.96 1.82 0.5" euler="0 0 0.22">
       <freejoint name="sofa_book_joint" />
       <geom name="sofa_book_geom" type="box" pos="0 0 0.02" size="0.08 0.035 0.02" rgba=".50 .40 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="sofa_book_pages" type="box" pos="0 0 0.0265" size="0.0735 0.0315 0.0125" rgba=".90 .88 .80 1" contype="0" conaffinity="0" mass="0" group="2" />
     </body>
     <body name="chore_kitchen" pos="6.9 -0.8 0.75" euler="0 0 0">
       <freejoint name="chore_kitchen_joint" />
-      <geom name="chore_kitchen_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_kitchen_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_kitchen_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="chore_bath_a" pos="11 -2.3 0.75" euler="0 0 0">
       <freejoint name="chore_bath_a_joint" />
-      <geom name="chore_bath_a_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bath_a_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bath_a_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="chore_bath_b" pos="11 1.2 0.75" euler="0 0 0">
       <freejoint name="chore_bath_b_joint" />
-      <geom name="chore_bath_b_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bath_b_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bath_b_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="chore_bed_a" pos="0.65 6 0.75" euler="0 0 0">
       <freejoint name="chore_bed_a_joint" />
-      <geom name="chore_bed_a_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bed_a_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bed_a_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="chore_bed_b" pos="6.15 6 0.75" euler="0 0 0">
       <freejoint name="chore_bed_b_joint" />
-      <geom name="chore_bed_b_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bed_b_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bed_b_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="chore_bed_c" pos="11.7 6 0.75" euler="0 0 0">
       <freejoint name="chore_bed_c_joint" />
-      <geom name="chore_bed_c_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bed_c_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="chore_bed_c_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
     <body name="broom_stand_left" pos="-1.532 -3.3 0.45">
       <joint name="broom_stand_left_joint" type="slide" axis="-1 0 0" range="0 .14" damping="5" />

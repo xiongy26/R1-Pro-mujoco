@@ -62,6 +62,8 @@
 ## 4. 自研内容（无第三方许可义务）
 
 - `assets/scene_parts/furniture/sofa.xml`、`cabinet.xml`、`lamp.xml`：简单几何组合。
+- `assets/props/mug.obj`、`bottle.obj`、`vase.obj`：由 `scripts/build_web_scene.py`
+  程序化生成的旋转曲面网格（杯子带把手、水瓶带瓶肩瓶口、花瓶轮廓），无外部来源。
 - `r1pro_demo/` 全部 Python 模块、`run_demo.py`、`run_viewer.py`、`scripts/` 全部脚本。
 
 ## 5. 已知简化声明（与方案一致）

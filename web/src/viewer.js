@@ -116,31 +116,8 @@ export function createViewer(container, sim) {
   }
   function mjName(type, id) { return sim.mj.mj_id2name(m, sim.mj.mjtObj['mjOBJ_' + type].value, id) || ''; }
 
-  // 几何细节跟随同一个物理物体，不另行设置运动坐标。
-  const cup = details.get('desk_cup_geom');
-  deco(new THREE.TorusGeometry(.025, .003, 8, 28), 0xe1e4dc, [0, 0, .044], cup);
-  const cupInside = deco(cylinder(.022, .004), 0x463323, [0, 0, .042], cup); cupInside.castShadow = false;
-  const handle = deco(new THREE.TorusGeometry(.024, .0045, 8, 28), 0x758e94, [.035, 0, 0], cup);
-  handle.rotation.x = Math.PI / 2; handle.scale.x = .75;
-  const bottle = details.get('desk_bottle_geom');
-  deco(cylinder(.014, .024), 0x618478, [0, 0, .081], bottle);
-  deco(cylinder(.015, .010), 0xdfdfd2, [0, 0, .097], bottle);
-  const label = deco(cylinder(.0264, .047), 0xd8d7be, [0, 0, -.009], bottle);
-  label.material.roughness = .95;
-  const block = details.get('desk_toy_geom');
-  for (const x of [-.014, .014]) for (const y of [-.012, .012]) deco(cylinder(.007, .008), 0xd39551, [x, y, .038], block);
-  const plush = details.get('sofa_plush_geom');
-  plush.geometry = sphere(.040); plush.geometry.scale(1, 1, 1.62);
-  // 子部件形状按自身尺寸，不继承额外拉伸。
-  const headToy = deco(sphere(.033), 0xb89973, [0, 0, .058], plush, fabric);
-  for (const x of [-.025, .025]) deco(sphere(.014), 0xa68a65, [x, 0, .080], plush, fabric);
-  for (const x of [-.009, .009]) deco(sphere(.0028), 0x252822, [x, -.031, .060], plush);
-  deco(sphere(.005), 0xead5ae, [0, -.032, .051], plush);
-  const remote = details.get('sofa_remote_geom');
-  for (let x = -.052; x <= .053; x += .020) for (let y of [-.012, 0, .012]) deco(cylinder(.0035, .003), x < -.03 ? 0xbc5543 : 0x8e9793, [x, y, .013], remote);
-  const book = details.get('sofa_book_geom');
-  deco(roundedBox(.151, .061, .033, .003), 0xe5dfc9, [0, 0, 0], book);
-  deco(new THREE.BoxGeometry(.006, .065, .001), 0xe8b48c, [-.055, 0, .0205], book);
+  // 杯 / 瓶 / 积木 / 毛绒 / 遥控器 / 书本的外观由模型内网格与几何细节直接还原，
+  // 不再用浏览器端贴片补形；这里只保留扫帚等未建模细节的追随装饰。
   const shaft = details.get('broom_shaft');
   const toolHandle = details.get('broom_handle');
   for (let z = -.04; z <= .04; z += .008) deco(new THREE.TorusGeometry(.0242, .0012, 5, 24), 0x405147, [0, 0, z], toolHandle);

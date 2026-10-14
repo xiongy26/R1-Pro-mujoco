@@ -96,6 +96,11 @@ def build_layout(fixed):
     fixed('kitchen_board','box',[6.35,-3.72,.949],[.13,.19,.009],'.78 .62 .42 1',contype='0',conaffinity='0')
     fixed('kitchen_kettle','cylinder',[7.45,-3.68,1.005],[.055,.065],'.75 .76 .77 1',contype='0',conaffinity='0')
     fixed('kitchen_kettle_knob','sphere',[7.45,-3.68,1.085],[.014],'.45 .50 .51 1',contype='0',conaffinity='0')
+    # 壶嘴与提梁，让水壶一眼可辨。
+    fixed('kitchen_kettle_spout','cylinder',[7.528,-3.68,1.048],[.0065,.034],'.75 .76 .77 1',euler='0 0.85 0',contype='0',conaffinity='0')
+    fixed('kitchen_kettle_handle_l','cylinder',[7.45,-3.636,1.072],[.0042,.032],'.75 .76 .77 1',contype='0',conaffinity='0')
+    fixed('kitchen_kettle_handle_r','cylinder',[7.45,-3.724,1.072],[.0042,.032],'.75 .76 .77 1',contype='0',conaffinity='0')
+    fixed('kitchen_kettle_handle_bar','cylinder',[7.45,-3.68,1.102],[.0042,.048],'.75 .76 .77 1',euler='1.5707963 0 0',contype='0',conaffinity='0')
     for idx,cy in enumerate((-2.45,1.05)):
         fixed(f'bath_{idx}_vanity','box',[13.28,cy+.7,.45],[.31,.33,.35],'.74 .80 .78 1')
         fixed(f'bath_{idx}_vanity_kick','box',[13.28,cy+.7,.05],[.27,.29,.05],'.45 .52 .50 1')
