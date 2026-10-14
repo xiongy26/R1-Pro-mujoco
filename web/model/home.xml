@@ -564,17 +564,17 @@
     <geom name="basket_right" type="box" pos="0.28 1.96 0.67" size="0.018 0.27 0.1" rgba=".64 .50 .32 1" />
     <geom name="basket_back" type="box" pos="0 2.23 0.67" size="0.262 0.018 0.1" rgba=".64 .50 .32 1" />
     <geom name="basket_front" type="box" pos="0 1.69 0.67" size="0.262 0.018 0.1" rgba=".64 .50 .32 1" />
-    <geom name="tray_bottom" type="box" pos="1.98 -0.43 0.76" size="0.2 0.3 0.01" rgba=".48 .32 .20 1" />
-    <geom name="tray_back" type="box" pos="2.18 -0.43 0.793" size="0.009 0.3 0.023" rgba=".55 .38 .24 1" />
-    <geom name="tray_front" type="box" pos="1.78 -0.43 0.793" size="0.009 0.3 0.023" rgba=".55 .38 .24 1" />
-    <geom name="tray_left" type="box" pos="1.98 -0.73 0.793" size="0.191 0.009 0.023" rgba=".55 .38 .24 1" />
-    <geom name="tray_right" type="box" pos="1.98 -0.13 0.793" size="0.191 0.009 0.023" rgba=".55 .38 .24 1" />
     <geom name="coffee_top" type="box" pos="-2 -0.35 0.39" size="0.65 0.34 0.025" rgba=".54 .34 .18 1" />
     <geom name="coffee_leg_-2.48" type="box" pos="-2.48 -0.35 0.18" size="0.035 0.25 0.18" rgba=".26 .21 .17 1" />
     <geom name="coffee_leg_-1.52" type="box" pos="-1.52 -0.35 0.18" size="0.035 0.25 0.18" rgba=".26 .21 .17 1" />
     <geom name="rug" type="box" pos="-1.8 -0.35 0.006" size="1.15 0.74 0.006" rgba=".73 .72 .63 1" contype="0" conaffinity="0" />
     <geom name="cabinet_body" type="box" pos="2.54 2.45 0.44" size="0.72 0.3 0.4" rgba=".53 .35 .20 1" />
     <geom name="cabinet_top" type="box" pos="2.54 2.45 0.865" size="0.75 0.33 0.025" rgba=".57 .39 .22 1" />
+    <geom name="tray_bottom" type="box" pos="2.54 2.45 0.9" size="0.2 0.3 0.01" rgba=".48 .32 .20 1" />
+    <geom name="tray_back" type="box" pos="2.74 2.45 0.933" size="0.009 0.3 0.023" rgba=".55 .38 .24 1" />
+    <geom name="tray_front" type="box" pos="2.34 2.45 0.933" size="0.009 0.3 0.023" rgba=".55 .38 .24 1" />
+    <geom name="tray_left" type="box" pos="2.54 2.15 0.933" size="0.191 0.009 0.023" rgba=".55 .38 .24 1" />
+    <geom name="tray_right" type="box" pos="2.54 2.75 0.933" size="0.191 0.009 0.023" rgba=".55 .38 .24 1" />
     <geom name="tv_cabinet" type="box" pos="-2 -1.9 0.27" size="0.6 0.25 0.17" rgba=".50 .36 .22 1" />
     <geom name="tv_cabinet_kick" type="box" pos="-2 -1.9 0.04" size="0.54 0.21 0.04" rgba=".32 .26 .20 1" />
     <geom name="tv_cabinet_door_-0.15" type="box" pos="-2.15 -1.644 0.24" size="0.28 0.004 0.19" rgba=".55 .41 .26 1" contype="0" conaffinity="0" />

@@ -63,7 +63,7 @@ def is_allowed(a, b):
                  ('mattress', 'duvet'), ('mattress', 'pillow'),
                  ('frame', 'mattress'), ('frame', 'headboard'), ('mattress', 'headboard'),
                  ('counter', 'worktop'), ('worktop', 'sink'), ('worktop', 'kitchen_hob'),
-                 ('table_top', 'tray'), ('side_table_top', 'basket'), ('cabinet_body', 'cabinet_top'),
+                 ('cabinet_top', 'tray'), ('side_table_top', 'basket'), ('cabinet_body', 'cabinet_top'),
                  ('plinth', 'sofa_base'), ('sofa_base', 'sofa_cushion'), ('sofa_base', 'sofa_back'),
                  ('sofa_base', 'sofa_arm'), ('sofa_back', 'sofa_arm'), ('shower_tray', 'shower_pipe'),
                  ('shower_tray', 'shower_arm'), ('printer_plinth', 'printer'), ('printer_bed', 'printer_rail'), ('plinth', 'printer_column'),
