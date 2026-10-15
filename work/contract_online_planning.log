@@ -1,0 +1,3 @@
+PASS: obstacle insertion/removal, detour clearance, occupied goal, blocked corridor
+PASS: adaptive grid for narrow passage
+PASS: smooth wrist orientation interpolation

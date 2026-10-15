@@ -6,7 +6,7 @@ import { createSimulation } from '../web/src/simulation.js';
 
 const root = new URL('../', import.meta.url);
 const sim = await createSimulation(async path => new Uint8Array(await readFile(new URL(path, root))));
-assert.equal(sim.model.nq, 153); assert.equal(sim.model.nu, 27);
+assert.equal(sim.model.nq, 160 + 7 * sim.config.items.filter(i=>i.room).length); assert.equal(sim.model.nu, 27);
 const result = { engine: sim.mj.mj_versionString(), toolGripAssist: sim.config.toolGripAssist,
   controllerSha256: createHash('sha256').update(await readFile(new URL('web/src/simulation.js',root))).digest('hex'),
   plannerSha256: createHash('sha256').update(await readFile(new URL('web/src/planning.js',root))).digest('hex'),
@@ -20,7 +20,7 @@ for (const mode of modes) {
   let minimumContact = null;
   let label = '', minimumDistance = 0, floorForcePeak = 0, floorSupportSamples = 0, bilateralSamples = 0;
   const started = Date.now();
-  for (let i = 0; i < 600000 && sim.state.running; i++) {
+  for (let i = 0; i < 600000 && sim.running; i++) {
     sim.step();
     if (i % 25 === 0) {
       assert.ok(Array.from(sim.data.qpos).every(Number.isFinite), 'NaN qpos');
@@ -54,11 +54,11 @@ for (const mode of modes) {
     if(!process.argv.includes('--shelf-available')) assert.ok(shelfLift && shelfLift.lift >= .05 && shelfLift.hold >= 1, '打印件需真实抬升并保持');
   }
   const placements = {};
-  for (const item of sim.config.items.filter(item => mode === 'all' || mode === item.area)) {
+  for (const item of sim.config.items.filter(item => (mode === 'all' && !item.room) || mode === item.area || (mode === 'home' && item.room))) {
     const p = sim.bodyPosition(item.name);
     const address = sim.model.body_dofadr[sim.bodies[item.name]];
     const speed = Math.hypot(...sim.data.qvel.slice(address, address + 3));
-    if (item.area === 'desk') {
+    if (item.area !== 'sofa') {
       assert.ok(Math.hypot(p[0] - item.target[0], p[1] - item.target[1]) < .08, item.name);
       assert.ok(Math.abs(p[2] - item.target[2]) < .035, item.name);
     } else {
@@ -68,7 +68,8 @@ for (const mode of modes) {
     placements[item.name] = { position: p, speed };
   }
   const debris = sim.config.debris.map(item => ({ name: item.name, position: sim.bodyPosition(item.name) }));
-  const collected = debris.filter(({ position: p }) => p[1] > .62 && p[1] < 1.18 && p[0] > .68 && p[0] < 1.28 && p[2] < .13).length;
+  const panCenter=sim.bodyPosition('dustpan');
+  const collected = debris.filter(({ position: p }) => Math.abs(p[0]-panCenter[0]) < sim.config.dustpan.innerHalfWidth && Math.abs(p[1]-panCenter[1]) < sim.config.dustpan.innerDepth/2 && p[2] < .06).length;
   if (mode === 'all' || mode === 'sweep') {
     assert.ok(collected >= 8, `簸箕最终收集 ${collected}/10`);
     assert.ok(floorSupportSamples >= 40 && floorForcePeak > .2, '刷头需要实际地面支持力');
@@ -80,7 +81,7 @@ for (const mode of modes) {
 }
 // 已有架子时应跳过制造和取件，仍使用物理架子收纳。
 sim.start('print', {shelfAvailable: true});
-for (let i=0; i<2000 && sim.state.running; i++) sim.step();
+for (let i=0; i<2000 && sim.running; i++) sim.step();
 assert.equal(sim.state.status, '完成');
 assert.ok(!sim.history.some(e => e.label.includes('逐层打印')));
 result.existingShelfSkipped = true;
@@ -90,12 +91,12 @@ for (const name of ['right_pad1', 'right_pad2']) {
   const g = sim.mj.mj_name2id(sim.model, sim.mj.mjtObj.mjOBJ_GEOM.value, name);
   sim.model.geom_contype[g] = 0; sim.model.geom_conaffinity[g] = 0;
 }
-for (let i = 0; i < 50000 && sim.state.running; i++) sim.step();
+for (let i = 0; i < 50000 && sim.running; i++) sim.step();
 assert.equal(sim.state.status, '任务停止'); assert.match(sim.state.error, /双侧接触/);
 assert.ok(!sim.state.toolLocked);
 result.missingContactFailure = sim.state.error;
 sim.reset(); assert.equal(sim.data.time, 0); assert.equal(sim.state.organized, 0); assert.equal(sim.state.cleaned, 0);
 await mkdir(new URL('evidence/cleaning/', root), { recursive: true });
 await writeFile(new URL('evidence/cleaning/physics-result.json', root), JSON.stringify(result, null, 2));
-console.log('PASS: 真实碎屑收集、刷头支持力、物品最终收纳、稳定性、穿透、零警告、接触缺失失败、重置');
+console.log(`PASS: ${modes.join(', ')} 任务物理验收、稳定性、穿透、零警告、接触缺失停止与重置`);
 sim.dispose();

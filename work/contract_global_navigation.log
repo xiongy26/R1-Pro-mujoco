@@ -1,0 +1,10 @@
+kitchen 完成 
+bath_a 完成 
+bath_b 完成 
+bed_c 完成 
+bed_b 完成 
+bed_a 完成 
+living 完成 
+station 完成 
+home 完成 
+PASS: all seven rooms, tool station, return, invalid/busy goals, persistent world

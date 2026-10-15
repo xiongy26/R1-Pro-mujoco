@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node(web/)
+node_modules/
+
+# 验证截图:可再生,不入库(重跑 scripts/check_*_browser.py 即可重新生成;
+# evidence 下的 JSON 物理验证结果与标定数据保留)
+evidence/**/*.png
+
+# 本地工具草稿
+.zcode/
+
+# OS / 编辑器
+.DS_Store
+Thumbs.db

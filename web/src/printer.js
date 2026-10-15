@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
 // 米制参数化工业 FDM 打印机；机械传动、面板和开门动画共用机柜坐标。
-export function createLargePrinter(scene) {
-  const machine = new THREE.Group(); machine.position.set(1.98, -1.95, 0); scene.add(machine);
+export function createLargePrinter(scene, position = [1.98,-1.95]) {
+  const machine = new THREE.Group(); machine.position.set(position[0],position[1],0); scene.add(machine);
   const paint = new THREE.MeshStandardMaterial({color:0x30383e,roughness:.42,metalness:.45});
   const silver = new THREE.MeshStandardMaterial({color:0xa6afb6,roughness:.28,metalness:.85});
   const black = new THREE.MeshStandardMaterial({color:0x171c20,roughness:.62,metalness:.2});

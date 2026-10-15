@@ -1,6 +1,7 @@
 // Online occupancy planning from a sensor snapshot; no scene-specific waypoints.
-export function planPath(start, goal, obstacles, radius = .28, resolution = .08) {
-  const lo = [-2.9, -2.7], hi = [3.7, 2.7];
+export function planPath(start, goal, obstacles, radius = .28, resolution = .08, bounds = [-2.9,3.7,-2.7,2.7]) {
+  const lo = [bounds[0],bounds[2]], hi = [bounds[1],bounds[3]];
+  if(![start,goal].every(p=>Array.isArray(p)&&p.length>=2&&p.slice(0,2).every((v,k)=>Number.isFinite(v)&&v>=lo[k]&&v<=hi[k]))) return null;
   const blocked = p => obstacles.some(o => Math.hypot(Math.max(0, Math.abs(p[0]-o.x)-o.hx), Math.max(0, Math.abs(p[1]-o.y)-o.hy)) < radius);
   const clear = (a,b) => { const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.025); for(let i=0;i<=n;i++) if(blocked(a.map((v,k)=>v+(b[k]-v)*i/Math.max(1,n)))) return false; return true; };
   if (blocked(start) || blocked(goal)) return null;
@@ -21,7 +22,7 @@ export function planPath(start, goal, obstacles, radius = .28, resolution = .08)
       if(cost<(costs.get(nk)??Infinity)){costs.set(nk,cost);parents.set(nk,c);open.push(n);}
     }
   }
-  if(!end) return resolution>.04 ? planPath(start,goal,obstacles,radius,.04) : null;
+  if(!end) return resolution>.04 ? planPath(start,goal,obstacles,radius,.04,bounds) : null;
   const route=[goal]; for(let c=end;parents.has(key(c));c=parents.get(key(c))) route.unshift(point(c)); route.unshift(start);
   if(!clear(start,route[1]) || !clear(route.at(-2),goal)) return null;
   const smooth=[start]; let i=0; while(i<route.length-1){let j=route.length-1;while(j>i+1&&!clear(route[i],route[j]))j--;smooth.push(route[j]);i=j;}
@@ -30,7 +31,7 @@ export function planPath(start, goal, obstacles, radius = .28, resolution = .08)
 
 // Geometry-derived simulated range sensor. Only collidable geometry in the base
 // height band is measured. No stored object initial positions enter this map.
-export function observeObstacles(model, data, robotBodies, excludedBodies = new Set()) {
+export function observeObstacles(model, data, robotBodies, excludedBodies = new Set(), heightBand = .64) {
   const out=[];
   for(let g=0;g<model.ngeom;g++) {
     if(!model.geom_contype[g] || robotBodies.has(model.geom_bodyid[g]) || excludedBodies.has(model.geom_bodyid[g]) || model.geom_type[g]===0) continue;
@@ -44,7 +45,7 @@ export function observeObstacles(model, data, robotBodies, excludedBodies = new 
       for(let k=0;k<3;k++)p[k]+=r[k*3]*a[0]+r[k*3+1]*a[1]+r[k*3+2]*a[2];
     }
     const e=[0,1,2].map(k=>ext.reduce((a,v,j)=>a+Math.abs(r[k*3+j])*v,0));
-    if(p[2]+e[2]<.08 || p[2]-e[2]>.64) continue;
+    if(p[2]+e[2]<.08 || p[2]-e[2]>heightBand) continue;
     out.push({id:g,x:p[0],y:p[1],hx:e[0],hy:e[1]});
   }
   return out;

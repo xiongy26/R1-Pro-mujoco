@@ -1,0 +1,9 @@
+{
+  "mouseRotate": true,
+  "mouseZoom": true,
+  "mousePan": true,
+  "navigationPreservesFree": true,
+  "followResumes": true,
+  "touchRotate": true,
+  "errors": []
+}

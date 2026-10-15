@@ -1,0 +1,182 @@
+[
+ {
+  "a": "hall_shoe_cabinet",
+  "b": "hall_shoe_cabinet_kick",
+  "depth": [
+   1.02,
+   0.3,
+   0.0
+  ]
+ },
+ {
+  "a": "house_wall_left_0",
+  "b": "house_wall_back_0",
+  "depth": [
+   0.06,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_left_0",
+  "b": "house_wall_living_hall_0",
+  "depth": [
+   0.01,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_left_0",
+  "b": "house_wall_bedroom_hall_0",
+  "depth": [
+   0.01,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_right_0",
+  "b": "house_wall_back_0",
+  "depth": [
+   0.06,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_right_0",
+  "b": "house_wall_living_hall_2",
+  "depth": [
+   0.01,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_right_0",
+  "b": "house_wall_bedroom_hall_3",
+  "depth": [
+   0.01,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_right_0",
+  "b": "house_wall_bath_divider_0",
+  "depth": [
+   0.01,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_back_0",
+  "b": "house_wall_bedroom_ab_0",
+  "depth": [
+   0.12,
+   0.01,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_back_0",
+  "b": "house_wall_bedroom_bc_0",
+  "depth": [
+   0.12,
+   0.01,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_living_hall_1",
+  "b": "house_wall_kitchen_1",
+  "depth": [
+   0.12,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_living_hall_2",
+  "b": "house_wall_bathrooms_2",
+  "depth": [
+   0.12,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_bedroom_hall_1",
+  "b": "house_wall_bedroom_ab_0",
+  "depth": [
+   0.12,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_bedroom_hall_2",
+  "b": "house_wall_bedroom_bc_0",
+  "depth": [
+   0.12,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_bathrooms_1",
+  "b": "house_wall_bath_divider_0",
+  "depth": [
+   0.06,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_bathrooms_1",
+  "b": "kitchen_counter_east",
+  "depth": [
+   0.0,
+   2.0,
+   0.8
+  ]
+ },
+ {
+  "a": "house_wall_bathrooms_1",
+  "b": "kitchen_worktop_east",
+  "depth": [
+   0.0,
+   2.06,
+   0.04
+  ]
+ },
+ {
+  "a": "kitchen_worktop_east",
+  "b": "kitchen_backsplash",
+  "depth": [
+   0.012,
+   2.06,
+   0.0
+  ]
+ },
+ {
+  "a": "kitchen_fridge",
+  "b": "kitchen_fridge_plinth",
+  "depth": [
+   0.66,
+   0.64,
+   0.0
+  ]
+ },
+ {
+  "a": "kitchen_pantry",
+  "b": "kitchen_pantry_plinth",
+  "depth": [
+   0.5,
+   0.38,
+   0.0
+  ]
+ }
+]

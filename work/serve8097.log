@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/xy/multica_workspaces_desktop-multica.xiongy.space/merope-sal5-517836feb70a/mero-36-8e026be79038/worktree/serve_web.py", line 28, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/xy/multica_workspaces_desktop-multica.xiongy.space/merope-sal5-517836feb70a/mero-36-8e026be79038/worktree/serve_web.py", line 24, in main
+    with ThreadingHTTPServer((a.host,a.port),partial(Handler,directory=str(Path(__file__).resolve().parent))) as server:
+         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xy/miniconda3/lib/python3.13/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/xy/miniconda3/lib/python3.13/http/server.py", line 140, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/xy/miniconda3/lib/python3.13/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use

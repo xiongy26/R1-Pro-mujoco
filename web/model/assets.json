@@ -270,5 +270,21 @@
   {
     "vfs": "assets/r1_pro/meshes/right_gripper_finger_link2.obj",
     "url": "/assets/r1_pro/meshes/right_gripper_finger_link2.obj"
+  },
+  {
+    "vfs": "assets/props/mug.obj",
+    "url": "/assets/props/mug.obj"
+  },
+  {
+    "vfs": "assets/props/bottle.obj",
+    "url": "/assets/props/bottle.obj"
+  },
+  {
+    "vfs": "assets/props/vase.obj",
+    "url": "/assets/props/vase.obj"
+  },
+  {
+    "vfs": "assets/props/print.obj",
+    "url": "/assets/props/print.obj"
   }
 ]
