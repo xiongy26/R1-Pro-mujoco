@@ -11,3 +11,12 @@
 - 2026-10-14：回归验证：home_chores / global_navigation / home_tour / two_hand_sweep /
   tool_contact_gate / online_planning / position_queries 全部 PASS，evidence JSON 已刷新；
   2 个失败项经基线 662f9e3 对照确认为预存问题，与本任务无关。
+- 2026-10-15（续，上一会话 429 中断后复核收尾）：确认上一会话的姿态修复已完整提交
+  （a02a649）；--scene-only 重建 poses.json 逐字节一致；7 项契约 .mjs 测试全 PASS 并刷新
+  evidence；浏览器实跑“全屋”任务逐阶段截图确认新动作自然；长回归 sweep 与
+  cleaning_lifecycle 结果对照预存失败记录（详见 findings.md）。交付对比图并回复。
+- 2026-10-15（续 2，sweep 收尾 A/B 定案）：同树 A/B 证实收尾失败为预存——修复前败于
+  撤离闭环超时（554.5s），修复后败于归位导航真实碰撞（622.5s，探针实测机器人结构与
+  收纳架围栏重叠 39mm，非毫米级蹭碰）；.003 容差豁免试验无效已回退，simulation.js 保持
+  与 a02a649 一致。7 项契约测试在试验代码上亦全 PASS（等价覆盖）。收尾链路重调留待
+  后续，实测数据记入 findings.md。
