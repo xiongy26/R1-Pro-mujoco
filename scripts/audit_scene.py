@@ -115,7 +115,8 @@ for i in range(len(geoms)):
         if any(n1.startswith(p) or n2.startswith(p) for p in SKIP_PREFIX):
             continue
         d = np.minimum(hi1, hi2) - np.maximum(lo1, lo2)
-        if np.all(d > 0):
+        # Exact support surfaces can differ by a few floating-point ulps.
+        if np.all(d > 1e-8):
             overlaps.append((n1, n2, [round(float(x), 4) for x in d]))
 
 print(f'\n=== {len(overlaps)} static-geom AABB overlaps ===')

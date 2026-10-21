@@ -286,5 +286,13 @@
   {
     "vfs": "assets/props/print.obj",
     "url": "/assets/props/print.obj"
+  },
+  {
+    "vfs": "assets/props/rack_tray.obj",
+    "url": "/assets/props/rack_tray.obj"
+  },
+  {
+    "vfs": "assets/props/rack_grip.obj",
+    "url": "/assets/props/rack_grip.obj"
   }
 ]

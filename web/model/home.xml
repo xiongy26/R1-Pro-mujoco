@@ -75,6 +75,10 @@
     <mesh name="prop_bottle" file="props/bottle.obj" />
     <mesh name="prop_vase" file="props/vase.obj" />
     <mesh name="prop_print" file="props/print.obj" />
+    <material name="rack_polymer" rgba=".91 .885 .83 1" specular=".08" shininess=".12" reflectance="0" />
+    <material name="rack_polymer_trim" rgba=".82 .79 .72 1" specular=".08" shininess=".12" reflectance="0" />
+    <mesh name="rack_tray" file="props/rack_tray.obj" />
+    <mesh name="rack_grip" file="props/rack_grip.obj" />
   </asset>
   <worldbody>
     <body name="base_link" pos="0 0 0.02" gravcomp="1">
@@ -319,6 +323,10 @@
     <geom name="house_wall_bathrooms_2" type="box" pos="9.2 2.375 0.55" size="0.06 0.475 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_bath_divider_0" type="box" pos="11.4 -0.7 0.55" size="2.2 0.06 0.55" rgba=".90 .88 .82 1" />
     <geom name="bed_0_frame" type="box" pos="-0.25 9.15 0.24" size="0.94 0.97 0.2" rgba=".48 .34 .24 1" />
+    <geom name="bed_0_foot_-0.8_-0.82" type="box" pos="-1.05 8.33 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_0_foot_-0.8_0.82" type="box" pos="-1.05 9.97 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_0_foot_0.8_-0.82" type="box" pos="0.55 8.33 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_0_foot_0.8_0.82" type="box" pos="0.55 9.97 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
     <geom name="bed_0_mattress" type="box" pos="-0.25 9.15 0.54" size="0.9 0.96 0.1" rgba=".88 .87 .81 1" />
     <geom name="bed_0_headboard" type="box" pos="-0.25 10.18 0.63" size="0.96 0.06 0.43" rgba=".55 .44 .33 1" />
     <geom name="bed_0_duvet" type="box" pos="-0.25 8.9 0.665" size="0.89 0.6 0.025" rgba=".48 .60 .57 1" />
@@ -343,6 +351,10 @@
     <geom name="bedroom_chair_0_leg_0.15" type="box" pos="2.1 6.95 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
     <geom name="bed_rug_0" type="box" pos="0.77 8.55 0.004" size="0.5 0.42 0.004" rgba=".60 .52 .42 1" contype="0" conaffinity="0" />
     <geom name="bed_1_frame" type="box" pos="5.25 9.15 0.24" size="0.94 0.97 0.2" rgba=".48 .34 .24 1" />
+    <geom name="bed_1_foot_-0.8_-0.82" type="box" pos="4.45 8.33 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_1_foot_-0.8_0.82" type="box" pos="4.45 9.97 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_1_foot_0.8_-0.82" type="box" pos="6.05 8.33 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_1_foot_0.8_0.82" type="box" pos="6.05 9.97 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
     <geom name="bed_1_mattress" type="box" pos="5.25 9.15 0.54" size="0.9 0.96 0.1" rgba=".88 .87 .81 1" />
     <geom name="bed_1_headboard" type="box" pos="5.25 10.18 0.63" size="0.96 0.06 0.43" rgba=".55 .44 .33 1" />
     <geom name="bed_1_duvet" type="box" pos="5.25 8.9 0.665" size="0.89 0.6 0.025" rgba=".68 .57 .46 1" />
@@ -367,6 +379,10 @@
     <geom name="bedroom_chair_1_leg_0.15" type="box" pos="7.6 6.95 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
     <geom name="bed_rug_1" type="box" pos="6.27 8.55 0.004" size="0.5 0.42 0.004" rgba=".60 .52 .42 1" contype="0" conaffinity="0" />
     <geom name="bed_2_frame" type="box" pos="10.8 9.15 0.24" size="0.94 0.97 0.2" rgba=".48 .34 .24 1" />
+    <geom name="bed_2_foot_-0.8_-0.82" type="box" pos="10 8.33 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_2_foot_-0.8_0.82" type="box" pos="10 9.97 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_2_foot_0.8_-0.82" type="box" pos="11.6 8.33 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
+    <geom name="bed_2_foot_0.8_0.82" type="box" pos="11.6 9.97 0.02" size="0.055 0.055 0.02" rgba=".38 .28 .20 1" />
     <geom name="bed_2_mattress" type="box" pos="10.8 9.15 0.54" size="0.9 0.96 0.1" rgba=".88 .87 .81 1" />
     <geom name="bed_2_headboard" type="box" pos="10.8 10.18 0.63" size="0.96 0.06 0.43" rgba=".55 .44 .33 1" />
     <geom name="bed_2_duvet" type="box" pos="10.8 8.9 0.665" size="0.89 0.6 0.025" rgba=".53 .61 .70 1" />
@@ -549,7 +565,7 @@
     <geom name="chore_bed_c_filler_cabinet" type="box" pos="11.7 6.45 0.4" size="0.24 0.14 0.3" rgba=".63 .49 .35 1" />
     <geom name="chore_bed_c_filler_kick" type="box" pos="11.7 6.45 0.05" size="0.2 0.1 0.05" rgba=".32 .26 .20 1" />
     <geom name="chore_bed_c_baserail" type="box" pos="11.7 6.45 0.106" size="0.24 0.72 0.006" rgba=".48 .37 .26 1" />
-    <geom name="sofa_plinth" type="box" pos="-1.65 1.84 0.09" size="1.08 0.38 0.07" rgba=".23 .27 .25 1" />
+    <geom name="sofa_plinth" type="box" pos="-1.65 1.84 0.08" size="1.08 0.38 0.08" rgba=".23 .27 .25 1" />
     <geom name="sofa_base" type="box" pos="-1.65 1.84 0.3" size="1.08 0.38 0.14" rgba=".50 .59 .55 1" />
     <geom name="sofa_back" type="box" pos="-1.65 2.35 0.67" size="1.08 0.12 0.4" rgba=".46 .55 .51 1" />
     <geom name="sofa_arm_0" type="box" pos="-2.84 1.84 0.54" size="0.11 0.4 0.27" rgba=".46 .55 .51 1" />
@@ -571,12 +587,13 @@
     <geom name="basket_left" type="box" pos="-0.28 1.96 0.67" size="0.018 0.27 0.1" rgba=".64 .50 .32 1" />
     <geom name="basket_right" type="box" pos="0.28 1.96 0.67" size="0.018 0.27 0.1" rgba=".64 .50 .32 1" />
     <geom name="basket_back" type="box" pos="0 2.23 0.67" size="0.262 0.018 0.1" rgba=".64 .50 .32 1" />
-    <geom name="basket_front" type="box" pos="0 1.69 0.67" size="0.262 0.018 0.1" rgba=".64 .50 .32 1" />
+    <geom name="basket_front" type="box" pos="0 1.69 0.61" size="0.262 0.018 0.04" rgba=".64 .50 .32 1" />
     <geom name="coffee_top" type="box" pos="-2 -0.35 0.39" size="0.65 0.34 0.025" rgba=".54 .34 .18 1" />
     <geom name="coffee_leg_-2.48" type="box" pos="-2.48 -0.35 0.18" size="0.035 0.25 0.18" rgba=".26 .21 .17 1" />
     <geom name="coffee_leg_-1.52" type="box" pos="-1.52 -0.35 0.18" size="0.035 0.25 0.18" rgba=".26 .21 .17 1" />
     <geom name="rug" type="box" pos="-1.8 -0.35 0.006" size="1.15 0.74 0.006" rgba=".73 .72 .63 1" contype="0" conaffinity="0" />
     <geom name="cabinet_body" type="box" pos="2.54 2.45 0.44" size="0.72 0.3 0.4" rgba=".53 .35 .20 1" />
+    <geom name="cabinet_plinth" type="box" pos="2.54 2.45 0.02" size="0.68 0.26 0.02" rgba=".35 .26 .18 1" />
     <geom name="cabinet_top" type="box" pos="2.54 2.45 0.865" size="0.75 0.33 0.025" rgba=".57 .39 .22 1" />
     <geom name="tray_bottom" type="box" pos="2.54 2.45 0.9" size="0.2 0.3 0.01" rgba=".48 .32 .20 1" />
     <geom name="tray_back" type="box" pos="2.74 2.45 0.933" size="0.009 0.3 0.023" rgba=".55 .38 .24 1" />
@@ -584,7 +601,7 @@
     <geom name="tray_left" type="box" pos="2.54 2.15 0.933" size="0.191 0.009 0.023" rgba=".55 .38 .24 1" />
     <geom name="tray_right" type="box" pos="2.54 2.75 0.933" size="0.191 0.009 0.023" rgba=".55 .38 .24 1" />
     <geom name="tv_cabinet" type="box" pos="-2 -1.9 0.27" size="0.6 0.25 0.17" rgba=".50 .36 .22 1" />
-    <geom name="tv_cabinet_kick" type="box" pos="-2 -1.9 0.04" size="0.54 0.21 0.04" rgba=".32 .26 .20 1" />
+    <geom name="tv_cabinet_kick" type="box" pos="-2 -1.9 0.05" size="0.54 0.21 0.05" rgba=".32 .26 .20 1" />
     <geom name="tv_cabinet_door_-0.15" type="box" pos="-2.15 -1.644 0.24" size="0.28 0.004 0.19" rgba=".55 .41 .26 1" contype="0" conaffinity="0" />
     <geom name="tv_cabinet_door_0.15" type="box" pos="-1.85 -1.644 0.24" size="0.28 0.004 0.19" rgba=".55 .41 .26 1" contype="0" conaffinity="0" />
     <geom name="tv_stand" type="box" pos="-2 -1.92 0.46" size="0.08 0.06 0.015" rgba=".15 .15 .16 1" contype="0" conaffinity="0" />
@@ -653,16 +670,96 @@
     <geom name="shelf_table_leg_1.65_1.98" type="box" pos="1.65 1.98 0.35" size="0.025 0.025 0.35" rgba=".29 .22 .16 1" />
     <geom name="shelf_table_leg_2.31_1.32" type="box" pos="2.31 1.32 0.35" size="0.025 0.025 0.35" rgba=".29 .22 .16 1" />
     <geom name="shelf_table_leg_2.31_1.98" type="box" pos="2.31 1.98 0.35" size="0.025 0.025 0.35" rgba=".29 .22 .16 1" />
-    <body name="printed_shelf" pos="1.98 -1.95 0.89">
+    <body name="printed_shelf" pos="1.98 -1.95 0.873">
       <freejoint name="printed_shelf_joint" />
-      <geom name="printed_shelf_geom" type="cylinder" pos="-0.07 0 0.12" size="0.024 0.045" rgba=".21 .64 .60 0" mass=".025" friction="3 .08 .04" condim="6" priority="1" solref=".002 1" solimp=".995 .999 .001" />
-      <geom name="printed_shelf_visual" type="mesh" mesh="prop_print" pos="-0.07 0 0.075" rgba=".21 .64 .60 1" group="2" mass="0" contype="0" conaffinity="0" />
-      <geom name="printed_shelf_deck_-0.12" type="box" pos="0 0 -0.12" size="0.2 0.3 0.008" rgba=".28 .68 .63 1" mass=".055" />
-      <geom name="printed_shelf_deck_0" type="box" pos="0 0 0" size="0.2 0.3 0.008" rgba=".28 .68 .63 1" mass=".055" />
-      <geom name="printed_shelf_post_-0.18_-0.28" type="box" pos="-0.18 -0.28 -0.06" size="0.009 0.009 0.06" rgba=".21 .58 .54 1" mass=".008" />
-      <geom name="printed_shelf_post_-0.18_0.28" type="box" pos="-0.18 0.28 -0.06" size="0.009 0.009 0.06" rgba=".21 .58 .54 1" mass=".008" />
-      <geom name="printed_shelf_post_0.18_-0.28" type="box" pos="0.18 -0.28 -0.06" size="0.009 0.009 0.06" rgba=".21 .58 .54 1" mass=".008" />
-      <geom name="printed_shelf_post_0.18_0.28" type="box" pos="0.18 0.28 -0.06" size="0.009 0.009 0.06" rgba=".21 .58 .54 1" mass=".008" />
+      <geom name="printed_shelf_deck_-0.12" type="mesh" rgba=".91 .885 .83 1" mass="0.33" material="rack_polymer" mesh="rack_tray" pos="0 0 -0.12" />
+      <geom name="printed_shelf_rim_-0.12_0" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.174 0.225 -0.11299999999999999 0.17255371111771445 0.23227098521493672 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_1" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.17255371111771445 0.23227098521493672 -0.11299999999999999 0.1684350288425444 0.23843502884254442 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_2" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1684350288425444 0.23843502884254442 -0.11299999999999999 0.1622709852149367 0.24255371111771445 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_3" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1622709852149367 0.24255371111771445 -0.11299999999999999 0.155 0.244 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_4" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.155 0.244 -0.11299999999999999 -0.155 0.244 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_5" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.155 0.244 -0.11299999999999999 -0.1622709852149367 0.24255371111771445 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_6" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.1622709852149367 0.24255371111771445 -0.11299999999999999 -0.1684350288425444 0.23843502884254442 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_7" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.1684350288425444 0.23843502884254442 -0.11299999999999999 -0.17255371111771445 0.23227098521493672 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_8" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.17255371111771445 0.23227098521493672 -0.11299999999999999 -0.174 0.225 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_9" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.174 0.225 -0.11299999999999999 -0.174 -0.225 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_10" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.174 -0.225 -0.11299999999999999 -0.17255371111771445 -0.23227098521493672 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_11" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.17255371111771445 -0.23227098521493672 -0.11299999999999999 -0.1684350288425444 -0.23843502884254442 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_12" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.1684350288425444 -0.23843502884254442 -0.11299999999999999 -0.16227098521493669 -0.24255371111771445 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_13" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.16227098521493669 -0.24255371111771445 -0.11299999999999999 -0.155 -0.244 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_14" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.155 -0.244 -0.11299999999999999 0.155 -0.244 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_15" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.155 -0.244 -0.11299999999999999 0.1622709852149367 -0.24255371111771445 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_16" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1622709852149367 -0.24255371111771445 -0.11299999999999999 0.1684350288425444 -0.23843502884254442 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_17" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1684350288425444 -0.23843502884254442 -0.11299999999999999 0.17255371111771445 -0.23227098521493672 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_18" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.17255371111771445 -0.23227098521493672 -0.11299999999999999 0.174 -0.225 -0.11299999999999999" />
+      <geom name="printed_shelf_rim_-0.12_19" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.174 -0.225 -0.11299999999999999 0.174 0.225 -0.11299999999999999" />
+      <geom name="printed_shelf_deck_0" type="mesh" rgba=".91 .885 .83 1" mass="0.33" material="rack_polymer" mesh="rack_tray" pos="0 0 0" />
+      <geom name="printed_shelf_rim_0_0" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.174 0.225 0.007 0.17255371111771445 0.23227098521493672 0.007" />
+      <geom name="printed_shelf_rim_0_1" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.17255371111771445 0.23227098521493672 0.007 0.1684350288425444 0.23843502884254442 0.007" />
+      <geom name="printed_shelf_rim_0_2" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1684350288425444 0.23843502884254442 0.007 0.1622709852149367 0.24255371111771445 0.007" />
+      <geom name="printed_shelf_rim_0_3" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1622709852149367 0.24255371111771445 0.007 0.155 0.244 0.007" />
+      <geom name="printed_shelf_rim_0_4" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.155 0.244 0.007 -0.155 0.244 0.007" />
+      <geom name="printed_shelf_rim_0_5" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.155 0.244 0.007 -0.1622709852149367 0.24255371111771445 0.007" />
+      <geom name="printed_shelf_rim_0_6" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.1622709852149367 0.24255371111771445 0.007 -0.1684350288425444 0.23843502884254442 0.007" />
+      <geom name="printed_shelf_rim_0_7" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.1684350288425444 0.23843502884254442 0.007 -0.17255371111771445 0.23227098521493672 0.007" />
+      <geom name="printed_shelf_rim_0_8" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.17255371111771445 0.23227098521493672 0.007 -0.174 0.225 0.007" />
+      <geom name="printed_shelf_rim_0_9" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.174 0.225 0.007 -0.174 -0.225 0.007" />
+      <geom name="printed_shelf_rim_0_10" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.174 -0.225 0.007 -0.17255371111771445 -0.23227098521493672 0.007" />
+      <geom name="printed_shelf_rim_0_11" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.17255371111771445 -0.23227098521493672 0.007 -0.1684350288425444 -0.23843502884254442 0.007" />
+      <geom name="printed_shelf_rim_0_12" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.1684350288425444 -0.23843502884254442 0.007 -0.16227098521493669 -0.24255371111771445 0.007" />
+      <geom name="printed_shelf_rim_0_13" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.16227098521493669 -0.24255371111771445 0.007 -0.155 -0.244 0.007" />
+      <geom name="printed_shelf_rim_0_14" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="-0.155 -0.244 0.007 0.155 -0.244 0.007" />
+      <geom name="printed_shelf_rim_0_15" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.155 -0.244 0.007 0.1622709852149367 -0.24255371111771445 0.007" />
+      <geom name="printed_shelf_rim_0_16" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1622709852149367 -0.24255371111771445 0.007 0.1684350288425444 -0.23843502884254442 0.007" />
+      <geom name="printed_shelf_rim_0_17" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.1684350288425444 -0.23843502884254442 0.007 0.17255371111771445 -0.23227098521493672 0.007" />
+      <geom name="printed_shelf_rim_0_18" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.17255371111771445 -0.23227098521493672 0.007 0.174 -0.225 0.007" />
+      <geom name="printed_shelf_rim_0_19" type="capsule" rgba=".91 .885 .83 1" mass="0.0008" material="rack_polymer" size=".004" fromto="0.174 -0.225 0.007 0.174 0.225 0.007" />
+      <geom name="printed_shelf_side_-1_0" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16600000000000004 -0.238 -0.031 0.16478207252018062 -0.238 -0.02487706508215856" />
+      <geom name="printed_shelf_side_-1_1" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16478207252018062 -0.238 -0.02487706508215856 0.1613137084989848 -0.238 -0.019686291501015238" />
+      <geom name="printed_shelf_side_-1_2" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.1613137084989848 -0.238 -0.019686291501015238 0.15612293491784146 -0.238 -0.016217927479819413" />
+      <geom name="printed_shelf_side_-1_3" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15612293491784146 -0.238 -0.016217927479819413 0.15000000000000002 -0.238 -0.015" />
+      <geom name="printed_shelf_side_-1_4" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15000000000000002 -0.238 -0.015 -0.15000000000000002 -0.238 -0.015" />
+      <geom name="printed_shelf_side_-1_5" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15000000000000002 -0.238 -0.015 -0.15612293491784146 -0.238 -0.016217927479819413" />
+      <geom name="printed_shelf_side_-1_6" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15612293491784146 -0.238 -0.016217927479819413 -0.16131370849898477 -0.238 -0.019686291501015238" />
+      <geom name="printed_shelf_side_-1_7" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16131370849898477 -0.238 -0.019686291501015238 -0.16478207252018062 -0.238 -0.02487706508215856" />
+      <geom name="printed_shelf_side_-1_8" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16478207252018062 -0.238 -0.02487706508215856 -0.16600000000000004 -0.238 -0.030999999999999996" />
+      <geom name="printed_shelf_side_-1_9" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16600000000000004 -0.238 -0.030999999999999996 -0.16600000000000004 -0.238 -0.089" />
+      <geom name="printed_shelf_side_-1_10" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16600000000000004 -0.238 -0.089 -0.16478207252018062 -0.238 -0.09512293491784143" />
+      <geom name="printed_shelf_side_-1_11" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16478207252018062 -0.238 -0.09512293491784143 -0.1613137084989848 -0.238 -0.10031370849898476" />
+      <geom name="printed_shelf_side_-1_12" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.1613137084989848 -0.238 -0.10031370849898476 -0.15612293491784146 -0.238 -0.10378207252018058" />
+      <geom name="printed_shelf_side_-1_13" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15612293491784146 -0.238 -0.10378207252018058 -0.15000000000000002 -0.238 -0.105" />
+      <geom name="printed_shelf_side_-1_14" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15000000000000002 -0.238 -0.105 0.15000000000000002 -0.238 -0.105" />
+      <geom name="printed_shelf_side_-1_15" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15000000000000002 -0.238 -0.105 0.15612293491784146 -0.238 -0.10378207252018058" />
+      <geom name="printed_shelf_side_-1_16" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15612293491784146 -0.238 -0.10378207252018058 0.16131370849898477 -0.238 -0.10031370849898476" />
+      <geom name="printed_shelf_side_-1_17" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16131370849898477 -0.238 -0.10031370849898476 0.16478207252018062 -0.238 -0.09512293491784143" />
+      <geom name="printed_shelf_side_-1_18" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16478207252018062 -0.238 -0.09512293491784143 0.16600000000000004 -0.238 -0.089" />
+      <geom name="printed_shelf_side_-1_19" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16600000000000004 -0.238 -0.089 0.16600000000000004 -0.238 -0.031" />
+      <geom name="printed_shelf_grip_mount_-1" type="capsule" rgba=".82 .79 .72 1" mass="0.015" material="rack_polymer_trim" size=".010" fromto="-.07 -0.099 .010 -.07 -0.099 .12" />
+      <geom name="printed_shelf_grip_foot_-1" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".010" fromto="-.07 -0.099 .010 -.036 -0.099 .010" />
+      <geom name="printed_shelf_side_1_0" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16600000000000004 0.238 -0.031 0.16478207252018062 0.238 -0.02487706508215856" />
+      <geom name="printed_shelf_side_1_1" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16478207252018062 0.238 -0.02487706508215856 0.1613137084989848 0.238 -0.019686291501015238" />
+      <geom name="printed_shelf_side_1_2" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.1613137084989848 0.238 -0.019686291501015238 0.15612293491784146 0.238 -0.016217927479819413" />
+      <geom name="printed_shelf_side_1_3" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15612293491784146 0.238 -0.016217927479819413 0.15000000000000002 0.238 -0.015" />
+      <geom name="printed_shelf_side_1_4" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15000000000000002 0.238 -0.015 -0.15000000000000002 0.238 -0.015" />
+      <geom name="printed_shelf_side_1_5" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15000000000000002 0.238 -0.015 -0.15612293491784146 0.238 -0.016217927479819413" />
+      <geom name="printed_shelf_side_1_6" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15612293491784146 0.238 -0.016217927479819413 -0.16131370849898477 0.238 -0.019686291501015238" />
+      <geom name="printed_shelf_side_1_7" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16131370849898477 0.238 -0.019686291501015238 -0.16478207252018062 0.238 -0.02487706508215856" />
+      <geom name="printed_shelf_side_1_8" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16478207252018062 0.238 -0.02487706508215856 -0.16600000000000004 0.238 -0.030999999999999996" />
+      <geom name="printed_shelf_side_1_9" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16600000000000004 0.238 -0.030999999999999996 -0.16600000000000004 0.238 -0.089" />
+      <geom name="printed_shelf_side_1_10" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16600000000000004 0.238 -0.089 -0.16478207252018062 0.238 -0.09512293491784143" />
+      <geom name="printed_shelf_side_1_11" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.16478207252018062 0.238 -0.09512293491784143 -0.1613137084989848 0.238 -0.10031370849898476" />
+      <geom name="printed_shelf_side_1_12" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.1613137084989848 0.238 -0.10031370849898476 -0.15612293491784146 0.238 -0.10378207252018058" />
+      <geom name="printed_shelf_side_1_13" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15612293491784146 0.238 -0.10378207252018058 -0.15000000000000002 0.238 -0.105" />
+      <geom name="printed_shelf_side_1_14" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="-0.15000000000000002 0.238 -0.105 0.15000000000000002 0.238 -0.105" />
+      <geom name="printed_shelf_side_1_15" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15000000000000002 0.238 -0.105 0.15612293491784146 0.238 -0.10378207252018058" />
+      <geom name="printed_shelf_side_1_16" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.15612293491784146 0.238 -0.10378207252018058 0.16131370849898477 0.238 -0.10031370849898476" />
+      <geom name="printed_shelf_side_1_17" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16131370849898477 0.238 -0.10031370849898476 0.16478207252018062 0.238 -0.09512293491784143" />
+      <geom name="printed_shelf_side_1_18" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16478207252018062 0.238 -0.09512293491784143 0.16600000000000004 0.238 -0.089" />
+      <geom name="printed_shelf_side_1_19" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".012" fromto="0.16600000000000004 0.238 -0.089 0.16600000000000004 0.238 -0.031" />
+      <geom name="printed_shelf_grip_mount_1" type="capsule" rgba=".82 .79 .72 1" mass="0.015" material="rack_polymer_trim" size=".010" fromto="-.07 0.099 .010 -.07 0.099 .12" />
+      <geom name="printed_shelf_grip_foot_1" type="capsule" rgba=".82 .79 .72 1" mass="0.006" material="rack_polymer_trim" size=".010" fromto="-.07 0.099 .010 -.036 0.099 .010" />
+      <geom name="printed_shelf_geom" type="box" rgba=".82 .79 .72 1" mass="0.025" material="rack_polymer_trim" pos="-.07 0 .12" size=".018 .09 .018" group="3" friction="3 .08 .04" condim="6" priority="1" solref=".002 1" solimp=".995 .999 .001" />
+      <geom name="printed_shelf_grip_visual" type="mesh" rgba=".82 .79 .72 1" mass="0" material="rack_polymer_trim" mesh="rack_grip" pos="-.07 0 .12" contype="0" conaffinity="0" group="2" />
     </body>
     <body name="desk_cup" pos="1.56 -0.77 0.75" euler="0 0 0">
       <freejoint name="desk_cup_joint" />
@@ -671,7 +768,8 @@
     </body>
     <body name="desk_bottle" pos="1.73 -0.42 0.75" euler="0 0 0">
       <freejoint name="desk_bottle_joint" />
-      <geom name="desk_bottle_geom" type="cylinder" pos="0 0 0.07" size="0.026 0.07" rgba=".43 .60 .52  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="desk_bottle_geom" type="cylinder" pos="0 0 0.0475" size="0.026 0.0475" rgba=".43 .60 .52  0" mass=".114" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
+      <geom name="bottle_shoulder_col" type="ellipsoid" pos="0 0 0.115" size="0.022 0.022 0.027" rgba=".43 .60 .52 1" mass=".006" group="3" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="bottle_neck_col" type="cylinder" pos="0 0 0.151" size="0.014 0.012" rgba=".43 .60 .52 1" mass=".012" group="3" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="bottle_cap_col" type="cylinder" pos="0 0 0.167" size="0.015 0.005" rgba=".43 .60 .52 1" mass=".005" group="3" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="desk_bottle_visual" type="mesh" mesh="prop_bottle" pos="0 0 0" rgba=".43 .60 .52 1" group="2" mass="0" contype="0" conaffinity="0" />

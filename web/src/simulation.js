@@ -72,6 +72,7 @@ export async function createSimulation(read, onProgress = () => {}) {
   objectGeoms.broom = id('GEOM', 'broom_handle');
   objectGeoms.dustpan = id('GEOM','dustpan_grip');
   const supportTable=id('GEOM','shelf_table_top');
+  const rackDeck=id('GEOM','printed_shelf_deck_0'), basketBottom=id('GEOM','basket_bottom');
   const forceBuffer = new mj.DoubleBuffer(6);
   const bodyPosition = name => Array.from(data.xpos.slice(bodies[name] * 3, bodies[name] * 3 + 3));
   const base = (pose) => Object.fromEntries(['base_slide_x', 'base_slide_y', 'base_hinge_z'].map((name, i) => [name, pose[i]]));
@@ -80,6 +81,15 @@ export async function createSimulation(read, onProgress = () => {}) {
   let lifted = 0, hold = 0, toolGroundSeconds = 0, itemLift = 0, itemHold = 0, active = null, checks = [], completed = [];
   const history = [];
   let visitedRooms = [], toolsReturned = false, panGraspFrame=null, broomGraspFrame=null, sweepYaw=0;
+  let payloadFrames = {};
+  function rememberPayloadFrame(name) {
+    const r=data.xmat.slice(bodies[name]*9,bodies[name]*9+9), hand=data.site_xmat.slice(handSite*9,handSite*9+9);
+    const delta=Array.from(data.site_xpos.slice(handSite*3,handSite*3+3)).map((v,k)=>v-data.xpos[bodies[name]*3+k]);
+    payloadFrames[name]={
+      position:[0,1,2].map(k=>[0,1,2].reduce((v,j)=>v+r[j*3+k]*delta[j],0)),
+      rotation:Array.from({length:9},(_,i)=>[0,1,2].reduce((v,k)=>v+r[k*3+Math.floor(i/3)]*hand[k*3+i%3],0))
+    };
+  }
   const initials = {};
   const rack = config.printer.rack;
   const rackJoint = id('JOINT', 'printed_shelf_joint');
@@ -99,9 +109,13 @@ export async function createSimulation(read, onProgress = () => {}) {
     const touching = [false, false];
     let minDistance = 0, minPair = null, ground = false, groundForce = 0, brushSupportForce=0, supportForce = 0, supportContact = false;
     const gripForces = [0, 0];
-    const chore = config.items.find(i=>i.name===name && i.room);
+    const item = config.items.find(i=>i.name===name);
+    const chore = item?.room ? item : null;
     const choreSupport = chore ? id('GEOM', 'chore_'+chore.room+'_storage') : -1;
+    const destinationSupport=chore ? choreSupport : item?.area==='desk' ? rackDeck : item?.area==='sofa' ? basketBottom : -1;
     const target = side === 'left' && name === 'broom' ? shaft : objectGeoms[name];
+    const compoundItem=!!item;
+    const isTarget=g=>g===target || (compoundItem && model.geom_bodyid[g]===bodies[name]);
     // Embind 的向量 getter 创建拥有堆内存的包装；一次读取并显式释放。
     const vector = data.contact;
     try { for (let i = 0; i < data.ncon; i++) {
@@ -115,12 +129,12 @@ export async function createSimulation(read, onProgress = () => {}) {
         mj.mj_contactForce(model, data, i, forceBuffer.GetView());
         const normal = Math.max(0, forceBuffer.GetView()[0]);
         for (let k = 0; k < 2; k++) {
-          if ((c.geom1 === contactPads[k] && c.geom2 === target) || (c.geom2 === contactPads[k] && c.geom1 === target)) {
+          if ((c.geom1 === contactPads[k] && isTarget(c.geom2)) || (c.geom2 === contactPads[k] && isTarget(c.geom1))) {
             gripForces[k] += normal;
             if (normal > .05) touching[k] = true;
           }
         }
-        if(chore && ((c.geom1===choreSupport && c.geom2===target)||(c.geom2===choreSupport && c.geom1===target))) {supportForce+=normal;if(c.dist<.0015)supportContact=true;}
+        if(destinationSupport>=0 && ((c.geom1===destinationSupport && model.geom_bodyid[c.geom2]===bodies[name])||(c.geom2===destinationSupport && model.geom_bodyid[c.geom1]===bodies[name]))) {supportForce+=normal;if(c.dist<.0015)supportContact=true;}
         if(name===rack.name && ((c.geom1===supportTable && model.geom_bodyid[c.geom2]===bodies[rack.name]) || (c.geom2===supportTable && model.geom_bodyid[c.geom1]===bodies[rack.name]))) {supportForce+=normal;if(c.dist<.0015)supportContact=true;}
         if(name==='dustpan' && ((c.geom1===floor && model.geom_bodyid[c.geom2]===bodies.dustpan)||(c.geom2===floor && model.geom_bodyid[c.geom1]===bodies.dustpan))) {supportForce+=normal;if(c.dist<.0015)supportContact=true;}
         if(c.geom1===head || c.geom2===head){const other=c.geom1===head?c.geom2:c.geom1;if(other===floor || model.geom_bodyid[other]===bodies.dustpan)brushSupportForce+=normal;}
@@ -136,6 +150,11 @@ export async function createSimulation(read, onProgress = () => {}) {
   function rackAtTable() {
     const p=bodyPosition(rack.name);
     return Math.hypot(p[0]-rack.target[0],p[1]-rack.target[1])<.05 && Math.abs(p[2]-rack.target[2])<.025 && data.xmat[bodies.printed_shelf*9+8]>.96 && contacts(rack.name).supportContact;
+  }
+
+  function itemAtSurface(item) {
+    const p=bodyPosition(item.name);
+    return Math.hypot(p[0]-item.target[0],p[1]-item.target[1])<.05 && Math.abs(p[2]-item.target[2])<.035 && contacts(item.name).supportForce>.05;
   }
 
   function toolAtFloor(item, stable=false) {
@@ -173,7 +192,8 @@ export async function createSimulation(read, onProgress = () => {}) {
     printerPhase = available ? '已有置物架' : '待命'; printProgress = available ? 1 : 0;
     rackCollision(available);
     if (available) data.qpos.set([...rack.target, 1, 0, 0, 0], rackQ);
-    targets = { ...config.home, ...base(config.startBase) };
+    // config.home retains the calibrated IK reference; visible rest uses the upright travel pose.
+    targets = { ...travelPose(), ...base(config.startBase) };
     for (const [name, value] of Object.entries(targets)) {
       data.qpos[joints[name].q] = value;
       data.ctrl[act[name]] = value;
@@ -181,6 +201,7 @@ export async function createSimulation(read, onProgress = () => {}) {
     mj.mj_forward(model, data);
     for (const name of Object.keys(bodies)) initials[name] = bodyPosition(name);
     visitedRooms = []; toolsReturned = false; panGraspFrame=null;broomGraspFrame=null;sweepYaw=0;
+    payloadFrames = {};
     running = false; index = -1; elapsed = 0; status = '待命'; error = ''; active = null;
     lifted = hold = itemLift = itemHold = toolGroundSeconds = 0; completed = []; checks = []; history.length = 0;
   }
@@ -263,19 +284,19 @@ export async function createSimulation(read, onProgress = () => {}) {
     navigation('前往大型 3D 打印机，发送置物架打印指令', rack.base, 7);
     add('逐层打印双层置物架（加速模拟）', config.printer.printSeconds, {}, { printing: true });
     add('打印完成，等待热床冷却', config.printer.coolSeconds, {}, { cooling: true });
-    add('先抬臂，避开打印机周围物品',3,grip(.05),{cartesian:{item:rack,raise:true},object:rack.name});
-    cart('对准打印件取件手柄',4,rack,false,.24,{object:rack.name}); sequence.at(-1).target=grip(.05);
+    add('先抬臂，避开打印机周围物品',3,grip(rack.gripOpen??.05),{cartesian:{item:rack,raise:true},object:rack.name});
+    cart('对准打印件取件手柄',4,rack,false,.24,{object:rack.name,arc:.16}); sequence.at(-1).target=grip(rack.gripOpen??.05);
     cart('接近置物架手柄',3,rack,false,0);
     add('夹持打印出的置物架', 2, grip(rack.close), { check: 'grip' });
-    cart('从热床提起置物架',4,rack,false,.36,{carrying:true,fixedPick:true});
+    cart('从热床提起置物架',4,rack,false,.25,{carrying:true,fixedPick:true});
     add('确认打印件离开热床并握稳', 1.2, {}, { carrying: true, check: 'lift' });
     navigation('将置物架搬向收纳台', rack.destBase, 6);
     sequence.at(-1).carrying = true;
     cart('对准置物架安装位置',6,rack,true,.25,{carrying:true});
     cart('将置物架放到收纳台上',4,rack,true,0,{carrying:true});
-    add('松开置物架手柄', 2, grip(.05));
-    cart('撤开夹爪，确认置物架安装稳定',3,rack,true,.15,{check:'shelf'});
-    add('收臂，开始整理物品', 4, config.home);
+    add('松开置物架手柄', 2, grip(rack.gripOpen??.05));
+    cart('撤开夹爪，确认置物架安装稳定',3,rack,true,.15,{check:'shelf',retract:true,retractDistance:.18});
+    add('收臂，开始整理物品', 4, travelPose());
   }
 
   function cart(label, duration, item, destination, height, extra = {}) {
@@ -284,12 +305,13 @@ export async function createSimulation(read, onProgress = () => {}) {
   function buildTidy(area) {
     if (area === 'sofa') navigation('绕过茶几，进入沙发前通道', [0, .96, 0], 7);
     for (const item of config.items.filter(x => x.area === area && !completed.includes(x.name))) {
-      const liftHeight=item.room?.25:.42;
-      if(item.room) add('收拢双臂，准备进入房间',3,travelPose());
-      add('先抬臂，避开物品和家具',3,grip(.05),{cartesian:{item,raise:true},object:item.name});
+      const liftHeight=item.approachHeight ?? (item.room?.25:.42);
+      add('收拢双臂，准备靠近物品',3,travelPose());
       navigation(`靠近${item.room ? config.layout.rooms.find(r=>r.id===item.room).name : area === 'desk' ? '桌面' : '沙发'}上的${item.label}`, item.base, 6);
       sequence.at(-1).goalObject=item;
-      cart(`对准${item.label}`,4,item,false,liftHeight,{object:item.name,arc:item.room?.16:0}); sequence.at(-1).target=grip(.05);
+      // Keep the arms folded throughout empty travel; reach only after the base has stopped.
+      add('到位后抬臂，避开物品和家具',3,grip(.05),{cartesian:{item,raise:true},object:item.name});
+      cart(`对准${item.label}`,4,item,false,liftHeight,{object:item.name,arc:.16}); sequence.at(-1).target=grip(.05);
       cart(`接近${item.label}`,3,item,false,0);
       add(`夹持${item.label}`, 2, grip(item.close), { check: 'grip' });
       cart(`提起${item.label}`,4,item,false,liftHeight,{carrying:true, fixedPick:true});
@@ -298,12 +320,12 @@ export async function createSimulation(read, onProgress = () => {}) {
         navigation(`将${item.label}搬向${item.room ? '房间收纳台' : area === 'desk' ? '打印置物架' : '收纳篮'}`, item.destBase, 10);
         sequence.at(-1).carrying = true;
       }
-      cart(item.room ? '对准房间收纳台' : area === 'desk' ? '移向打印置物架' : '对准收纳篮',6,item,true,.3,{carrying:true});
+      cart(item.room ? '对准房间收纳台' : area === 'desk' ? '移向打印置物架' : '对准收纳篮',6,item,true,item.placeClearance??.3,{carrying:true});
       cart(item.room ? '轻放到房间收纳台' : area === 'desk' ? '轻放到置物架' : '放入收纳篮',4,item,true,0,{carrying:true});
       add('松开夹爪', 2, grip(.05));
-      cart('抬臂，等待物品稳定',3,item,true,.3,{check:'place',item});
-      if(item.room) cart('撤回夹爪，避开收纳台',4,item,true,.3,{retract:true,retractDistance:.4});
-      add('收臂，准备下一件', 4, item.room ? travelPose() : config.home);
+      cart('抬臂，等待物品稳定',3,item,true,area==='desk'?(item.placeClearance??.3):.3,{check:'place',item});
+      cart('撤回夹爪，避开收纳区',4,item,true,.3,{retract:true,retractDistance:item.room?.4:.3});
+      add('收臂，准备下一件', 4, travelPose());
       if(item.room) add(item.label+'已归位',1,{}, {visitRoom:item.room});
     }
     if(!config.layout.rooms.some(r=>r.id===area)) navigation('整理完成，返回待命区', config.startBase, 8);
@@ -418,6 +440,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       checks.push({ object: rack.name, destination: p, stable: true, upright });
     }
     if (stage.check === 'grip' && !contacts().touching.every(Boolean)) return fail(`抓取失败：${active}缺少双侧接触`);
+    if(['grip','lift'].includes(stage.check) && active && active!=='broom' && active!=='dustpan') rememberPayloadFrame(active);
     if (stage.check === 'grip' && (config.items.find(i=>i.name===active)?.room || active==='dustpan')) checks.push({object:active,grip:true,forces:contacts().gripForces});
     if(stage.check==='grip' && active==='dustpan') {
       const p=bodyPosition('dustpan'),r=Array.from(data.xmat.slice(bodies.dustpan*9,bodies.dustpan*9+9));
@@ -575,25 +598,39 @@ export async function createSimulation(read, onProgress = () => {}) {
       const c=stage.cartesian, item=c.item;
       const point=c.destination ? item.target : stage.fixedPick ? pickPosition : observedPosition(item.name);
       const offset=item.graspOffset ?? [0,0,0];
-      const final=c.raise ? [cartStart[0],cartStart[1],Math.max(cartStart[2]+.2,1.2,point[2]+item.graspHeight+.5)] : point.map((v,k)=>v+offset[k]+(k===2?item.graspHeight+c.height:0));
-      if(c.destination && item.area==='sofa') final[2]=item.target[2]+item.graspHeight+.04+c.height;
+      const b=readBase(),forward=[Math.cos(b[2]),Math.sin(b[2])];
+      const reach=forward.reduce((v,f,k)=>v+f*(cartStart[k]-b[k]),0),advance=Math.max(0,.15-reach);
+      const naturalRaise=c.raise && item.approachHeight!==undefined;
+      const raised=naturalRaise ? [cartStart[0]+forward[0]*advance,cartStart[1]+forward[1]*advance,Math.max(cartStart[2]+.08,point[2]+item.graspHeight+.18)] : [cartStart[0],cartStart[1],Math.max(cartStart[2]+.2,1.2,point[2]+item.graspHeight+.5)];
+      const final=c.raise ? raised : point.map((v,k)=>v+offset[k]+(k===2?item.graspHeight+c.height:0));
+      if(c.destination && item.area==='sofa') final[2]=item.target[2]+item.graspHeight+(item.releaseClearance??.04)+c.height;
       desired=final.map((v,k)=>cartStart[k]+(v-cartStart[k])*blend);
       if(!c.destination && !c.raise && !c.height) pickPosition=Array.from(point);
-      const yaw=item.yaw??0, a=Math.cos(yaw), b=Math.sin(yaw); rotation=c.raise ? cartRotation : item.rotation ?? (!c.destination ? (stage.fixedPick ? pickRotation : objectRotations[item.name]) : null) ?? [a,-b,0,b,a,0,0,0,1];
+      const yaw=item.yaw??0, a=Math.cos(yaw), sine=Math.sin(yaw); rotation=item.rotation ?? (!c.destination ? (stage.fixedPick ? pickRotation : objectRotations[item.name]) : null) ?? [a,-sine,0,sine,a,0,0,0,1];
+      if(c.raise && !naturalRaise) rotation=cartRotation;
       if(rotation.length!==9 || !rotation.every(Number.isFinite)) throw Error('目标物姿态观测无效');
       if(!c.raise && !c.destination && item.name==='dustpan'){const r=(stage.fixedPick?pickRotation:objectRotations[item.name]),local=[offset[0],offset[1],offset[2]+item.graspHeight];const goal=point.map((v,k)=>v+[0,1,2].reduce((sum,j)=>sum+r[k*3+j]*local[j],0)+(k===2?c.height:0));desired=goal.map((v,k)=>cartStart[k]+(v-cartStart[k])*blend);}
       if(!c.raise && !c.destination && !item.rotation) {const local=[offset[0],offset[1],offset[2]+item.graspHeight];const goal=point.map((v,k)=>v+rotation[k*3]*local[0]+rotation[k*3+1]*local[1]+rotation[k*3+2]*local[2]+(k===2?c.height:0));desired=goal.map((v,k)=>cartStart[k]+(v-cartStart[k])*blend);}
+      if(c.height && !c.raise && !c.destination && !stage.carrying && item.approachOffset) {
+        const goal=point.map((v,k)=>v+offset[k]+(k===2?item.graspHeight:0)+item.approachOffset[k]);
+        desired=goal.map((v,k)=>cartStart[k]+(v-cartStart[k])*blend);
+      }
     }
     if(stage.cartesian?.destination && (stage.carrying || /放到|放回|轻放|放入/.test(stage.label))) {
       const c=stage.cartesian, object=observedPosition(c.item.name), r=objectRotations[c.item.name] ?? rotation;
       const worldHand=Array.from(data.site_xmat.slice(handSite*9,handSite*9+9));
       const transpose=[r[0],r[3],r[6],r[1],r[4],r[7],r[2],r[5],r[8]];
       const multiply=(a,b)=>Array.from({length:9},(_,i)=>[0,1,2].reduce((v,k)=>v+a[Math.floor(i/3)*3+k]*b[k*3+i%3],0));
-      const correction=multiply(c.item.name==='broom' ? [1,0,0,0,1,0,0,0,1] : rotation,transpose);
-      const delta=cartStart.map((_,k)=>data.site_xpos[handSite*3+k]-object[k]);
-      const final=c.item.target.map((v,k)=>v+(k===2?c.height+(c.item.area==='sofa'?.04:[rack.name,'dustpan','broom'].includes(c.item.name)?0:.012):0)+[0,1,2].reduce((v,j)=>v+correction[k*3+j]*delta[j],0));
+      const frame=payloadFrames[c.item.name];
+      // Freeze the measured grasp transform after lifting. Recomputing it on every
+      // tick made the hand chase its own motion whenever the object touched a surface.
+      const yaw=c.item.yaw??0,cos=Math.cos(yaw),sin=Math.sin(yaw);
+      const objectGoal=[cos,-sin,0,sin,cos,0,0,0,1];
+      const correction=frame ? objectGoal : multiply(c.item.name==='broom' ? [1,0,0,0,1,0,0,0,1] : rotation,transpose);
+      const delta=frame?.position ?? cartStart.map((_,k)=>data.site_xpos[handSite*3+k]-object[k]);
+      const final=c.item.target.map((v,k)=>v+(k===2?c.height+(c.item.area==='sofa'?(c.item.releaseClearance??.04):[rack.name,'dustpan','broom'].includes(c.item.name)?0:.012):0)+[0,1,2].reduce((v,j)=>v+correction[k*3+j]*delta[j],0));
       desired=final.map((v,k)=>cartStart[k]+(v-cartStart[k])*blend);
-      rotation=multiply(correction,worldHand);
+      rotation=multiply(correction,frame?.rotation ?? worldHand);
     }
     if(stage.cartesian?.destination && stage.cartesian.item.name==='dustpan' && stage.carrying && panGraspFrame) {
       const c=stage.cartesian, final=c.item.target.map((v,k)=>v+panGraspFrame.position[k]+(k===2?c.height:0));
@@ -625,12 +662,12 @@ export async function createSimulation(read, onProgress = () => {}) {
       rotation=Array.from({length:9},(_,i)=>[0,1,2].reduce((v,k)=>v+correction[Math.floor(i/3)*3+k]*rotation[k*3+i%3],0));
       controller.brushXY??=[0,0];for(let k=0;k<2;k++){controller.brushXY[k]=Math.max(-.2,Math.min(.2,controller.brushXY[k]+(xy[k]-object[k])*.08));desired[k]+=controller.brushXY[k];}
     }
-    if(stage.retract) {desired=cartStart.map((v,k)=>v+(k===0?-(stage.retractDistance??.24):k===2?.02:0)*blend);rotation=cartRotation;}
+    if(stage.retract) {const yaw=readBase()[2],away=[-Math.cos(yaw),-Math.sin(yaw),0];desired=cartStart.map((v,k)=>v+(k===2?.02:away[k]*(stage.retractDistance??.24))*blend);rotation=cartRotation;}
     // 对准中段沿抬升弧线横移：关节空间大幅换姿时手臂物理滞后会下坠，鼓包使其保持高位不扫过物品。
     if(stage.arc && !stage.carrying) desired[2]+=Math.sin(Math.PI*Math.min(1,blend))*stage.arc;
     if(stage.cartesian) rotation=blendRotation(cartRotation,rotation,blend);
     const actualError=desired.map((v,k)=>v-data.site_xpos[handSite*3+k]);
-    if(stage.carrying) { const ground=stage.brush && !stage.cartesian.height ? contacts('broom').brushSupportForce : null;for(let k=0;k<3;k++){cartIntegral[k]=stage.panSupportZ!==undefined && k===2 ? 0 : Math.max(-.05,Math.min(.05,cartIntegral[k]+(ground!==null && k===2 ? Math.max(-.001,Math.min(.001,(ground-2)*.0005)) : actualError[k]*.12)));desired[k]+=cartIntegral[k];} }
+    if(stage.carrying || stage.retract || ['place','shelf'].includes(stage.check)) { const ground=stage.brush && !stage.cartesian.height ? contacts('broom').brushSupportForce : null;for(let k=0;k<3;k++){cartIntegral[k]=stage.panSupportZ!==undefined && k===2 ? 0 : Math.max(-.05,Math.min(.05,cartIntegral[k]+(ground!==null && k===2 ? Math.max(-.001,Math.min(.001,(ground-2)*.0005)) : actualError[k]*.12)));desired[k]+=cartIntegral[k];} }
     if(!stage.cartesian && stage.followObject && active) {
       const item=[...config.items,rack,config.dustpan].find(x=>x.name===active);
       const origin=item?.pos ?? config.broom.initial;
@@ -652,12 +689,19 @@ export async function createSimulation(read, onProgress = () => {}) {
     if(dual && config.broom.dualSeed && stage.leftApproach) {
       for(const n of solvingNames) scratch.qpos[joints[n].q]=from[n]+(config.broom.dualSeed[n]-from[n])*(stage.leftApproach?blend:1);
     }
-    if(!dual && stage.cartesian && !stage.cartesian.raise && !stage.retract) {
+    let postureReference=null;
+    if(!dual && stage.cartesian && !stage.retract) {
       const c=stage.cartesian, p=config.plans[c.item.name];
-      const seed=c.destination ? (c.height ? (p.placeAbove??p.above) : (p.place??p.grasp)) : (c.height ? p.above : p.grasp);
-      for(const n of solvingNames) scratch.qpos[joints[n].q]=from[n]+(seed[n]-from[n])*blend;
+      const seed=c.destination ? (c.height ? (p.placeAbove??p.above) : (p.place??p.grasp)) : (c.raise || c.height ? p.above : p.grasp);
+      if(c.item.approachHeight!==undefined) {
+        // Warm-start from measured joints. A weak posture objective selects a natural
+        // solution without sweeping through the furniture along joint interpolation.
+        postureReference=solvingNames.map(n=>from[n]+(seed[n]-from[n])*blend);
+      } else if(!c.raise) {
+        for(const n of solvingNames) scratch.qpos[joints[n].q]=from[n]+(seed[n]-from[n])*blend;
+      }
     }
-    const residual=()=>{projectBroom();return [...desired.map((v,k)=>v-scratch.site_xpos[handSite*3+k]),...rotation.map((v,k)=>(v-scratch.site_xmat[handSite*9+k])*.18), -20*armPenetration(stage), ...(dual ? [...leftDesired.map((v,k)=>v-scratch.site_xpos[leftSite*3+k]), ...leftRotation.map((v,k)=>(v-scratch.site_xmat[leftSite*9+k])*.18)] : [])];};
+    const residual=()=>{projectBroom();return [...desired.map((v,k)=>v-scratch.site_xpos[handSite*3+k]),...rotation.map((v,k)=>(v-scratch.site_xmat[handSite*9+k])*.18), -20*armPenetration(stage), ...(postureReference ? solvingNames.map((n,k)=>(postureReference[k]-scratch.qpos[joints[n].q])*.006) : []), ...(dual ? [...leftDesired.map((v,k)=>v-scratch.site_xpos[leftSite*3+k]), ...leftRotation.map((v,k)=>(v-scratch.site_xmat[leftSite*9+k])*.18)] : [])];};
     for(let iter=0;iter<18;iter++) {
       forwardScratch();const e=residual();
       if(Math.hypot(...e)<.002)break;
@@ -702,7 +746,7 @@ export async function createSimulation(read, onProgress = () => {}) {
         }
         if(stage.cartesian || stage.navigation && stage.carrying || stage.sweeping || stage.leftApproach || leftSupporting) { try {
           const control=stage.sweeping ? {...stage,_source:stage,brush:true,carrying:true,cartesian:{item:{name:'broom',pos:config.broom.initial,graspHeight:1.075,rotation:[0,0,-1,0,1,0,1,0,0]},height:0}} : stage;
-          if(control.cartesian?.destination && !control.cartesian.height && control.carrying && (control.cartesian.item.name===rack.name ? rackAtTable() : control.cartesian.item.name==='broom' && toolAtFloor(control.cartesian.item))) {
+          if(control.cartesian?.destination && !control.cartesian.height && control.carrying && (control.cartesian.item.name===rack.name ? rackAtTable() : control.cartesian.item.name==='broom' ? toolAtFloor(control.cartesian.item) : control.cartesian.item.area==='desk' && itemAtSurface(control.cartesian.item))) {
             // Once the decks touch the table, hold the measured arm pose instead of pressing the torso into the furniture.
             for(const n of leftSupporting?[...armNames,...leftArmNames]:armNames)targets[n]=data.qpos[joints[n].q];
           } else trackArm(control,stage.sweeping?1:s); } catch(e) { return fail(e.message); } }
@@ -712,8 +756,11 @@ export async function createSimulation(read, onProgress = () => {}) {
           for(let k=0;k<2;k++){const n='left_gripper_finger_joint'+(k+1);targets[n]=Math.max(.001,Math.min(.025,targets[n]+Math.max(-.0008,Math.min(.0008,(f[k]-8)*.0001))));}
         }
         if(stage.carrying && active && active!=='broom') {
-          const forces=contacts().gripForces, desiredForce=active==='dustpan' && panLocked ? 10 : [rack.name,'dustpan'].includes(active) ? 30 : 15;
-          for(let k=0;k<2;k++) {const n='right_gripper_finger_joint'+(k+1);targets[n]=Math.max(.001,Math.min(.05,targets[n]+Math.max(-.0005,Math.min(.0005,(forces[k]-desiredForce)*.00008))));}
+          const forces=contacts().gripForces, desiredForce=active==='dustpan' && panLocked ? 10 : active===rack.name ? 45 : active==='dustpan' ? 30 : 15;
+          // The rack is pinched vertically: regulate average closing force so the
+          // fingers keep a fixed centre instead of following its weight downward.
+          const average=(forces[0]+forces[1])/2;
+          for(let k=0;k<2;k++) {const n='right_gripper_finger_joint'+(k+1), measured=active===rack.name?average:forces[k];targets[n]=Math.max(.001,Math.min(.05,targets[n]+Math.max(-.0005,Math.min(.0005,(measured-desiredForce)*.00008))));}
         }
       }
       if(stage.navigation && route?.length) {
@@ -769,7 +816,8 @@ export async function createSimulation(read, onProgress = () => {}) {
     const rackPosition=placingRack?bodyPosition(rack.name):null;
     const rackReady=placingRack && Math.hypot(rackPosition[0]-rack.target[0],rackPosition[1]-rack.target[1])<.05 && Math.abs(rackPosition[2]-rack.target[2])<.025 && Math.hypot(...data.qvel.slice(rackV,rackV+6))<.04 && data.xmat[bodies.printed_shelf*9+8]>.96 && contacts(rack.name).supportContact;
     const placingTool=stage.cartesian?.destination && ['broom','dustpan'].includes(stage.cartesian.item.name) && !stage.cartesian.height && stage.carrying;
-    const arrived=placingTool ? toolAtFloor(stage.cartesian.item,true) : placingRack ? rackReady : contactReady && (stage.navigation ? Math.abs(Math.atan2(Math.sin(readBase()[2]-stage.navigation[2]),Math.cos(readBase()[2]-stage.navigation[2])))<.04 && baseError<.025 && Math.hypot(data.qvel[joints.base_slide_x.v],data.qvel[joints.base_slide_y.v])<.04 : !armStage || trackingError<(stage.cartesian && !stage.cartesian.height && !stage.cartesian.raise ? .02 : .008));
+    const deskReady=stage.cartesian?.destination && !stage.cartesian.height && stage.carrying && stage.cartesian.item.area==='desk' && itemAtSurface(stage.cartesian.item);
+    const arrived=placingTool ? toolAtFloor(stage.cartesian.item,true) : placingRack ? rackReady : deskReady || contactReady && (stage.navigation ? Math.abs(Math.atan2(Math.sin(readBase()[2]-stage.navigation[2]),Math.cos(readBase()[2]-stage.navigation[2])))<.04 && baseError<.025 && Math.hypot(data.qvel[joints.base_slide_x.v],data.qvel[joints.base_slide_y.v])<.04 : !armStage || trackingError<(stage.cartesian && !stage.cartesian.height && !stage.cartesian.raise ? .02 : .008));
     settled=arrived ? settled+model.opt.timestep : 0;
     if(elapsed>=stage.duration && settled>=(stage.navigation || stage.cartesian || ['grip','leftGrip'].includes(stage.check) ? .2 : 0)) checkStage(stage);
     else if(elapsed>(stage.timeout ?? Math.max(stage.duration*5,stage.duration+30))) fail(stage.check==='leftGrip' ? '双手握持失败：左手未夹住扫帚杆身' : stage.check==='grip' ? `抓取失败：${active}缺少双侧接触` : '闭环执行超时：未到达目标或无法保持接触');

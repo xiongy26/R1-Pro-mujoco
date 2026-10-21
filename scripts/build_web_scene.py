@@ -12,6 +12,8 @@ from scipy.spatial.transform import Rotation
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from export_robot_xml import PROJECT_ROOT, HOME_QPOS_BY_JOINT
 from home_layout import build_layout
+from natural_grasp_plans import calibrate_household_plans
+from rack_geometry import build_rack
 
 OUT = PROJECT_ROOT / 'web/model'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -65,7 +67,7 @@ def fixed(name, typ, pos, size, color, **kwargs):
 
 
 # ---- 程序化道具网格（绕 z 轴旋转曲面 OBJ）：马克杯 / 水瓶 / 花瓶按真实轮廓还原。
-# 网格 geom 全部 contype=0 仅视觉；碰撞仍用原来的简单几何，抓取契约不受影响。 ----
+# 网格 geom 全部 contype=0 仅视觉；碰撞用简单几何，水瓶另分瓶身/肩部/瓶颈。 ----
 PROPS_DIR = PROJECT_ROOT / 'assets/props'
 PROPS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -152,7 +154,7 @@ for name, file in (('prop_mug', 'props/mug.obj'), ('prop_bottle', 'props/bottle.
 fixed('floor', 'plane', [5.3, 3.15, 0], [8.35, 7.4, .1], '.70 .58 .43 1', friction='.4 .005 .0001')
 layout = build_layout(fixed)
 # 沙发面向房间，坐垫顶高 0.50 m。
-fixed('sofa_plinth', 'box', [-1.65, 1.84, .09], [1.08, .38, .07], '.23 .27 .25 1')
+fixed('sofa_plinth', 'box', [-1.65, 1.84, .08], [1.08, .38, .08], '.23 .27 .25 1')
 fixed('sofa_base', 'box', [-1.65, 1.84, .30], [1.08, .38, .14], '.50 .59 .55 1')
 fixed('sofa_back', 'box', [-1.65, 2.35, .67], [1.08, .12, .40], '.46 .55 .51 1')
 for i, x in enumerate((-2.84, -.46)):
@@ -173,7 +175,8 @@ fixed('basket_bottom', 'box', [0, 1.96, .55], [.28, .27, .02], '.57 .43 .27 1')
 for name, pos, size in [('basket_left', [-.28, 1.96, .67], [.018, .27, .10]),
                         ('basket_right', [.28, 1.96, .67], [.018, .27, .10]),
                         ('basket_back', [0, 2.23, .67], [.262, .018, .10]),
-                        ('basket_front', [0, 1.69, .67], [.262, .018, .10])]:
+                        # Low front opening permits the wrist to enter without hitting a deep rim.
+                        ('basket_front', [0, 1.69, .61], [.262, .018, .04])]:
     fixed(name, 'box', pos, size, '.64 .50 .32 1')
 # 餐桌向前移 40 cm，给收纳台与餐桌之间留出 1.25 m 通行空间。
 for g in world.findall('geom'):
@@ -185,6 +188,7 @@ for x in (-2.48, -1.52):
     fixed(f'coffee_leg_{x}', 'box', [x, -.35, .18], [.035, .25, .18], '.26 .21 .17 1')
 fixed('rug', 'box', [-1.80, -.35, .006], [1.15, .74, .006], '.73 .72 .63 1', contype='0', conaffinity='0')
 fixed('cabinet_body', 'box', [2.54, 2.45, .44], [.72, .30, .40], '.53 .35 .20 1')
+fixed('cabinet_plinth', 'box', [2.54, 2.45, .02], [.68, .26, .02], '.35 .26 .18 1')
 fixed('cabinet_top', 'box', [2.54, 2.45, .865], [.75, .33, .025], '.57 .39 .22 1')
 # 收纳托盘改放餐边柜台面，不再占餐桌（托盘随桌平移的逻辑已一并解除）。
 fixed('tray_bottom', 'box', [2.54, 2.45, .90], [.20, .30, .01], '.48 .32 .20 1')
@@ -195,7 +199,7 @@ for name, pos, size in [('tray_back', [2.74, 2.45, .933], [.009, .30, .023]),
     fixed(name, 'box', pos, size, '.55 .38 .24 1')
 # 电视柜与电视正对沙发，构成完整的客厅起居面。
 fixed('tv_cabinet', 'box', [-2.0, -1.90, .27], [.60, .25, .17], '.50 .36 .22 1')
-fixed('tv_cabinet_kick', 'box', [-2.0, -1.90, .04], [.54, .21, .04], '.32 .26 .20 1')
+fixed('tv_cabinet_kick', 'box', [-2.0, -1.90, .05], [.54, .21, .05], '.32 .26 .20 1')
 for dx in (-.15, .15):
     fixed(f'tv_cabinet_door_{dx}', 'box', [-2.0 + dx, -1.644, .24], [.28, .004, .19], '.55 .41 .26 1', contype='0', conaffinity='0')
 fixed('tv_stand', 'box', [-2.0, -1.92, .46], [.08, .06, .015], '.15 .15 .16 1', contype='0', conaffinity='0')
@@ -261,7 +265,7 @@ geom(dustpan, 'dustpan_grip', 'cylinder', [0, .503, .87], [.024, .045], '.16 .23
 fixed('cleaning_dock', 'box', [.2, -3.3, .001], [.20, .175, .001], '.28 .44 .38 1', contype='0', conaffinity='0')
 
 # 大型封闭式 FDM 打印机，前方留出机器人取件通道。
-printer_pos = [1.98, -1.95, .89]
+printer_pos = [1.98, -1.95, .873]
 fixed('printer_plinth', 'box', [1.98, -1.95, .325], [.55, .47, .325], '.13 .18 .21 1')
 fixed('printer_bed', 'box', [1.98, -1.95, .70], [.48, .40, .05], '.22 .28 .30 1')
 for px in (2.49,):
@@ -275,25 +279,12 @@ fixed('shelf_table_top', 'box', [1.98, 1.65, .725], [.40, .40, .025], '.59 .39 .
 for px in (1.65, 2.31):
     for py in (1.32, 1.98):
         fixed(f'shelf_table_leg_{px}_{py}', 'box', [px, py, .35], [.025, .025, .35], '.29 .22 .16 1')
-rack = {'name': 'printed_shelf', 'label': '双层置物架', 'area': 'printer',
-        'pos': printer_pos, 'target': [1.98, 1.65, .878], 'size': [.024, .045],
-        'graspHeight': .12, 'graspOffset': [-.07, 0, 0]}
-rack_body = ET.SubElement(world, 'body', name=rack['name'], pos=fmt(printer_pos))
-ET.SubElement(rack_body, 'freejoint', name='printed_shelf_joint')
-geom(rack_body, 'printed_shelf_geom', 'cylinder', [-.07, 0, .12], [.024, .045], '.21 .64 .60 0', mass='.025', friction='3 .08 .04', condim='6', priority='1', solref='.002 1', solimp='.995 .999 .001')
-# 打印件外观：小花瓶网格贴住碰撞圆柱包络（底对底、同高），圆柱只承担碰撞与抓取契约。
-ET.SubElement(rack_body, 'geom', name='printed_shelf_visual', type='mesh', mesh='prop_print',
-              pos=fmt([-.07, 0, .075]), rgba='.21 .64 .60 1', group='2', mass='0', contype='0', conaffinity='0')
-for z in (-.12, 0):
-    geom(rack_body, f'printed_shelf_deck_{z}', 'box', [0, 0, z], [.20, .30, .008], '.28 .68 .63 1', mass='.055')
-for px in (-.18, .18):
-    for py in (-.28, .28):
-        geom(rack_body, f'printed_shelf_post_{px}_{py}', 'box', [px, py, -.06], [.009, .009, .06], '.21 .58 .54 1', mass='.008')
+rack = build_rack(root, world, printer_pos, PROPS_DIR)
 
 items = [
     {'name': 'desk_cup', 'label': '咖啡杯', 'kind': 'cup', 'area': 'desk', 'pos': [1.56, -.37, .75], 'size': [.025, .045], 'target': [1.93, -.23, .77], 'color': '.36 .52 .61 1'},
-    {'name': 'desk_bottle', 'label': '水瓶', 'kind': 'bottle', 'area': 'desk', 'pos': [1.73, -.02, .75], 'size': [.026, .070], 'target': [1.93, -.03, .77], 'color': '.43 .60 .52 1'},
-    {'name': 'desk_toy', 'label': '积木', 'kind': 'block', 'yaw': -.20, 'area': 'desk', 'pos': [1.59, .29, .75], 'size': [.029, .027, .035], 'target': [1.93, .16, .77], 'color': '.76 .43 .25 1'},
+    {'name': 'desk_bottle', 'label': '水瓶', 'kind': 'bottle', 'area': 'desk', 'pos': [1.73, -.02, .75], 'size': [.026, .070], 'target': [1.93, .16, .77], 'color': '.43 .60 .52 1'},
+    {'name': 'desk_toy', 'label': '积木', 'kind': 'block', 'yaw': -.20, 'area': 'desk', 'pos': [1.59, .29, .75], 'size': [.029, .027, .035], 'target': [1.93, -.03, .77], 'color': '.76 .43 .25 1'},
     {'name': 'sofa_plush', 'label': '毛绒玩具', 'kind': 'plush', 'area': 'sofa', 'pos': [-2.26, 1.77, .50], 'size': [.040, .065], 'target': [-.16, 1.87, .57], 'color': '.70 .52 .37 1'},
     {'name': 'sofa_remote', 'label': '遥控器', 'kind': 'remote', 'yaw': -.28, 'area': 'sofa', 'pos': [-1.62, 1.64, .50], 'size': [.075, .025, .012], 'target': [0, 1.90, .57], 'color': '.18 .20 .21 1'},
     {'name': 'sofa_book', 'label': '口袋书', 'kind': 'book', 'yaw': .22, 'area': 'sofa', 'pos': [-.96, 1.82, .50], 'size': [.080, .035, .020], 'target': [.15, 2.03, .57], 'color': '.50 .40 .63 1'},
@@ -310,13 +301,19 @@ for item in items:
     typ = 'box' if len(item['size']) == 3 else 'cylinder'
     h = item['size'][-1]
     item['halfHeight'] = h
-    item['graspHeight'] = (.142 if item['kind'] == 'bottle' else .058 if item['kind'] == 'cup' else max(h, .040)) if item['area'] == 'desk' or item.get('room') else max(h, .042)
+    item['graspHeight'] = (.070 if item['kind'] == 'bottle' else .058 if item['kind'] == 'cup' else max(h, .040)) if item['area'] == 'desk' or item.get('room') else max(h, .042)
     g = geom(b, item['name'] + '_geom', typ, [0, 0, h], item['size'], item['color'],
              mass='.12' if item['kind'] != 'remote' else '.06', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
     if item['kind'] == 'bottle':
+        item['rotation'] = [0, 0, -1, 0, 1, 0, 1, 0, 0]
+        # Grip the cylindrical body; the shoulder tapers to the narrow neck.
+        g.set('size', fmt([item['size'][0], .0475]))
+        g.set('pos', fmt([0, 0, .0475]))
+        g.set('mass', '.114')
+        geom(b, 'bottle_shoulder_col', 'ellipsoid', [0, 0, .115], [.022, .022, .027], item['color'], mass='.006', group='3', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
         geom(b, 'bottle_neck_col', 'cylinder', [0, 0, .151], [.014, .012], item['color'], mass='.012', group='3', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
         geom(b, 'bottle_cap_col', 'cylinder', [0, 0, .167], [.015, .005], item['color'], mass='.005', group='3', friction='3 .08 .04', condim='6', solref='.004 1', solimp='.98 .99 .001')
-    # 视觉还原：外形按真实物件重建（碰撞几何不动，抓取契约不受影响）。
+    # 视觉外形与上面的物理抓取包络保持一致。
     def vis(name, part, pos, size, color, **kw):
         kw.update(contype='0', conaffinity='0', mass='0', group='2')
         return geom(b, name, part, pos, size, color, **kw)
@@ -537,30 +534,37 @@ def configure_chores(config):
         config['items'].append(item)
     chore_seeds(config)
 
-# 几何调整可复用已经生成的抓取轨迹，避免重新求解无关物品 IK。
+# 重建几何时保留工具标定，并重算家务物品的自然抓取计划。
 if '--scene-only' in sys.argv:
     config = json.loads((OUT / 'poses.json').read_text())
     previous=config['printer']['rack']['pos']
     delta=[printer_pos[k]-previous[k] for k in range(3)]
-    config['printer']['rack']['base']=[v+delta[k] for k,v in enumerate(config['printer']['rack']['base'])]
+    config['printer']['rack']['base']=[v+(delta[k] if k<2 else 0) for k,v in enumerate(config['printer']['rack']['base'])]
     config['printer']['rack']['pos']=printer_pos
     config['printer']['rack']['target']=rack['target']
+    for key in ('rotation','graspHeight','graspOffset','size','gripOpen','close','approachOffset'):
+        config['printer']['rack'][key]=rack[key]
     config['items'] = [i for i in config['items'] if not i.get('room')]
     for item in config['items']:
         generated=next(i for i in items if i['name']==item['name'])
         delta=[generated['pos'][k]-item['pos'][k] for k in range(3)]
-        item['base']=[v+delta[k] for k,v in enumerate(item['base'])]
+        item['base']=[v+(delta[k] if k<2 else 0) for k,v in enumerate(item['base'])]
         item['pos']=generated['pos']
+        item['target']=generated['target']
+        item['graspHeight']=generated['graspHeight']
+        if 'rotation' in generated:
+            item['rotation']=generated['rotation']
 
     configure_tools(config)
     configure_chores(config)
     dual_broom_seed(config)
+    calibrate_household_plans(config, ET.tostring(root, encoding='unicode').replace('meshdir="assets"', f'meshdir="{PROJECT_ROOT}/assets"'))
     config['layout'] = layout
     config['debris'] = debris
     (OUT / 'home.xml').write_text(ET.tostring(root, encoding='unicode'))
     (OUT / 'assets.json').write_text(json.dumps(manifest, indent=2))
     (OUT / 'poses.json').write_text(json.dumps(config, indent=2, ensure_ascii=False))
-    print('Generated scene; retained existing grasp plans')
+    print('Generated scene; calibrated upright household grasp plans')
     sys.exit(0)
 
 # 针对本场景解完整躯干与右臂 IK，左臂保持安全收拢。
@@ -613,35 +617,13 @@ def solve(point, base, rot=None):
     return {n: float(v) for n, v in zip(names, x)}
 
 
+# Household plans are calibrated below from an upright reference, not the legacy bent pose.
 plans = {}
 for item in [i for i in items if not i.get('room')] + [rack]:
-    x = home.copy()
-    p = np.array(item['pos'])
-    h = item['graspHeight']
-    base = [p[0]-1.06 if item['area']=='printer' else .92, p[1] - .05, 0] if item['area'] in ('desk', 'printer') else [p[0] - .05, min(p[1] - .70, 1.05), np.pi / 2]
-    offset = np.array(item.get('graspOffset', [0, 0, 0]))
-    pick = p + [0, 0, h] + offset
-    high = pick + [0, 0, .24 if item['area'] in ('desk', 'printer') else .42]
-    rotation = Rotation.from_euler('z', item.get('yaw', 0)).as_matrix()
-    grip = solve(pick, base, rotation)
-    lift_path = [solve(pick + (high - pick) * t, base, rotation) for t in np.linspace(0, 1, 9)[1:]]
-    above = lift_path[-1]
-    dest = np.array(item['target'])
-    dest_base = [1.04 if item['area'] == 'desk' else .92, max(dest[1] - .05, 1.55), 0] if item['area'] in ('desk', 'printer') else [dest[0] - .08, dest[1] - .78, np.pi / 2]
-    release_z = dest[2] + h if item['area'] in ('desk', 'printer') else .87
-    place_offset = offset + [0, 0, 0]
-    above_point = np.array([dest[0], dest[1], max(high[2], release_z + .15)]) + place_offset
-    carry_point = high + np.array(dest_base[:2] + [0]) - np.array(base[:2] + [0])
-    transfer_path = [solve(carry_point + (above_point - carry_point) * t, dest_base, rotation) for t in np.linspace(0, 1, 13)[1:]]
-    place_above = transfer_path[-1]
-    lower_point = np.array([dest[0], dest[1], release_z]) + place_offset
-    lower_path = [solve(above_point + (lower_point - above_point) * t, dest_base, rotation) for t in np.linspace(0, 1, 9)[1:]]
-    place = lower_path[-1]
-    item['base'] = base
-    item['destBase'] = dest_base
-    item['close'] = max(.001, item['size'][0 if len(item['size']) == 2 else 1] - .012)
-    plans[item['name']] = {'grasp': grip, 'above': above, 'placeAbove': place_above, 'place': place, 'liftPath': lift_path, 'transferPath': transfer_path, 'lowerPath': lower_path}
-    print('IK', item['name'], flush=True)
+    p, dest = np.array(item['pos']), np.array(item['target'])
+    item['base'] = [p[0] - 1.06 if item['area'] == 'printer' else .92, p[1] - .05, 0] if item['area'] in ('desk', 'printer') else [p[0] - .05, min(p[1] - .70, 1.05), np.pi / 2]
+    item['destBase'] = [1.04 if item['area'] == 'desk' else .92, max(dest[1] - .05, 1.55), 0] if item['area'] in ('desk', 'printer') else [dest[0] - .08, dest[1] - .78, np.pi / 2]
+    item['close'] = item.get('close', max(.001, item['size'][0 if len(item['size']) == 2 else 1] - .012))
 
 x = home.copy()
 broom_base = [.31, -.85, 0]
@@ -663,6 +645,7 @@ config = {'layout': layout, 'home': HOME_QPOS_BY_JOINT, 'startBase': [0, -.60, 0
 configure_tools(config)
 configure_chores(config)
 dual_broom_seed(config)
+calibrate_household_plans(config, xml)
 (OUT / 'home.xml').write_text(ET.tostring(root, encoding='unicode'))
 (OUT / 'assets.json').write_text(json.dumps(manifest, indent=2))
 (OUT / 'poses.json').write_text(json.dumps(config, indent=2, ensure_ascii=False))

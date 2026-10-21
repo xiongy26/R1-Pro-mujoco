@@ -44,6 +44,9 @@ def build_layout(fixed):
     for idx,room in enumerate(rooms[4:]):
         x0,x1,_,_=room['bounds'];x=(x0+x1)/2
         fixed(f'bed_{idx}_frame','box',[x,9.15,.24],[.94,.97,.20],'.48 .34 .24 1')
+        for dx in (-.80,.80):
+            for dy in (-.82,.82):
+                fixed(f'bed_{idx}_foot_{dx}_{dy}','box',[x+dx,9.15+dy,.02],[.055,.055,.02],'.38 .28 .20 1')
         fixed(f'bed_{idx}_mattress','box',[x,9.15,.54],[.90,.96,.10],'.88 .87 .81 1')
         fixed(f'bed_{idx}_headboard','box',[x,10.18,.63],[.96,.06,.43],'.55 .44 .33 1')
         fixed(f'bed_{idx}_duvet','box',[x,8.9,.665],[.89,.60,.025],['.48 .60 .57 1','.68 .57 .46 1','.53 .61 .70 1'][idx])
