@@ -24,12 +24,15 @@ def calibrate_household_plans(config, xml):
     for item in [i for i in config['items'] if not i.get('room')] + [config['printer']['rack']]:
         if item['area'] == 'desk':
             item['base'][0] = item['pos'][0] - .70
-            item['destBase'][0] = 1.28
-            item['destBase'][1] = max(item['target'][1] - .05, 1.55)
+            item['destBase'][0] = item['target'][0] - .80
+            item['destBase'][1] = item['target'][1] - .05
         elif item['area'] == 'printer':
-            item['base'][0] = 1.05
+            item['base'][0] = item['pos'][0] - .93
             # Keep the same reach when installing the organiser by its carry handle.
-            item['destBase'][0] = 1.05
+            item['destBase'][0] = item['target'][0] - .93
+        if item['area'] in ('desk', 'printer'):
+            item['base'][1] = item['pos'][1] - .05
+            item['destBase'][1] = item['target'][1] - .05
         # Carried objects must clear the rack's lifting handle, not just its deck.
         item['approachHeight'] = .42 if item['area'] == 'sofa' else .40 if item['area'] == 'desk' else .25
         item['placeClearance'] = .15

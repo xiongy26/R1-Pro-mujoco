@@ -109,6 +109,9 @@ export function createViewer(container, sim) {
     const mid = m.geom_matid[i], rgba = mid >= 0 ? m.mat_rgba.slice(mid * 4, mid * 4 + 4) : m.geom_rgba.slice(i * 4, i * 4 + 4);
     const map = t === 0 ? wood : name.startsWith('sofa_') || name === 'rug' ? fabric : name.startsWith('basket_') ? wicker : /table|cabinet|coffee/.test(name) ? timber : null;
     const mat = material(new THREE.Color(...rgba.slice(0, 3)), t === 7 ? .48 : .8, map);
+    if (name.startsWith('house_wall_balcony_rail_')) {
+      mat.color.setRGB(.62, .79, .82); mat.transparent = true; mat.opacity = .22; mat.depthWrite = false;
+    }
     if (t === 7) mat.metalness = .13;
     if (rgba[3] < 1) { mat.transparent = true; mat.opacity = rgba[3]; mat.depthWrite = false; }
     const mesh = new THREE.Mesh(g, mat); mesh.castShadow = t !== 0; mesh.receiveShadow = true;
@@ -156,7 +159,7 @@ export function createViewer(container, sim) {
     const leaf = deco(sphere(1), i % 2 ? 0x527456 : 0x6a885f, [-2.67 + Math.cos(angle) * .16, 2.48 + Math.sin(angle) * .16, z]);
     leaf.scale.set(.042, .13, .10); leaf.rotation.z = angle;
   }
-  for (let i = 0; i < 4; i++) deco(roundedBox(.16, .24, .027, .003), [0x789485, 0xb08d66, 0x687d86, 0xc5b496][i], [2.20, 2.4, .905 + i * .029]);
+  for (let i = 0; i < 4; i++) deco(roundedBox(.16, .24, .027, .003), [0x789485, 0xb08d66, 0x687d86, 0xc5b496][i], [13.0, 9.35, .755 + i * .029]);
   // 落地灯真实锥形灯罩、纤细立杆，放在沙发旁。
   deco(cylinder(.17, .023), 0x575a50, [-.32, 2.54, .018]);
   deco(cylinder(.012, 1.36), 0x686959, [-.32, 2.54, .70]);
@@ -174,10 +177,13 @@ export function createViewer(container, sim) {
   {
     const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
     const ctx=canvas.getContext('2d');ctx.fillStyle='#edf2e8ed';ctx.fillRect(0,0,512,96);
-    ctx.font='bold 38px sans-serif';ctx.fillStyle='#355944';ctx.textAlign='center';ctx.fillText('清洁工具固定归位区',256,62);
+    ctx.font='bold 38px sans-serif';ctx.fillStyle='#355944';ctx.textAlign='center';ctx.fillText('阳台工具收纳架',256,62);
     const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),depthTest:false,transparent:true}));
-    label.position.set(-.65,-3.65,.1);label.scale.set(1.8,.34,1);scene.add(label);mapLabels.push(label);
+    label.position.set(-1.3,-3.95,.1);label.scale.set(1.8,.34,1);scene.add(label);mapLabels.push(label);
   }
+  // 阳台外沿用玻璃栏板和金属扶手呈现，底层碰撞墙仍约束通行。
+  deco(roundedBox(7.4, .035, .035, .008), 0x657879, [.7, -4.2, 1.1]);
+  for (const x of [-2.9, -1.1, .7, 2.5, 4.3]) deco(roundedBox(.025, .025, 1.1, .005), 0x657879, [x, -4.2, .55]);
   const printerModel = createLargePrinter(scene, sim.config.printer.rack.pos);
   const rackBody = sim.bodies.printed_shelf;
   const routeLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x13cdd0})); scene.add(routeLine);
@@ -190,11 +196,13 @@ export function createViewer(container, sim) {
     if(following || name==='free')return;
     const presets = {
       overview: [[18, -16, 19], [5.3, 3.15, .25]],
+      balcony: [[.7, -.1, 7.5], [.7, -3.45, .3]],
       sweep: [[3.25, -2.65, 3], [.25, 0, .85]],
       table: [[3.7, -2.6, 3.0], [1.70, .50, .90]],
       printer: [[-.1, -4.3, 2.7], [1.95, -1.90, 1.10]],
       sofa: [[.8, -2.6, 2.8], [-1.3, 1.65, .75]],
     };
+    const desk=sim.config.items.find(i=>i.area==='desk').pos;presets.table=[[desk[0]+2,desk[1]-2.5,3],[desk[0],desk[1],.9]];
     const printer=sim.config.printer.rack.pos;presets.printer=[[printer[0]-2.1,printer[1]-2.3,2.7],[printer[0],printer[1],1.1]];
     const room=sim.config.layout.rooms.find(r=>r.id===name);
     const center=room ? [(room.bounds[0]+room.bounds[1])/2,(room.bounds[2]+room.bounds[3])/2] : null;

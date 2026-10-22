@@ -13,6 +13,11 @@ evidence/**/*.png
 
 # 本地工具草稿
 .zcode/
+work/
+
+# 代理运行时状态(任务上下文、已安装技能,非项目内容)
+.multica/
+.claude/
 
 # OS / 编辑器
 .DS_Store

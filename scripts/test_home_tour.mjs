@@ -5,7 +5,7 @@ import {planPath,observeObstacles} from '../web/src/planning.js';
 const root=new URL('../',import.meta.url);
 const sim=await createSimulation(async p=>new Uint8Array(await readFile(new URL(p,root))));
 try {
- assert.equal(sim.config.layout.rooms.length,7);
+ assert.equal(sim.config.layout.rooms.length,8);
  assert.equal(sim.config.layout.rooms.filter(r=>r.id.startsWith('bed_')).length,3);
  assert.equal(sim.config.layout.rooms.filter(r=>r.id.startsWith('bath_')).length,2);
  const robot=new Set();const rid=sim.mj.mj_name2id(sim.model,sim.mj.mjtObj.mjOBJ_BODY.value,'base_link');
@@ -21,9 +21,9 @@ try {
  const result={state:sim.state,simSeconds:sim.data.time,minDistance,minPair,history:sim.history};
  await mkdir(new URL('evidence/home-tour/',root),{recursive:true});await writeFile(new URL('evidence/home-tour/physics.json',root),JSON.stringify(result,null,2));
  assert.equal(sim.state.status,'完成',sim.state.error);
- assert.equal(new Set(sim.state.visitedRooms).size,7);
+ assert.equal(new Set(sim.state.visitedRooms).size,8);
  assert.ok(minDistance>-.005,'excessive physical penetration: '+minPair);
  assert.ok(Math.hypot(...sim.state.planning.base.slice(0,2).map((v,k)=>v-sim.config.startBase[k]))<.04);
  sim.reset();assert.equal(sim.state.visitedRooms.length,0);
- console.log('PASS: seven rooms reachable, physical tour through doorways, return and reset');
+ console.log('PASS: eight areas reachable, physical tour through doorways, return and reset');
 }finally{sim.dispose();}

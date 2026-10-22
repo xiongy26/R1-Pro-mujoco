@@ -229,7 +229,7 @@ export async function createSimulation(read, onProgress = () => {}) {
     add('收臂，离开簸箕',3,travelPose());
   }
 
-  function buildSweep() {
+  function buildSweep(storageOnly=false) {
     toolsReturned=false;
     transferDustpan();
     add('收拢双臂，准备取扫帚',3,travelPose());
@@ -246,7 +246,7 @@ export async function createSimulation(read, onProgress = () => {}) {
     cart('提起扫帚',4,broom,false,.08,{carrying:true,fixedPick:true});
     add('确认扫帚握稳', 1.2, {}, { carrying: true, check: 'lift' });
     navigation('携带扫帚前往清扫区域',home.slice(),8);sequence.at(-1).carrying=true;
-    for (let pass = 0; pass < 8; pass++) {
+    for (let pass = 0; pass < (storageOnly ? 0 : 8); pass++) {
       const offset = 0;
       const strip = [home[0] + offset, home[1], 0];
       if (pass) {navigation('调整清扫位置，覆盖边缘碎屑', strip, 3);sequence.at(-1).toolGoal=[config.broom.work[0]+offset,config.broom.work[1]];sequence.at(-1).carrying=true;}
@@ -258,12 +258,16 @@ export async function createSimulation(read, onProgress = () => {}) {
       cart('抬起扫帚，避免回程带回碎屑',3,broom,false,.08,{brush:true,carrying:true});
       navigation('回到清扫起点', strip, 13);sequence.at(-1).toolGoal=[config.broom.work[0]+offset,config.broom.work[1]];
     }
-    add('检查地面碎屑已收集',1,{}, {check:'sweep'});
+    if(!storageOnly) add('检查地面碎屑已收集',1,{}, {check:'sweep'});
     cart('收直扫帚，准备送回收纳架',4,broom,false,.10,{brush:true,carrying:true,straighten:true});
     navigation('将扫帚送回固定收纳架',config.broom.base.slice(),8);sequence.at(-1).carrying=true;
-    cart('放回扫帚',4,broom,true,0,{carrying:true});
+    // 到架前先撤开辅助左手，再由右手单独对准架位，避免双臂闭链在落地时互相顶住。
     add('左手松开杆身', 2, {left_gripper_finger_joint1:.05,left_gripper_finger_joint2:.05}, { releaseLeft:true });
     add('左手撤离扫帚', 3, Object.fromEntries(Object.entries(config.home).filter(([n])=>n.startsWith('left_arm_'))));
+    const rackApproach={...broom,target:broom.target.map((v,k)=>v+(k===1?.20:0))};
+    cart('在架前扶直扫帚',4,rackApproach,true,.20,{carrying:true});
+    cart('对准扫帚固定架',4,broom,true,.20,{carrying:true});
+    cart('放回扫帚',4,broom,true,0,{carrying:true});
     add('松开手柄', 2, grip(.05));
     cart('撤开夹爪，保持扫帚稳定',3,broom,false,0,{retract:true});
     add('收臂', 4, travelPose(), {check:'broomStored'});
@@ -345,7 +349,7 @@ export async function createSimulation(read, onProgress = () => {}) {
   }
   function buildTour() {
     add('收拢双臂，准备全屋巡回',3,travelPose());
-    const stops=['living','kitchen','bath_a','bath_b','bed_c','bed_b','bed_a'];
+    const stops=config.layout.rooms.map(room=>room.id);
     for(const roomId of stops){
       const room=config.layout.rooms.find(r=>r.id===roomId);
       navigation('前往'+room.name,room.visit.slice(),8);
@@ -362,7 +366,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       index=-1;elapsed=0;error='';active=null;itemLift=itemHold=0;nominalBase=readBase();
     } else {reset(!!options.shelfAvailable);nominalBase=config.startBase.slice();}
     replans=0;sensorSamples=0;mapSignature=''; lastSense=-1; trackingError=0; mode = selected; sequence = [];
-    if (mode === 'tools') {transferDustpan();transferDustpan(true);add('确认工具归位',2,{}, {check:'toolsStored'});navigation('返回待命区',config.startBase,5);}
+    if (mode === 'tools') buildSweep(true);
     if (mode === 'tour') buildTour();
     if (mode === 'home') {
       for(const room of ['kitchen','bath_a','bath_b','bed_c','bed_b','bed_a']) buildTidy(room);
@@ -621,7 +625,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       const worldHand=Array.from(data.site_xmat.slice(handSite*9,handSite*9+9));
       const transpose=[r[0],r[3],r[6],r[1],r[4],r[7],r[2],r[5],r[8]];
       const multiply=(a,b)=>Array.from({length:9},(_,i)=>[0,1,2].reduce((v,k)=>v+a[Math.floor(i/3)*3+k]*b[k*3+i%3],0));
-      const frame=payloadFrames[c.item.name];
+      const frame=payloadFrames[c.item.name] ?? (c.item.name==='broom' ? broomGraspFrame : null);
       // Freeze the measured grasp transform after lifting. Recomputing it on every
       // tick made the hand chase its own motion whenever the object touched a surface.
       const yaw=c.item.yaw??0,cos=Math.cos(yaw),sin=Math.sin(yaw);
@@ -631,6 +635,11 @@ export async function createSimulation(read, onProgress = () => {}) {
       const final=c.item.target.map((v,k)=>v+(k===2?c.height+(c.item.area==='sofa'?(c.item.releaseClearance??.04):[rack.name,'dustpan','broom'].includes(c.item.name)?0:.012):0)+[0,1,2].reduce((v,j)=>v+correction[k*3+j]*delta[j],0));
       desired=final.map((v,k)=>cartStart[k]+(v-cartStart[k])*blend);
       rotation=multiply(correction,frame?.rotation ?? worldHand);
+    }
+    if(stage.cartesian?.destination && stage.cartesian.item.name==='broom' && stage.carrying && !stage.cartesian.height) {
+      const goal=stage.cartesian.item.target, object=observedPosition('broom');
+      stage.broomXY??=[0,0];
+      for(let k=0;k<2;k++){stage.broomXY[k]=Math.max(-.12,Math.min(.12,stage.broomXY[k]+(goal[k]-object[k])*.08));desired[k]+=stage.broomXY[k];}
     }
     if(stage.cartesian?.destination && stage.cartesian.item.name==='dustpan' && stage.carrying && panGraspFrame) {
       const c=stage.cartesian, final=c.item.target.map((v,k)=>v+panGraspFrame.position[k]+(k===2?c.height:0));

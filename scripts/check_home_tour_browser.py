@@ -17,8 +17,8 @@ with sync_playwright() as p:
     page.wait_for_function('!!window.__home', timeout=120000)
     page.evaluate('__home.pause(true)')
     page.screenshot(path=str(OUT / 'apartment.png'))
-    assert page.locator('.room-picker button').count() == 7
-    for room in ('kitchen', 'bed_a', 'bath_a'):
+    assert page.locator('.room-picker button').count() == 8
+    for room in ('kitchen', 'bed_c', 'balcony'):
         page.click(f'[data-view="{room}"]')
         page.wait_for_timeout(300)
         page.screenshot(path=str(OUT / f'{room}.png'))
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         }''', count)
         print('TOUR', len(state['visitedRooms']), state['status'], state['error'], flush=True)
         assert not state['error'], state
-    assert state['status'] == '完成' and len(set(state['visitedRooms'])) == 7
+    assert state['status'] == '完成' and len(set(state['visitedRooms'])) == 8
     page.click('[data-view="overview"]')
     page.wait_for_timeout(300)
     page.screenshot(path=str(OUT / 'tour-complete.png'))
@@ -58,4 +58,4 @@ with sync_playwright() as p:
     assert not errors, errors
     (OUT / 'browser.json').write_text(json.dumps({'tour': state, 'sweep': sweep, 'errors': errors}, ensure_ascii=False, indent=2))
     browser.close()
-    print('PASS: complete seven-room browser tour, dual-hand sweep rendering, room views, reset, mobile and no page errors')
+    print('PASS: complete eight-area browser tour, dual-hand sweep rendering, room views, reset, mobile and no page errors')

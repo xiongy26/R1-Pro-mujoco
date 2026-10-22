@@ -161,7 +161,7 @@ for i, x in enumerate((-2.84, -.46)):
     fixed(f'sofa_arm_{i}', 'box', [x, 1.84, .54], [.11, .40, .27], '.46 .55 .51 1')
 for i, x in enumerate((-2.30, -1.64, -.98)):
     fixed(f'sofa_cushion_{i}', 'box', [x, 1.84, .47], [.315, .36, .03], '.57 .65 .60 1')
-# 餐桌有真实桌腿，避免把桌下全部封成实体。
+# 整理桌有真实桌腿，稍后连同物品一起迁入书房。
 fixed('table_top', 'box', [2.0, -.1, .725], [.65, .50, .025], '.59 .39 .22 1')
 for x in (1.44, 2.56):
     for y in (-.49, .29):
@@ -178,7 +178,7 @@ for name, pos, size in [('basket_left', [-.28, 1.96, .67], [.018, .27, .10]),
                         # Low front opening permits the wrist to enter without hitting a deep rim.
                         ('basket_front', [0, 1.69, .61], [.262, .018, .04])]:
     fixed(name, 'box', pos, size, '.64 .50 .32 1')
-# 餐桌向前移 40 cm，给收纳台与餐桌之间留出 1.25 m 通行空间。
+# 工作桌的局部坐标先向前移 40 cm，房间平移在下方统一应用。
 for g in world.findall('geom'):
     if g.get('name','').startswith(('table_',)):
         p=list(map(float,g.get('pos').split()));p[1]-=.4;g.set('pos',fmt(p))
@@ -190,7 +190,7 @@ fixed('rug', 'box', [-1.80, -.35, .006], [1.15, .74, .006], '.73 .72 .63 1', con
 fixed('cabinet_body', 'box', [2.54, 2.45, .44], [.72, .30, .40], '.53 .35 .20 1')
 fixed('cabinet_plinth', 'box', [2.54, 2.45, .02], [.68, .26, .02], '.35 .26 .18 1')
 fixed('cabinet_top', 'box', [2.54, 2.45, .865], [.75, .33, .025], '.57 .39 .22 1')
-# 收纳托盘改放餐边柜台面，不再占餐桌（托盘随桌平移的逻辑已一并解除）。
+# 旧餐边柜与托盘的兼容几何；功能分区阶段由书房东侧收纳柜替代。
 fixed('tray_bottom', 'box', [2.54, 2.45, .90], [.20, .30, .01], '.48 .32 .20 1')
 for name, pos, size in [('tray_back', [2.74, 2.45, .933], [.009, .30, .023]),
                         ('tray_front', [2.34, 2.45, .933], [.009, .30, .023]),
@@ -236,7 +236,9 @@ for i, (dx, dy, col) in enumerate([(-.012, .006, '.79 .36 .40 1'), (.011, .009, 
 # 家用长柄簸箕：外宽 28 cm、深 25 cm，前唇 2 cm、侧壁向后渐升到 7 cm、后背 10 cm，
 # 手柄（Φ22 mm、约 24° 后倾）从后背外侧一直连到顶部握把，柜旁固定收纳位。
 # 工具区的簸箕是自由刚体，由夹爪搬运。
-dustpan_storage = [.2, -3.3, 0]
+dustpan_storage = [-1.0, -3.95, 0]
+# 从收纳架前方偏左取簸箕，避免底座或手臂占用旁边扫帚的位置。
+dustpan_storage_base = [dustpan_storage[0]-.67, dustpan_storage[1]+.90, 0]
 dustpan_work = [1.0, .75, 0]
 dustpan = ET.SubElement(world, 'body', name='dustpan', pos=fmt(dustpan_storage))
 ET.SubElement(dustpan, 'freejoint', name='dustpan_joint')
@@ -262,7 +264,13 @@ for x in (-.105,.105):
 geom(dustpan, 'dustpan_handle', 'cylinder', [0, .3125, .45], [.011, .4612], '.28 .34 .33 1', mass='.025', quat='0.97742 -0.21131 0 0')
 geom(dustpan, 'dustpan_neck', 'box', [0, .131, .036], [.015, .016, .024], '.28 .34 .33 1', mass='.01')
 geom(dustpan, 'dustpan_grip', 'cylinder', [0, .503, .87], [.024, .045], '.16 .23 .20 1', mass='.015', quat='0.97742 -0.21131 0 0', friction='4 .15 .06', condim='6', priority='1', solref='.002 1', solimp='.995 .999 .001')
-fixed('cleaning_dock', 'box', [.2, -3.3, .001], [.20, .175, .001], '.28 .44 .38 1', contype='0', conaffinity='0')
+fixed('cleaning_dock', 'box', [dustpan_storage[0], dustpan_storage[1], .001], [.20, .145, .001], '.28 .44 .38 1', contype='0', conaffinity='0')
+# 独立落地工具架：靠阳台外沿的西侧布置，背板不固定到玻璃上。
+fixed('tool_rack_back', 'box', [-1.3, -4.115, .68], [.58, .015, .62], '.61 .66 .59 1')
+for x in (-1.90, -.70):
+    fixed(f'tool_rack_post_{x}', 'box', [x, -4.10, .65], [.018, .018, .65], '.32 .40 .36 1')
+fixed('tool_rack_base_visual', 'box', [-1.3, -3.82, .004], [.62, .29, .001], '.64 .68 .60 1', contype='0', conaffinity='0')
+fixed('tool_rack_broom_support', 'box', [-1.6, -3.94, .225], [.018, .15, .018], '.32 .40 .36 1')
 
 # 大型封闭式 FDM 打印机，前方留出机器人取件通道。
 printer_pos = [1.98, -1.95, .873]
@@ -366,10 +374,10 @@ fixed('broom_stand_post','box',[.98,-1.025,.225],[.018,.018,.225],'.28 .34 .33 1
 fixed('broom_stand_mount','box',[.98,-.965,.465],[.085,.06,.015],'.28 .34 .33 1')
 
 # 扫帚是自由刚体，手柄和刷头都参与碰撞。
-broom_pos = [-1.5, -3.3, .026]
+broom_pos = [-1.6, -3.6, .026]
 for node in list(world):
     if node.get('name','').startswith('broom_stand_'):
-        p=list(map(float,node.get('pos','0 0 0').split()));p[0]-=2.48;p[1]-=2.45;node.set('pos',fmt(p))
+        p=list(map(float,node.get('pos','0 0 0').split()));p[0]+=broom_pos[0]-.98;p[1]+=broom_pos[1]+.85;node.set('pos',fmt(p))
 broom = ET.SubElement(world, 'body', name='broom', pos=fmt(broom_pos))
 ET.SubElement(broom, 'freejoint', name='broom_joint')
 geom(broom, 'broom_shaft', 'cylinder', [0, 0, .57], [.012, .54], '.28 .34 .33 1', mass='.13',
@@ -402,6 +410,32 @@ ET.SubElement(eq, 'weld', name='dustpan_grip_lock', body1='right_gripper_link', 
 ET.SubElement(eq, 'weld', name='tool_grip_lock', body1='right_gripper_link', body2='broom', active='false', solref='.002 1', torquescale='1')
 
 ET.indent(root)
+# 按功能区迁移整组家具，几何与物品契约共享相同平移。
+desk_shift = [9., 8.15]
+printer_shift = [10.6, 8.3]
+shelf_shift = [8.02, 8.]
+for node in list(world):
+    name = node.get('name', '')
+    if name.startswith(('cabinet_', 'tray_')):
+        world.remove(node)
+        continue
+    shift = (printer_shift if name.startswith('printer_') or name == 'printed_shelf' else
+             shelf_shift if name.startswith('shelf_table_') else
+             desk_shift if name.startswith(('table_', 'vase_', 'desk_')) else None)
+    if shift:
+        point = list(map(float, node.get('pos', '0 0 0').split()))
+        point[:2] = [point[k] + shift[k] for k in range(2)]
+        node.set('pos', fmt(point))
+for item in items:
+    if item['area'] == 'desk':
+        item['pos'][:2] = [item['pos'][k] + desk_shift[k] for k in range(2)]
+rack['pos'] = [rack['pos'][k] + (printer_shift[k] if k < 2 else 0) for k in range(3)]
+rack['target'] = [10., 9.65, .873]
+for item in items:
+    if item['area'] == 'desk':
+        item['target'] = [rack['target'][0] + .10, rack['target'][1] + {'desk_cup': -.20, 'desk_bottle': .19, 'desk_toy': 0}[item['name']], .90]
+printer_pos = rack['pos']
+
 manifest = [{'vfs': 'assets/' + e.get('file'), 'url': '/assets/' + e.get('file')} for e in root.iter('mesh')]
 
 def dual_broom_seed(config):
@@ -507,7 +541,7 @@ def chore_seeds(config):
             config['plans'][item['name']]={'grasp':grasp,'above':above,'place':grasp,'placeAbove':above}
     x=start.copy()
     point=np.array(dustpan_storage)+[0,.503,.87]
-    base=[dustpan_storage[0]-.67,dustpan_storage[1]+.453,0]
+    base=dustpan_storage_base
     rot=Rotation.from_euler('y',-np.pi/2).as_matrix()
     grasp=solve(point,base,rot)
     for height in np.linspace(0,.25,9)[1:]: above=solve(point+[0,0,height],base,rot)
@@ -519,9 +553,9 @@ def configure_tools(config):
                             'work':[1.0,-.85,.026],'workBase':[.33,-.85,0]})
     config['dustpan']={'name':'dustpan','storage':dustpan_storage,'work':dustpan_work,
                        'innerHalfWidth':.128,'innerDepth':.238,'graspHeight':.87,'graspOffset':[0,.503,0],'rotation':[0,0,-1,0,1,0,1,0,0],
-                       'base':[dustpan_storage[0]-.67,dustpan_storage[1]+.453,0],
+                       'base':dustpan_storage_base,
                        'workBase':[dustpan_work[0]-.67,dustpan_work[1]+.453,0],'close':.013}
-    config['toolStation']={'name':'清洁工具区','visit':[-.8,-2.55,0],'bounds':[-1.9,.5,-3.55,-3.05]}
+    config['toolStation']={'name':'阳台工具收纳架','visit':[-1.4,-2.95,0],'bounds':[-1.95,-.65,-4.13,-3.35]}
 
 def configure_chores(config):
     config['items'] = [i for i in config['items'] if not i.get('room')]

@@ -1,15 +1,16 @@
-"""Three bedrooms, living room, kitchen and two bathrooms, in metres."""
+"""Two bedrooms, study, living room, kitchen, two bathrooms and balcony, in metres."""
 def build_layout(fixed):
     rooms = [
-        {'id':'living','name':'客厅','bounds':[-3,4.4,-2.8,2.8],'visit':[-.65,.4,0],'use':'双手清扫、杂物收纳与工具取放'},
+        {'id':'living','name':'客厅','bounds':[-3,4.4,-2.8,2.8],'visit':[-.65,.4,0],'use':'会客休闲、沙发收纳与地面清扫'},
         {'id':'kitchen','name':'厨房','bounds':[4.4,9.2,-4.2,2.8],'visit':[6,-.8,0],'use':'餐具递送与台面整理的工作空间'},
         {'id':'bath_a','name':'主卫','bounds':[9.2,13.6,-4.2,-.7],'visit':[10.1,-2.3,0],'use':'卫浴巡检与清洁用品递送的工作空间'},
         {'id':'bath_b','name':'客卫','bounds':[9.2,13.6,-.7,2.8],'visit':[10.1,1.2,0],'use':'卫浴巡检与清洁用品递送的工作空间'},
         {'id':'bed_a','name':'主卧','bounds':[-3,2.5,5,10.5],'visit':[-.25,6,0],'use':'床边递送与卧室收纳的工作空间'},
         {'id':'bed_b','name':'次卧','bounds':[2.5,8,5,10.5],'visit':[5.25,6,0],'use':'衣物收纳与床边服务的工作空间'},
-        {'id':'bed_c','name':'客卧','bounds':[8,13.6,5,10.5],'visit':[10.8,6,0],'use':'书桌整理与物品递送的工作空间'},
+        {'id':'bed_c','name':'书房','bounds':[8,13.6,5,10.5],'visit':[10.8,6,0],'use':'阅读办公、3D 打印与桌面分类收纳'},
     ]
-    colors=['.74 .64 .50 1','.77 .78 .73 1','.73 .80 .81 1','.76 .82 .82 1','.70 .60 .48 1','.76 .65 .53 1','.72 .63 .52 1']
+    rooms.append({'id':'balcony','name':'生活阳台','bounds':[-3,4.4,-4.2,-2.8],'visit':[1.45,-3.45,0],'use':'洗衣晾晒、绿植养护与清洁工具收纳'})
+    colors=['.74 .64 .50 1','.77 .78 .73 1','.73 .80 .81 1','.76 .82 .82 1','.70 .60 .48 1','.76 .65 .53 1','.72 .63 .52 1','.78 .82 .80 1']
     for room,color in zip(rooms,colors):
         x0,x1,y0,y1=room['bounds']
         fixed('room_floor_'+room['id'],'box',[(x0+x1)/2,(y0+y1)/2,.001],[(x1-x0)/2,(y1-y0)/2,.001],color,contype='0',conaffinity='0')
@@ -41,7 +42,10 @@ def build_layout(fixed):
     wall('kitchen','x',4.4,-4.2,2.85,[(.7,1.9)])
     wall('bathrooms','x',9.2,-4.2,2.85,[(-3,-1.6),(.5,1.9)])
     wall('bath_divider','y',-.7,9.2,13.6)
-    for idx,room in enumerate(rooms[4:]):
+    wall('balcony_partition','y',-2.8,-3,4.4,[(-2.6,2.2)])
+    wall('balcony_rail','y',-4.2,-3,4.4)
+    wall('balcony_east','x',4.4,-4.2,-2.8)
+    for idx,room in enumerate(rooms[4:6]):
         x0,x1,_,_=room['bounds'];x=(x0+x1)/2
         fixed(f'bed_{idx}_frame','box',[x,9.15,.24],[.94,.97,.20],'.48 .34 .24 1')
         for dx in (-.80,.80):
@@ -134,10 +138,64 @@ def build_layout(fixed):
         fixed(f'bath_{idx}_shower_head','ellipsoid',[11.68,cy+.22,1.83],[.10,.10,.02],'.58 .68 .70 1')
         fixed(f'bath_{idx}_shower_glass_s','box',[11.9,cy-.355,.97],[.52,.012,.90],'.75 .88 .90 .22',contype='0',conaffinity='0')
         fixed(f'bath_{idx}_shower_glass_w','box',[11.382,cy-.01,.97],[.012,.34,.90],'.75 .88 .90 .22',contype='0',conaffinity='0')
+    # 书房靠西墙书柜，办公/打印区由主场景统一配置。
+    fixed('study_bookcase','box',[8.38,9.3,.85],[.25,.85,.85],'.55 .43 .30 1')
+    for row in range(3):
+        for col in range(7):
+            fixed(f'study_book_{row}_{col}','box',[8.65,8.65+col*.19,.35+row*.48],[.06,.065,.18],['.37 .52 .53 1','.65 .42 .30 1','.65 .60 .44 1'][col%3],contype='0',conaffinity='0')
+    # 洗衣机背靠东端实墙，前门朝西侧通道；背部到墙面留 6 cm 模型间隙。
+    # 整组机身和面板统一旋转，避免只改滚筒门、未改控制面板的伪转向。
+    def washer(name, typ, pos, size, color, **kwargs):
+        x, y, z = pos
+        oriented = [3.95 - (y + 3.53), -3.50 + (x - 3.55), z]
+        old_euler = kwargs.pop('euler', None)
+        kwargs['quat'] = '.5 .5 .5 .5' if old_euler else '.7071067812 0 0 .7071067812'
+        fixed(name, typ, oriented, size, color, **kwargs)
+
+    washer('balcony_washer','box',[3.55,-3.53,.45],[.34,.33,.45],'.89 .91 .88 1')
+    washer('balcony_washer_door','cylinder',[3.55,-3.19,.46],[.22,.018],'.30 .40 .43 1',euler='1.5707963 0 0',contype='0',conaffinity='0')
+    # 滚筒门圈、玻璃、把手、洗涤剂抽屉与控制面板，让家电外观可辨认。
+    visual = dict(contype='0', conaffinity='0')
+    washer('balcony_washer_lid','box',[3.55,-3.53,.914],[.35,.34,.014],'.94 .95 .92 1',**visual)
+    washer('balcony_washer_rim','cylinder',[3.55,-3.177,.46],[.245,.012],'.64 .70 .72 1',euler='1.5707963 0 0',**visual)
+    washer('balcony_washer_glass','cylinder',[3.55,-3.158,.46],[.202,.008],'.16 .27 .31 1',euler='1.5707963 0 0',**visual)
+    washer('balcony_washer_handle','box',[3.73,-3.14,.46],[.018,.02,.055],'.72 .77 .77 1',**visual)
+    washer('balcony_washer_drawer','box',[3.34,-3.187,.78],[.105,.013,.042],'.77 .82 .82 1',**visual)
+    washer('balcony_washer_display','box',[3.72,-3.187,.78],[.105,.013,.042],'.14 .25 .28 1',**visual)
+    washer('balcony_washer_dial','cylinder',[3.54,-3.165,.78],[.032,.018],'.63 .69 .70 1',euler='1.5707963 0 0',**visual)
+    # 晾晒沿外侧栏杆单独分区，避开洗衣机开门、蹲下取衣和端筐站立的位置。
+    def drying(name, typ, pos, size, color, **kwargs):
+        fixed(name, typ, [pos[0]-1.6, pos[1]-.15, pos[2]+.15], size, color, **kwargs)
+    drying('balcony_drying_mount','box',[3.1,-3.80,2.38],[.86,.08,.035],'.87 .89 .86 1',**visual)
+    for x in (2.35,3.85):
+        drying(f'balcony_drying_drop_{x}','cylinder',[x,-3.80,2.25],[.009,.125],'.53 .63 .65 1',**visual)
+    drying('balcony_drying_rail','cylinder',[3.1,-3.80,2.10],[.018,.85],'.65 .70 .70 1',euler='0 1.5707963 0',**visual)
+    from math import atan2, hypot
+    for i,x in enumerate((2.5,3.1,3.7)):
+        def hanger_segment(part, a, b):
+            dx,dz=b[0]-a[0],b[1]-a[1]
+            drying(f'balcony_hanger_{i}_{part}','capsule',[(a[0]+b[0])/2,-3.80,(a[1]+b[1])/2],[.006,hypot(dx,dz)/2],'.67 .52 .35 1',euler=f'0 {atan2(dx,dz)} 0',**visual)
+        hanger_segment('hook',(x,2.13),(x,2.01))
+        hanger_segment('left',(x,2.01),(x-.22,1.86))
+        hanger_segment('right',(x,2.01),(x+.22,1.86))
+        hanger_segment('base',(x-.22,1.86),(x+.22,1.86))
+    drying('balcony_shirt_body','box',[2.5,-3.79,1.58],[.16,.018,.24],'.43 .65 .72 1',**visual)
+    for side in (-1,1):
+        drying(f'balcony_shirt_sleeve_{side}','box',[2.5+side*.20,-3.79,1.76],[.10,.018,.075],'.43 .65 .72 1',euler=f'0 {side*.55} 0',**visual)
+    drying('balcony_shirt_collar','box',[2.5,-3.766,1.80],[.047,.004,.02],'.84 .88 .86 1',**visual)
+    drying('balcony_towel','box',[3.1,-3.79,1.57],[.19,.022,.29],'.88 .80 .62 1',**visual)
+    for z in (1.32,1.35):
+        drying(f'balcony_towel_stripe_{z}','box',[3.1,-3.764,z],[.19,.003,.008],'.64 .63 .49 1',**visual)
+    drying('balcony_trousers_waist','box',[3.7,-3.79,1.82],[.17,.02,.04],'.37 .45 .55 1',**visual)
+    for side in (-1,1):
+        drying(f'balcony_trousers_leg_{side}','box',[3.7+side*.09,-3.79,1.55],[.073,.02,.24],'.37 .45 .55 1',**visual)
     chores=[]
-    labels=['餐具杯','主卫漱口杯','客卫漱口杯','主卧水杯','次卧水杯','客卧水杯']
-    for room,label in zip(rooms[1:],labels):
+    labels=['餐具杯','主卫漱口杯','客卫漱口杯','主卧水杯','次卧水杯','书房水杯']
+    for room,label in zip(rooms[1:7],labels):
         x,y,_=room['visit']; source=[x+.9,y,.75]; target=[x+.9,y+.9,.75]
+        if room['id'] == 'bed_c':
+            x, y = 12.1, 8.9
+            source, target = [13., y, .75], [13., y+.9, .75]
         cx=x+.9
         # 连体边柜：两块任务台面 + 中间衔接柜体，整体是一条完整的餐边柜，
         # 杯位坐标与台面高度保持不变（抓取计划依赖此契约）。
@@ -150,10 +208,10 @@ def build_layout(fixed):
         fixed(f"chore_{room['id']}_filler_cabinet",'box',[cx,y+.45,.40],[.24,.14,.30],'.63 .49 .35 1')
         fixed(f"chore_{room['id']}_filler_kick",'box',[cx,y+.45,.05],[.20,.10,.05],'.32 .26 .20 1')
         fixed(f"chore_{room['id']}_baserail",'box',[cx,y+.45,.106],[.24,.72,.006],'.48 .37 .26 1')
-        room['use']=label+'归位：夹取、抬升、搬运、放稳'
+        room['use']+='；'+label+'归位'
         chores.append({'name':'chore_'+room['id'],'label':label,'kind':'cup','area':room['id'],'room':room['id'],
                        'pos':source,'target':target,'size':[.025,.045],'color':'.28 .60 .63 1'})
-    doors=[{'center':[3.65,2.85],'width':1.2},{'center':[6.7,2.85],'width':1.2},
+    doors=[{'center':[-.2,-2.8],'width':4.8},{'center':[3.65,2.85],'width':1.2},{'center':[6.7,2.85],'width':1.2},
            *[{'center':[x,5],'width':1.4} for x in (-.25,5.25,10.8)],
            *[{'center':[9.2,y],'width':1.4} for y in (-2.3,1.2)],{'center':[4.4,1.3],'width':1.2}]
     return {'bounds':[-2.9,13.5,-4.1,10.4],'area':244.02,'rooms':rooms,'chores':chores,

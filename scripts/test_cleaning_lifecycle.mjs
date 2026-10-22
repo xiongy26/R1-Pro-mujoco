@@ -20,6 +20,7 @@ try{
  assert.equal(sim.status,'完成',sim.state.error+' '+JSON.stringify(sim.state.planning.lastCollision));
  assert.equal(sim.state.toolsReturned,true);assert.equal(sim.state.toolLocked,false);assert.equal(sim.state.panLocked,false);assert.equal(sim.state.twoHandSweep.leftSupporting,false);
  assert.ok(sim.state.checks.filter(c=>c.object==='dustpan'&&c.lift>.05&&c.hold>=1).length===2);
+ assert.ok(sim.state.checks.some(c=>c.object==='broom'&&c.lift>.05&&c.hold>=1),'broom must actually be picked up and carried');
  assert.ok(minimumDistance>-.005,JSON.stringify(minimumContact)+' '+minimumDistance);assert.ok(warnings.every(x=>x===0));
  if(mode==='sweep'){assert.ok(sim.state.cleaned===sim.state.debrisTotal);assert.ok(sim.state.twoHandSweep.dualGripSeconds>2);}
  assert.ok(Math.hypot(...sim.state.planning.base.slice(0,2).map((v,k)=>v-sim.config.startBase[k]))<.04);
