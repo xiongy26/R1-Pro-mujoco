@@ -298,14 +298,49 @@
     <geom name="room_floor_bed_c" type="box" pos="10.8 7.75 0.001" size="2.8 2.75 0.001" rgba=".72 .63 .52 1" contype="0" conaffinity="0" />
     <geom name="room_floor_balcony" type="box" pos="0.7 -3.5 0.001" size="3.7 0.7 0.001" rgba=".78 .82 .80 1" contype="0" conaffinity="0" />
     <geom name="hall_floor" type="box" pos="5.3 3.925 0.002" size="8.3 1.075 0.002" rgba=".87 .83 .74 1" contype="0" conaffinity="0" />
-    <geom name="hall_shoe_cabinet" type="box" pos="7.6 4.7 0.35" size="0.55 0.18 0.25" rgba=".58 .46 .32 1" />
-    <geom name="hall_shoe_cabinet_top" type="box" pos="7.6 4.7 0.615" size="0.58 0.2 0.015" rgba=".62 .50 .35 1" />
-    <geom name="hall_shoe_cabinet_kick" type="box" pos="7.6 4.7 0.05" size="0.51 0.15 0.05" rgba=".38 .30 .22 1" />
-    <geom name="hall_shoe_door_-0.37" type="box" pos="7.23 4.516 0.35" size="0.17 0.004 0.24" rgba=".62 .50 .35 1" contype="0" conaffinity="0" />
-    <geom name="hall_shoe_door_0" type="box" pos="7.6 4.516 0.35" size="0.17 0.004 0.24" rgba=".62 .50 .35 1" contype="0" conaffinity="0" />
-    <geom name="hall_shoe_door_0.37" type="box" pos="7.97 4.516 0.35" size="0.17 0.004 0.24" rgba=".62 .50 .35 1" contype="0" conaffinity="0" />
-    <geom name="hall_runner" type="box" pos="5.3 3.9 0.004" size="2.6 0.7 0.004" rgba=".62 .56 .46 1" contype="0" conaffinity="0" />
-    <geom name="house_wall_left_0" type="box" pos="-3.05 3.15 0.55" size="0.06 7.4 0.55" rgba=".90 .88 .82 1" />
+    <geom name="entry_door" type="box" pos="-3.05 3.925 0.55" size="0.035 0.55 0.55" rgba=".50 .38 .26 1" />
+    <geom name="entry_door_jamb_s" type="box" pos="-3.05 3.325 0.55" size="0.05 0.025 0.56" rgba=".44 .33 .22 1" contype="0" conaffinity="0" />
+    <geom name="entry_door_jamb_n" type="box" pos="-3.05 4.525 0.55" size="0.05 0.025 0.56" rgba=".44 .33 .22 1" contype="0" conaffinity="0" />
+    <geom name="entry_door_header" type="box" pos="-3.05 3.925 1.125" size="0.05 0.6 0.025" rgba=".44 .33 .22 1" contype="0" conaffinity="0" />
+    <geom name="entry_door_handle" type="cylinder" pos="-3.012 3.66 0.98" size="0.012 0.05" rgba=".25 .22 .18 1" euler="1.5707963 0 0" contype="0" conaffinity="0" />
+    <geom name="hall_doormat" type="box" pos="-2.42 3.925 0.004" size="0.3 0.55 0.004" rgba=".50 .42 .34 1" contype="0" conaffinity="0" />
+    <geom name="hall_shoe_cabinet" type="box" pos="-1.85 4.7 0.35" size="0.55 0.18 0.25" rgba=".58 .46 .32 1" />
+    <geom name="hall_shoe_cabinet_top" type="box" pos="-1.85 4.7 0.615" size="0.58 0.2 0.015" rgba=".62 .50 .35 1" />
+    <geom name="hall_shoe_cabinet_kick" type="box" pos="-1.85 4.7 0.05" size="0.51 0.15 0.05" rgba=".38 .30 .22 1" />
+    <geom name="hall_shoe_door_-0.37" type="box" pos="-2.22 4.516 0.35" size="0.17 0.004 0.24" rgba=".62 .50 .35 1" contype="0" conaffinity="0" />
+    <geom name="hall_shoe_door_0" type="box" pos="-1.85 4.516 0.35" size="0.17 0.004 0.24" rgba=".62 .50 .35 1" contype="0" conaffinity="0" />
+    <geom name="hall_shoe_door_0.37" type="box" pos="-1.48 4.516 0.35" size="0.17 0.004 0.24" rgba=".62 .50 .35 1" contype="0" conaffinity="0" />
+    <geom name="hall_console" type="box" pos="-2.87 3.13 0.425" size="0.12 0.21 0.325" rgba=".58 .46 .32 1" />
+    <geom name="hall_console_top" type="box" pos="-2.86 3.13 0.765" size="0.13 0.21 0.015" rgba=".62 .50 .35 1" />
+    <geom name="hall_console_kick" type="box" pos="-2.87 3.13 0.05" size="0.1 0.17 0.05" rgba=".38 .30 .22 1" />
+    <geom name="hall_console_vase" type="cylinder" pos="-2.87 3.13 0.845" size="0.05 0.065" rgba=".70 .56 .40 1" contype="0" conaffinity="0" />
+    <geom name="hall_coat_hook_2.98" type="cylinder" pos="-2.955 2.98 1.02" size="0.012 0.06" rgba=".30 .25 .20 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
+    <geom name="hall_coat_hook_3.13" type="cylinder" pos="-2.955 3.13 1.02" size="0.012 0.06" rgba=".30 .25 .20 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
+    <geom name="hall_coat_hook_3.28" type="cylinder" pos="-2.955 3.28 1.02" size="0.012 0.06" rgba=".30 .25 .20 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
+    <geom name="hall_runner" type="box" pos="0.9 3.9 0.004" size="2.6 0.7 0.004" rgba=".62 .56 .46 1" contype="0" conaffinity="0" />
+    <geom name="dining_table_top" type="box" pos="2.45 0.9 0.75" size="0.78 0.46 0.025" rgba=".62 .46 .30 1" />
+    <geom name="dining_table_leg_1.85_0.64" type="box" pos="1.85 0.64 0.36" size="0.035 0.035 0.36" rgba=".34 .29 .23 1" />
+    <geom name="dining_table_leg_1.85_1.16" type="box" pos="1.85 1.16 0.36" size="0.035 0.035 0.36" rgba=".34 .29 .23 1" />
+    <geom name="dining_table_leg_3.05_0.64" type="box" pos="3.05 0.64 0.36" size="0.035 0.035 0.36" rgba=".34 .29 .23 1" />
+    <geom name="dining_table_leg_3.05_1.16" type="box" pos="3.05 1.16 0.36" size="0.035 0.035 0.36" rgba=".34 .29 .23 1" />
+    <geom name="dining_chair_0_seat" type="box" pos="2.15 1.18 0.46" size="0.19 0.19 0.022" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_0_back" type="box" pos="2.15 1.38 0.72" size="0.19 0.02 0.26" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_0_leg_-0.15" type="box" pos="2 1.16 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="dining_chair_0_leg_0.15" type="box" pos="2.3 1.16 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="dining_chair_1_seat" type="box" pos="2.75 1.18 0.46" size="0.19 0.19 0.022" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_1_back" type="box" pos="2.75 1.38 0.72" size="0.19 0.02 0.26" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_1_leg_-0.15" type="box" pos="2.6 1.16 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="dining_chair_1_leg_0.15" type="box" pos="2.9 1.16 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="dining_chair_2_seat" type="box" pos="2.15 0.62 0.46" size="0.19 0.19 0.022" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_2_back" type="box" pos="2.15 0.42 0.72" size="0.19 0.02 0.26" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_2_leg_-0.15" type="box" pos="2 0.64 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="dining_chair_2_leg_0.15" type="box" pos="2.3 0.64 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="dining_chair_3_seat" type="box" pos="2.75 0.62 0.46" size="0.19 0.19 0.022" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_3_back" type="box" pos="2.75 0.42 0.72" size="0.19 0.02 0.26" rgba=".55 .40 .26 1" />
+    <geom name="dining_chair_3_leg_-0.15" type="box" pos="2.6 0.64 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="dining_chair_3_leg_0.15" type="box" pos="2.9 0.64 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
+    <geom name="house_wall_left_0" type="box" pos="-3.05 -0.45 0.55" size="0.06 3.8 0.55" rgba=".90 .88 .82 1" />
+    <geom name="house_wall_left_1" type="box" pos="-3.05 7.525 0.55" size="0.06 3.025 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_right_0" type="box" pos="13.65 3.15 0.55" size="0.06 7.4 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_back_0" type="box" pos="5.3 10.55 0.55" size="8.35 0.06 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_living_hall_0" type="box" pos="0.025 2.85 0.55" size="3.025 0.06 0.55" rgba=".90 .88 .82 1" />
@@ -317,8 +352,8 @@
     <geom name="house_wall_bedroom_hall_3" type="box" pos="12.55 5 0.55" size="1.05 0.06 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_bedroom_ab_0" type="box" pos="2.5 7.75 0.55" size="0.06 2.75 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_bedroom_bc_0" type="box" pos="8 7.75 0.55" size="0.06 2.75 0.55" rgba=".90 .88 .82 1" />
-    <geom name="house_wall_kitchen_0" type="box" pos="4.4 -1.75 0.55" size="0.06 2.45 0.55" rgba=".90 .88 .82 1" />
-    <geom name="house_wall_kitchen_1" type="box" pos="4.4 2.375 0.55" size="0.06 0.475 0.55" rgba=".90 .88 .82 1" />
+    <geom name="house_wall_kitchen_0" type="box" pos="4.4 -1.8 0.55" size="0.06 2.4 0.55" rgba=".90 .88 .82 1" />
+    <geom name="house_wall_kitchen_1" type="box" pos="4.4 2.425 0.55" size="0.06 0.425 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_bathrooms_0" type="box" pos="9.2 -3.6 0.55" size="0.06 0.6 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_bathrooms_1" type="box" pos="9.2 -0.55 0.55" size="0.06 1.05 0.55" rgba=".90 .88 .82 1" />
     <geom name="house_wall_bathrooms_2" type="box" pos="9.2 2.375 0.55" size="0.06 0.475 0.55" rgba=".90 .88 .82 1" />
@@ -347,6 +382,16 @@
     <geom name="bedside_lamp_0_base" type="cylinder" pos="1.02 9.6 0.655" size="0.05 0.015" rgba=".35 .30 .26 1" contype="0" conaffinity="0" />
     <geom name="bedside_lamp_0_stem" type="cylinder" pos="1.02 9.6 0.85" size="0.008 0.18" rgba=".35 .30 .26 1" contype="0" conaffinity="0" />
     <geom name="bedside_lamp_0_shade" type="cylinder" pos="1.02 9.6 1.07" size="0.07 0.07" rgba=".90 .84 .68 1" contype="0" conaffinity="0" />
+    <geom name="bed_a_dresser" type="box" pos="2.225 6.15 0.42" size="0.215 0.44 0.34" rgba=".63 .49 .35 1" />
+    <geom name="bed_a_dresser_kick" type="box" pos="2.225 6.15 0.05" size="0.18 0.42 0.05" rgba=".40 .30 .21 1" />
+    <geom name="bed_a_dresser_door_-0.28" type="box" pos="2.008 5.87 0.55" size="0.004 0.26 0.19" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
+    <geom name="bed_a_dresser_handle_-0.28" type="box" pos="2.001 5.87 0.55" size="0.006 0.1 0.02" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
+    <geom name="bed_a_dresser_door_0" type="box" pos="2.008 6.15 0.55" size="0.004 0.26 0.19" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
+    <geom name="bed_a_dresser_handle_0" type="box" pos="2.001 6.15 0.55" size="0.006 0.1 0.02" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
+    <geom name="bed_a_dresser_door_0.28" type="box" pos="2.008 6.43 0.55" size="0.004 0.26 0.19" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
+    <geom name="bed_a_dresser_handle_0.28" type="box" pos="2.001 6.43 0.55" size="0.006 0.1 0.02" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
+    <geom name="chore_bed_a_storage" type="box" pos="2.27 5.9 0.781" size="0.1 0.1 0.02" rgba=".65 .51 .36 1" />
+    <geom name="chore_bed_a_tray" type="box" pos="2.27 6.42 0.781" size="0.1 0.1 0.02" rgba=".90 .87 .80 1" />
     <geom name="bedroom_desk_0" type="box" pos="1.95 7.3 0.73" size="0.43 0.3 0.025" rgba=".62 .46 .30 1" />
     <geom name="bedroom_desk_leg_0_-0.35" type="box" pos="1.6 7.3 0.35" size="0.025 0.25 0.35" rgba=".34 .29 .23 1" />
     <geom name="bedroom_desk_leg_0_0.35" type="box" pos="2.3 7.3 0.35" size="0.025 0.25 0.35" rgba=".34 .29 .23 1" />
@@ -375,6 +420,16 @@
     <geom name="bedside_lamp_1_base" type="cylinder" pos="6.52 9.6 0.655" size="0.05 0.015" rgba=".35 .30 .26 1" contype="0" conaffinity="0" />
     <geom name="bedside_lamp_1_stem" type="cylinder" pos="6.52 9.6 0.85" size="0.008 0.18" rgba=".35 .30 .26 1" contype="0" conaffinity="0" />
     <geom name="bedside_lamp_1_shade" type="cylinder" pos="6.52 9.6 1.07" size="0.07 0.07" rgba=".90 .84 .68 1" contype="0" conaffinity="0" />
+    <geom name="bed_b_dresser" type="box" pos="7.725 6.15 0.42" size="0.215 0.44 0.34" rgba=".63 .49 .35 1" />
+    <geom name="bed_b_dresser_kick" type="box" pos="7.725 6.15 0.05" size="0.18 0.42 0.05" rgba=".40 .30 .21 1" />
+    <geom name="bed_b_dresser_door_-0.28" type="box" pos="7.508 5.87 0.55" size="0.004 0.26 0.19" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
+    <geom name="bed_b_dresser_handle_-0.28" type="box" pos="7.501 5.87 0.55" size="0.006 0.1 0.02" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
+    <geom name="bed_b_dresser_door_0" type="box" pos="7.508 6.15 0.55" size="0.004 0.26 0.19" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
+    <geom name="bed_b_dresser_handle_0" type="box" pos="7.501 6.15 0.55" size="0.006 0.1 0.02" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
+    <geom name="bed_b_dresser_door_0.28" type="box" pos="7.508 6.43 0.55" size="0.004 0.26 0.19" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
+    <geom name="bed_b_dresser_handle_0.28" type="box" pos="7.501 6.43 0.55" size="0.006 0.1 0.02" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
+    <geom name="chore_bed_b_storage" type="box" pos="7.77 5.9 0.781" size="0.1 0.1 0.02" rgba=".65 .51 .36 1" />
+    <geom name="chore_bed_b_tray" type="box" pos="7.77 6.42 0.781" size="0.1 0.1 0.02" rgba=".90 .87 .80 1" />
     <geom name="bedroom_desk_1" type="box" pos="7.45 7.3 0.73" size="0.43 0.3 0.025" rgba=".62 .46 .30 1" />
     <geom name="bedroom_desk_leg_1_-0.35" type="box" pos="7.1 7.3 0.35" size="0.025 0.25 0.35" rgba=".34 .29 .23 1" />
     <geom name="bedroom_desk_leg_1_0.35" type="box" pos="7.8 7.3 0.35" size="0.025 0.25 0.35" rgba=".34 .29 .23 1" />
@@ -383,20 +438,27 @@
     <geom name="bedroom_chair_1_leg_-0.15" type="box" pos="7.3 6.95 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
     <geom name="bedroom_chair_1_leg_0.15" type="box" pos="7.6 6.95 0.21" size="0.022 0.022 0.21" rgba=".38 .30 .22 1" />
     <geom name="bed_rug_1" type="box" pos="6.27 8.55 0.004" size="0.5 0.42 0.004" rgba=".60 .52 .42 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_counter" type="box" pos="6.8 -3.7 0.45" size="1.05 0.34 0.45" rgba=".63 .68 .65 1" />
-    <geom name="kitchen_worktop" type="box" pos="6.8 -3.7 0.92" size="1.08 0.37 0.02" rgba=".91 .89 .82 1" />
-    <geom name="kitchen_counter_east" type="box" pos="8.84 -0.55 0.5" size="0.3 1 0.4" rgba=".63 .68 .65 1" />
+    <geom name="kitchen_counter" type="box" pos="6.8 -3.7 0.43" size="1.05 0.34 0.43" rgba=".63 .68 .65 1" />
+    <geom name="kitchen_worktop" type="box" pos="6.8 -3.7 0.88" size="1.08 0.37 0.02" rgba=".91 .89 .82 1" />
+    <geom name="kitchen_counter_east" type="box" pos="8.84 -0.55 0.46" size="0.3 1 0.4" rgba=".63 .68 .65 1" />
     <geom name="kitchen_counter_east_kick" type="box" pos="8.84 -0.55 0.05" size="0.26 0.96 0.05" rgba=".45 .50 .48 1" />
-    <geom name="kitchen_worktop_east" type="box" pos="8.81 -0.55 0.92" size="0.33 1.03 0.02" rgba=".91 .89 .82 1" />
+    <geom name="kitchen_worktop_east" type="box" pos="8.81 -0.55 0.88" size="0.33 1.03 0.02" rgba=".91 .89 .82 1" />
     <geom name="kitchen_backsplash" type="box" pos="9.128 -0.55 1.15" size="0.006 1.03 0.21" rgba=".85 .87 .84 1" contype="0" conaffinity="0" />
     <geom name="kitchen_upper_cabinet" type="box" pos="8.86 -0.55 1.62" size="0.28 0.98 0.26" rgba=".78 .82 .80 1" contype="0" conaffinity="0" />
     <geom name="kitchen_upper_seam" type="box" pos="8.86 -0.55 1.62" size="0.282 0.006 0.26" rgba=".60 .64 .62 1" contype="0" conaffinity="0" />
     <geom name="kitchen_upper_rail" type="box" pos="8.85 -0.55 1.346" size="0.26 0.97 0.012" rgba=".68 .72 .70 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_sink" type="box" pos="8.81 -0.3 0.928" size="0.2 0.22 0.014" rgba=".35 .44 .47 1" />
-    <geom name="kitchen_tap" type="cylinder" pos="9.06 -0.3 1.02" size="0.015 0.08" rgba=".57 .65 .67 1" />
-    <geom name="kitchen_tap_spout" type="cylinder" pos="8.98 -0.3 1.08" size="0.011 0.085" rgba=".57 .65 .67 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
-    <geom name="kitchen_hob_0" type="cylinder" pos="8.81 -0.95 0.928" size="0.17 0.006" rgba=".14 .18 .19 1" />
-    <geom name="kitchen_hob_1" type="cylinder" pos="8.81 -1.35 0.928" size="0.17 0.006" rgba=".14 .18 .19 1" />
+    <geom name="kitchen_sink" type="box" pos="8.81 -0.3 0.893" size="0.2 0.22 0.007" rgba=".35 .44 .47 1" />
+    <geom name="kitchen_tap" type="cylinder" pos="9.06 -0.3 0.98" size="0.015 0.08" rgba=".57 .65 .67 1" />
+    <geom name="kitchen_tap_spout" type="cylinder" pos="8.98 -0.3 1.04" size="0.011 0.085" rgba=".57 .65 .67 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
+    <geom name="kitchen_hob_0" type="cylinder" pos="8.81 -0.95 0.906" size="0.17 0.006" rgba=".14 .18 .19 1" />
+    <geom name="kitchen_hob_1" type="cylinder" pos="8.81 -1.35 0.906" size="0.17 0.006" rgba=".14 .18 .19 1" />
+    <geom name="kitchen_trolley_deck" type="box" pos="7.7 2.1 0.69" size="0.4 0.27 0.01" rgba=".65 .51 .36 1" />
+    <geom name="chore_kitchen_storage" type="box" pos="7.58 2.25 0.72" size="0.12 0.12 0.02" rgba=".65 .51 .36 1" />
+    <geom name="kitchen_trolley_tray" type="box" pos="7.58 1.95 0.72" size="0.12 0.12 0.02" rgba=".90 .87 .80 1" />
+    <geom name="kitchen_trolley_body" type="box" pos="7.71 2.1 0.36" size="0.37 0.26 0.32" rgba=".55 .43 .30 1" />
+    <geom name="kitchen_trolley_kick" type="box" pos="7.71 2.1 0.02" size="0.35 0.24 0.02" rgba=".38 .30 .22 1" />
+    <geom name="kitchen_trolley_shelf" type="box" pos="7.71 2.1 0.36" size="0.36 0.25 0.012" rgba=".62 .50 .35 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_trolley_handle" type="cylinder" pos="7.15 2.1 0.78" size="0.012 0.24" rgba=".57 .65 .67 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
     <geom name="kitchen_fridge" type="box" pos="5.5 2.42 0.94" size="0.35 0.34 0.86" rgba=".78 .82 .83 1" />
     <geom name="kitchen_fridge_plinth" type="box" pos="5.5 2.42 0.04" size="0.33 0.32 0.04" rgba=".30 .33 .34 1" />
     <geom name="kitchen_fridge_seam" type="box" pos="5.5 2.075 1.22" size="0.33 0.004 0.008" rgba=".55 .60 .61 1" contype="0" conaffinity="0" />
@@ -407,63 +469,67 @@
     <geom name="kitchen_pantry_top" type="box" pos="4.75 2.56 1.815" size="0.3 0.24 0.015" rgba=".65 .54 .41 1" />
     <geom name="kitchen_pantry_door_-0.14" type="box" pos="4.61 2.343 0.9" size="0.135 0.004 0.78" rgba=".64 .54 .41 1" contype="0" conaffinity="0" />
     <geom name="kitchen_pantry_door_0.14" type="box" pos="4.89 2.343 0.9" size="0.135 0.004 0.78" rgba=".64 .54 .41 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_board" type="box" pos="6.35 -3.72 0.949" size="0.13 0.19 0.009" rgba=".78 .62 .42 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_kettle" type="cylinder" pos="7.45 -3.68 1.005" size="0.055 0.065" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_kettle_knob" type="sphere" pos="7.45 -3.68 1.085" size="0.014" rgba=".45 .50 .51 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_kettle_spout" type="cylinder" pos="7.528 -3.68 1.048" size="0.0065 0.034" rgba=".75 .76 .77 1" euler="0 0.85 0" contype="0" conaffinity="0" />
-    <geom name="kitchen_kettle_handle_l" type="cylinder" pos="7.45 -3.636 1.072" size="0.0042 0.032" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_kettle_handle_r" type="cylinder" pos="7.45 -3.724 1.072" size="0.0042 0.032" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
-    <geom name="kitchen_kettle_handle_bar" type="cylinder" pos="7.45 -3.68 1.102" size="0.0042 0.048" rgba=".75 .76 .77 1" euler="1.5707963 0 0" contype="0" conaffinity="0" />
-    <geom name="bath_0_vanity" type="box" pos="13.28 -1.75 0.45" size="0.31 0.33 0.35" rgba=".74 .80 .78 1" />
-    <geom name="bath_0_vanity_kick" type="box" pos="13.28 -1.75 0.05" size="0.27 0.29 0.05" rgba=".45 .52 .50 1" />
-    <geom name="bath_0_vanity_door_-0.16" type="box" pos="12.966 -1.91 0.45" size="0.004 0.155 0.33" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_vanity_handle_-0.16" type="box" pos="12.958 -2.03 0.6" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_vanity_door_0.16" type="box" pos="12.966 -1.59 0.45" size="0.004 0.155 0.33" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_vanity_handle_0.16" type="box" pos="12.958 -1.71 0.6" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_basin" type="ellipsoid" pos="13.26 -1.75 0.88" size="0.29 0.3 0.08" rgba=".94 .95 .90 1" />
-    <geom name="bath_0_faucet_base" type="cylinder" pos="13.56 -1.75 0.89" size="0.015 0.09" rgba=".57 .65 .67 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_faucet_spout" type="cylinder" pos="13.48 -1.75 0.985" size="0.011 0.08" rgba=".57 .65 .67 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
-    <geom name="bath_0_mirror_frame" type="box" pos="13.586 -1.75 1.45" size="0.006 0.4 0.4" rgba=".55 .44 .33 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_mirror" type="box" pos="13.577 -1.75 1.45" size="0.004 0.37 0.37" rgba=".82 .88 .90 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_toilet_pedestal" type="box" pos="12.92 -3.05 0.11" size="0.13 0.16 0.11" rgba=".90 .91 .87 1" />
-    <geom name="bath_0_toilet_bowl" type="ellipsoid" pos="13.06 -3.03 0.3" size="0.27 0.24 0.14" rgba=".94 .95 .90 1" />
-    <geom name="bath_0_toilet_seat" type="ellipsoid" pos="13.06 -3.03 0.455" size="0.21 0.27 0.035" rgba=".96 .97 .93 1" />
-    <geom name="bath_0_toilet_tank" type="box" pos="13.49 -3.05 0.58" size="0.1 0.25 0.3" rgba=".94 .95 .90 1" />
-    <geom name="bath_0_toilet_button" type="box" pos="13.49 -3.05 0.892" size="0.05 0.06 0.012" rgba=".80 .82 .80 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_board" type="box" pos="6.35 -3.72 0.909" size="0.13 0.19 0.009" rgba=".78 .62 .42 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle" type="cylinder" pos="7.45 -3.68 0.965" size="0.055 0.065" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_knob" type="sphere" pos="7.45 -3.68 1.045" size="0.014" rgba=".45 .50 .51 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_spout" type="cylinder" pos="7.528 -3.68 1.008" size="0.0065 0.034" rgba=".75 .76 .77 1" euler="0 0.85 0" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_handle_l" type="cylinder" pos="7.45 -3.636 1.032" size="0.0042 0.032" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_handle_r" type="cylinder" pos="7.45 -3.724 1.002" size="0.0042 0.032" rgba=".75 .76 .77 1" contype="0" conaffinity="0" />
+    <geom name="kitchen_kettle_handle_bar" type="cylinder" pos="7.45 -3.68 1.062" size="0.0042 0.048" rgba=".75 .76 .77 1" euler="1.5707963 0 0" contype="0" conaffinity="0" />
+    <geom name="bath_0_vanity" type="box" pos="13.37 -3.2 0.42" size="0.22 0.52 0.34" rgba=".74 .80 .78 1" />
+    <geom name="bath_0_vanity_kick" type="box" pos="13.4 -3.2 0.05" size="0.18 0.48 0.05" rgba=".45 .52 .50 1" />
+    <geom name="bath_0_vanity_door_-0.17" type="box" pos="13.146 -3.37 0.42" size="0.004 0.16 0.31" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_vanity_handle_-0.17" type="box" pos="13.138 -3.47 0.57" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_vanity_door_0.17" type="box" pos="13.146 -3.03 0.42" size="0.004 0.16 0.31" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_vanity_handle_0.17" type="box" pos="13.138 -3.13 0.57" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
+    <geom name="chore_bath_a_storage" type="box" pos="13.3 -2.78 0.781" size="0.12 0.12 0.02" rgba=".91 .89 .82 1" />
+    <geom name="chore_bath_a_tray" type="box" pos="13.3 -3.6 0.781" size="0.12 0.12 0.02" rgba=".90 .87 .80 1" />
+    <geom name="bath_0_basin" type="ellipsoid" pos="13.36 -3.08 0.86" size="0.2 0.18 0.06" rgba=".94 .95 .90 1" />
+    <geom name="bath_0_faucet_base" type="cylinder" pos="13.53 -3.08 0.88" size="0.015 0.08" rgba=".57 .65 .67 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_faucet_spout" type="cylinder" pos="13.46 -3.08 0.955" size="0.011 0.07" rgba=".57 .65 .67 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
+    <geom name="bath_0_mirror_frame" type="box" pos="13.586 -3.2 1.45" size="0.006 0.4 0.4" rgba=".55 .44 .33 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_mirror" type="box" pos="13.577 -3.2 1.45" size="0.004 0.37 0.37" rgba=".82 .88 .90 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_toilet_pedestal" type="box" pos="12.92 -1.15 0.11" size="0.13 0.16 0.11" rgba=".90 .91 .87 1" />
+    <geom name="bath_0_toilet_bowl" type="ellipsoid" pos="13.06 -1.13 0.3" size="0.27 0.24 0.14" rgba=".94 .95 .90 1" />
+    <geom name="bath_0_toilet_seat" type="ellipsoid" pos="13.06 -1.13 0.455" size="0.21 0.27 0.035" rgba=".96 .97 .93 1" />
+    <geom name="bath_0_toilet_tank" type="box" pos="13.49 -1.15 0.58" size="0.1 0.25 0.3" rgba=".94 .95 .90 1" />
+    <geom name="bath_0_toilet_button" type="box" pos="13.49 -1.15 0.892" size="0.05 0.06 0.012" rgba=".80 .82 .80 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_shower_tray" type="box" pos="11.6 -1.3 0.025" size="0.52 0.34 0.025" rgba=".90 .93 .91 1" />
+    <geom name="bath_0_shower_drain" type="cylinder" pos="11.6 -1.3 0.052" size="0.028 0.004" rgba=".40 .46 .47 1" contype="0" conaffinity="0" />
+    <geom name="bath_0_shower_pipe" type="cylinder" pos="11.22 -1.08 0.95" size="0.016 0.93" rgba=".58 .68 .70 1" />
+    <geom name="bath_0_shower_arm" type="cylinder" pos="11.3 -1.08 1.865" size="0.009 0.08" rgba=".58 .68 .70 1" euler="0 1.5707963 0" />
+    <geom name="bath_0_shower_head" type="ellipsoid" pos="11.38 -1.08 1.83" size="0.1 0.1 0.02" rgba=".58 .68 .70 1" />
+    <geom name="bath_0_shower_glass_s" type="box" pos="11.6 -1.655 0.97" size="0.52 0.012 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
+    <geom name="bath_0_shower_glass_w" type="box" pos="11.082 -1.31 0.97" size="0.012 0.34 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
     <geom name="bath_0_towel" type="box" pos="10.6 -0.752 0.8" size="0.2 0.012 0.14" rgba=".66 .74 .72 1" contype="0" conaffinity="0" />
     <geom name="bath_0_towel_bar" type="cylinder" pos="10.6 -0.74 0.92" size="0.008 0.22" rgba=".70 .74 .75 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
-    <geom name="bath_1_vanity" type="box" pos="13.28 1.75 0.45" size="0.31 0.33 0.35" rgba=".74 .80 .78 1" />
-    <geom name="bath_1_vanity_kick" type="box" pos="13.28 1.75 0.05" size="0.27 0.29 0.05" rgba=".45 .52 .50 1" />
-    <geom name="bath_1_vanity_door_-0.16" type="box" pos="12.966 1.59 0.45" size="0.004 0.155 0.33" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_vanity_handle_-0.16" type="box" pos="12.958 1.47 0.6" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_vanity_door_0.16" type="box" pos="12.966 1.91 0.45" size="0.004 0.155 0.33" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_vanity_handle_0.16" type="box" pos="12.958 1.79 0.6" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_basin" type="ellipsoid" pos="13.26 1.75 0.88" size="0.29 0.3 0.08" rgba=".94 .95 .90 1" />
-    <geom name="bath_1_faucet_base" type="cylinder" pos="13.56 1.75 0.89" size="0.015 0.09" rgba=".57 .65 .67 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_faucet_spout" type="cylinder" pos="13.48 1.75 0.985" size="0.011 0.08" rgba=".57 .65 .67 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
-    <geom name="bath_1_mirror_frame" type="box" pos="13.586 1.75 1.45" size="0.006 0.4 0.4" rgba=".55 .44 .33 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_mirror" type="box" pos="13.577 1.75 1.45" size="0.004 0.37 0.37" rgba=".82 .88 .90 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_toilet_pedestal" type="box" pos="12.92 0.45 0.11" size="0.13 0.16 0.11" rgba=".90 .91 .87 1" />
-    <geom name="bath_1_toilet_bowl" type="ellipsoid" pos="13.06 0.47 0.3" size="0.27 0.24 0.14" rgba=".94 .95 .90 1" />
-    <geom name="bath_1_toilet_seat" type="ellipsoid" pos="13.06 0.47 0.455" size="0.21 0.27 0.035" rgba=".96 .97 .93 1" />
-    <geom name="bath_1_toilet_tank" type="box" pos="13.49 0.45 0.58" size="0.1 0.25 0.3" rgba=".94 .95 .90 1" />
-    <geom name="bath_1_toilet_button" type="box" pos="13.49 0.45 0.892" size="0.05 0.06 0.012" rgba=".80 .82 .80 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_vanity" type="box" pos="13.37 2.22 0.42" size="0.22 0.52 0.34" rgba=".74 .80 .78 1" />
+    <geom name="bath_1_vanity_kick" type="box" pos="13.4 2.22 0.05" size="0.18 0.48 0.05" rgba=".45 .52 .50 1" />
+    <geom name="bath_1_vanity_door_-0.17" type="box" pos="13.146 2.05 0.42" size="0.004 0.16 0.31" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_vanity_handle_-0.17" type="box" pos="13.138 1.95 0.57" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_vanity_door_0.17" type="box" pos="13.146 2.39 0.42" size="0.004 0.16 0.31" rgba=".80 .86 .84 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_vanity_handle_0.17" type="box" pos="13.138 2.29 0.57" size="0.006 0.012 0.05" rgba=".30 .36 .36 1" contype="0" conaffinity="0" />
+    <geom name="chore_bath_b_storage" type="box" pos="13.3 2.02 0.781" size="0.12 0.12 0.02" rgba=".91 .89 .82 1" />
+    <geom name="chore_bath_b_tray" type="box" pos="13.3 1.9 0.781" size="0.12 0.12 0.02" rgba=".90 .87 .80 1" />
+    <geom name="bath_1_basin" type="ellipsoid" pos="13.36 2.34 0.86" size="0.2 0.18 0.06" rgba=".94 .95 .90 1" />
+    <geom name="bath_1_faucet_base" type="cylinder" pos="13.53 2.34 0.88" size="0.015 0.08" rgba=".57 .65 .67 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_faucet_spout" type="cylinder" pos="13.46 2.34 0.955" size="0.011 0.07" rgba=".57 .65 .67 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
+    <geom name="bath_1_mirror_frame" type="box" pos="13.586 2.22 1.45" size="0.006 0.4 0.4" rgba=".55 .44 .33 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_mirror" type="box" pos="13.577 2.22 1.45" size="0.004 0.37 0.37" rgba=".82 .88 .90 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_toilet_pedestal" type="box" pos="12.92 0.75 0.11" size="0.13 0.16 0.11" rgba=".90 .91 .87 1" />
+    <geom name="bath_1_toilet_bowl" type="ellipsoid" pos="13.06 0.77 0.3" size="0.27 0.24 0.14" rgba=".94 .95 .90 1" />
+    <geom name="bath_1_toilet_seat" type="ellipsoid" pos="13.06 0.77 0.455" size="0.21 0.27 0.035" rgba=".96 .97 .93 1" />
+    <geom name="bath_1_toilet_tank" type="box" pos="13.49 0.75 0.58" size="0.1 0.25 0.3" rgba=".94 .95 .90 1" />
+    <geom name="bath_1_toilet_button" type="box" pos="13.49 0.75 0.892" size="0.05 0.06 0.012" rgba=".80 .82 .80 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_shower_tray" type="box" pos="11.3 2.2 0.025" size="0.52 0.34 0.025" rgba=".90 .93 .91 1" />
+    <geom name="bath_1_shower_drain" type="cylinder" pos="11.3 2.2 0.052" size="0.028 0.004" rgba=".40 .46 .47 1" contype="0" conaffinity="0" />
+    <geom name="bath_1_shower_pipe" type="cylinder" pos="10.92 2.42 0.95" size="0.016 0.93" rgba=".58 .68 .70 1" />
+    <geom name="bath_1_shower_arm" type="cylinder" pos="11 2.42 1.865" size="0.009 0.08" rgba=".58 .68 .70 1" euler="0 1.5707963 0" />
+    <geom name="bath_1_shower_head" type="ellipsoid" pos="11.08 2.42 1.83" size="0.1 0.1 0.02" rgba=".58 .68 .70 1" />
+    <geom name="bath_1_shower_glass_s" type="box" pos="11.3 1.845 0.97" size="0.52 0.012 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
+    <geom name="bath_1_shower_glass_w" type="box" pos="10.782 2.19 0.97" size="0.012 0.34 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
     <geom name="bath_1_towel" type="box" pos="10.6 2.788 0.8" size="0.2 0.012 0.14" rgba=".66 .74 .72 1" contype="0" conaffinity="0" />
     <geom name="bath_1_towel_bar" type="cylinder" pos="10.6 2.776 0.92" size="0.008 0.22" rgba=".70 .74 .75 1" euler="0 1.5707963 0" contype="0" conaffinity="0" />
-    <geom name="bath_0_shower_tray" type="box" pos="11.9 -1.3 0.025" size="0.52 0.34 0.025" rgba=".90 .93 .91 1" />
-    <geom name="bath_0_shower_drain" type="cylinder" pos="11.9 -1.3 0.052" size="0.028 0.004" rgba=".40 .46 .47 1" contype="0" conaffinity="0" />
-    <geom name="bath_0_shower_pipe" type="cylinder" pos="11.52 -1.08 0.95" size="0.016 0.93" rgba=".58 .68 .70 1" />
-    <geom name="bath_0_shower_arm" type="cylinder" pos="11.6 -1.08 1.865" size="0.009 0.08" rgba=".58 .68 .70 1" euler="0 1.5707963 0" />
-    <geom name="bath_0_shower_head" type="ellipsoid" pos="11.68 -1.08 1.83" size="0.1 0.1 0.02" rgba=".58 .68 .70 1" />
-    <geom name="bath_0_shower_glass_s" type="box" pos="11.9 -1.655 0.97" size="0.52 0.012 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
-    <geom name="bath_0_shower_glass_w" type="box" pos="11.382 -1.31 0.97" size="0.012 0.34 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
-    <geom name="bath_1_shower_tray" type="box" pos="11.9 2.2 0.025" size="0.52 0.34 0.025" rgba=".90 .93 .91 1" />
-    <geom name="bath_1_shower_drain" type="cylinder" pos="11.9 2.2 0.052" size="0.028 0.004" rgba=".40 .46 .47 1" contype="0" conaffinity="0" />
-    <geom name="bath_1_shower_pipe" type="cylinder" pos="11.52 2.42 0.95" size="0.016 0.93" rgba=".58 .68 .70 1" />
-    <geom name="bath_1_shower_arm" type="cylinder" pos="11.6 2.42 1.865" size="0.009 0.08" rgba=".58 .68 .70 1" euler="0 1.5707963 0" />
-    <geom name="bath_1_shower_head" type="ellipsoid" pos="11.68 2.42 1.83" size="0.1 0.1 0.02" rgba=".58 .68 .70 1" />
-    <geom name="bath_1_shower_glass_s" type="box" pos="11.9 1.845 0.97" size="0.52 0.012 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
-    <geom name="bath_1_shower_glass_w" type="box" pos="11.382 2.19 0.97" size="0.012 0.34 0.9" rgba=".75 .88 .90 .22" contype="0" conaffinity="0" />
     <geom name="study_bookcase" type="box" pos="8.38 9.3 0.85" size="0.25 0.85 0.85" rgba=".55 .43 .30 1" />
     <geom name="study_book_0_0" type="box" pos="8.65 8.65 0.35" size="0.06 0.065 0.18" rgba=".37 .52 .53 1" contype="0" conaffinity="0" />
     <geom name="study_book_0_1" type="box" pos="8.65 8.84 0.35" size="0.06 0.065 0.18" rgba=".65 .42 .30 1" contype="0" conaffinity="0" />
@@ -486,6 +552,16 @@
     <geom name="study_book_2_4" type="box" pos="8.65 9.41 1.31" size="0.06 0.065 0.18" rgba=".65 .42 .30 1" contype="0" conaffinity="0" />
     <geom name="study_book_2_5" type="box" pos="8.65 9.6 1.31" size="0.06 0.065 0.18" rgba=".65 .60 .44 1" contype="0" conaffinity="0" />
     <geom name="study_book_2_6" type="box" pos="8.65 9.79 1.31" size="0.06 0.065 0.18" rgba=".37 .52 .53 1" contype="0" conaffinity="0" />
+    <geom name="chore_bed_c_tray" type="box" pos="10.55 7.66 0.776" size="0.12 0.12 0.02" rgba=".90 .87 .80 1" />
+    <geom name="chore_bed_c_storage" type="box" pos="9.5 5.35 0.851" size="0.12 0.12 0.02" rgba=".65 .51 .36 1" />
+    <geom name="study_console_leg_w" type="box" pos="9.28 5.33 0.415" size="0.05 0.2 0.415" rgba=".55 .43 .30 1" />
+    <geom name="study_console_leg_e" type="box" pos="9.72 5.33 0.415" size="0.05 0.2 0.415" rgba=".55 .43 .30 1" />
+    <geom name="study_console_book_a" type="box" pos="9.28 5.33 0.855" size="0.045 0.12 0.025" rgba=".37 .52 .53 1" contype="0" conaffinity="0" />
+    <geom name="study_console_book_b" type="box" pos="9.28 5.33 0.905" size="0.045 0.12 0.025" rgba=".65 .42 .30 1" contype="0" conaffinity="0" />
+    <geom name="study_office_chair_seat" type="box" pos="11 6.85 0.46" size="0.19 0.19 0.022" rgba=".38 .42 .48 1" />
+    <geom name="study_office_chair_back" type="box" pos="11 7.04 0.72" size="0.19 0.02 0.26" rgba=".38 .42 .48 1" />
+    <geom name="study_office_chair_leg_-0.15" type="box" pos="10.85 6.83 0.21" size="0.022 0.022 0.21" rgba=".30 .33 .38 1" />
+    <geom name="study_office_chair_leg_0.15" type="box" pos="11.15 6.83 0.21" size="0.022 0.022 0.21" rgba=".30 .33 .38 1" />
     <geom name="balcony_washer" type="box" pos="3.95 -3.5 0.45" size="0.34 0.33 0.45" rgba=".89 .91 .88 1" quat=".7071067812 0 0 .7071067812" />
     <geom name="balcony_washer_door" type="cylinder" pos="3.61 -3.5 0.46" size="0.22 0.018" rgba=".30 .40 .43 1" contype="0" conaffinity="0" quat=".5 .5 .5 .5" />
     <geom name="balcony_washer_lid" type="box" pos="3.95 -3.5 0.914" size="0.35 0.34 0.014" rgba=".94 .95 .92 1" contype="0" conaffinity="0" quat=".7071067812 0 0 .7071067812" />
@@ -521,84 +597,6 @@
     <geom name="balcony_trousers_waist" type="box" pos="2.1 -3.94 1.97" size="0.17 0.02 0.04" rgba=".37 .45 .55 1" contype="0" conaffinity="0" />
     <geom name="balcony_trousers_leg_-1" type="box" pos="2.01 -3.94 1.7" size="0.073 0.02 0.24" rgba=".37 .45 .55 1" contype="0" conaffinity="0" />
     <geom name="balcony_trousers_leg_1" type="box" pos="2.19 -3.94 1.7" size="0.073 0.02 0.24" rgba=".37 .45 .55 1" contype="0" conaffinity="0" />
-    <geom name="chore_kitchen_source" type="box" pos="6.9 -0.8 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_kitchen_source_cabinet" type="box" pos="6.9 -0.8 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_kitchen_source_kick" type="box" pos="6.9 -0.8 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_kitchen_source_door" type="box" pos="6.654 -0.8 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_kitchen_source_handle" type="box" pos="6.647 -0.89 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_kitchen_storage" type="box" pos="6.9 0.1 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_kitchen_storage_cabinet" type="box" pos="6.9 0.1 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_kitchen_storage_kick" type="box" pos="6.9 0.1 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_kitchen_storage_door" type="box" pos="6.654 0.1 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_kitchen_storage_handle" type="box" pos="6.647 0.01 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_kitchen_filler_cabinet" type="box" pos="6.9 -0.35 0.4" size="0.24 0.14 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_kitchen_filler_kick" type="box" pos="6.9 -0.35 0.05" size="0.2 0.1 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_kitchen_baserail" type="box" pos="6.9 -0.35 0.106" size="0.24 0.72 0.006" rgba=".48 .37 .26 1" />
-    <geom name="chore_bath_a_source" type="box" pos="11 -2.3 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bath_a_source_cabinet" type="box" pos="11 -2.3 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bath_a_source_kick" type="box" pos="11 -2.3 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bath_a_source_door" type="box" pos="10.754 -2.3 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_a_source_handle" type="box" pos="10.747 -2.39 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_a_storage" type="box" pos="11 -1.4 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bath_a_storage_cabinet" type="box" pos="11 -1.4 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bath_a_storage_kick" type="box" pos="11 -1.4 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bath_a_storage_door" type="box" pos="10.754 -1.4 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_a_storage_handle" type="box" pos="10.747 -1.49 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_a_filler_cabinet" type="box" pos="11 -1.85 0.4" size="0.24 0.14 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bath_a_filler_kick" type="box" pos="11 -1.85 0.05" size="0.2 0.1 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bath_a_baserail" type="box" pos="11 -1.85 0.106" size="0.24 0.72 0.006" rgba=".48 .37 .26 1" />
-    <geom name="chore_bath_b_source" type="box" pos="11 1.2 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bath_b_source_cabinet" type="box" pos="11 1.2 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bath_b_source_kick" type="box" pos="11 1.2 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bath_b_source_door" type="box" pos="10.754 1.2 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_b_source_handle" type="box" pos="10.747 1.11 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_b_storage" type="box" pos="11 2.1 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bath_b_storage_cabinet" type="box" pos="11 2.1 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bath_b_storage_kick" type="box" pos="11 2.1 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bath_b_storage_door" type="box" pos="10.754 2.1 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_b_storage_handle" type="box" pos="10.747 2.01 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bath_b_filler_cabinet" type="box" pos="11 1.65 0.4" size="0.24 0.14 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bath_b_filler_kick" type="box" pos="11 1.65 0.05" size="0.2 0.1 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bath_b_baserail" type="box" pos="11 1.65 0.106" size="0.24 0.72 0.006" rgba=".48 .37 .26 1" />
-    <geom name="chore_bed_a_source" type="box" pos="0.65 6 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bed_a_source_cabinet" type="box" pos="0.65 6 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_a_source_kick" type="box" pos="0.65 6 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_a_source_door" type="box" pos="0.404 6 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_a_source_handle" type="box" pos="0.397 5.91 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_a_storage" type="box" pos="0.65 6.9 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bed_a_storage_cabinet" type="box" pos="0.65 6.9 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_a_storage_kick" type="box" pos="0.65 6.9 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_a_storage_door" type="box" pos="0.404 6.9 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_a_storage_handle" type="box" pos="0.397 6.81 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_a_filler_cabinet" type="box" pos="0.65 6.45 0.4" size="0.24 0.14 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_a_filler_kick" type="box" pos="0.65 6.45 0.05" size="0.2 0.1 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_a_baserail" type="box" pos="0.65 6.45 0.106" size="0.24 0.72 0.006" rgba=".48 .37 .26 1" />
-    <geom name="chore_bed_b_source" type="box" pos="6.15 6 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bed_b_source_cabinet" type="box" pos="6.15 6 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_b_source_kick" type="box" pos="6.15 6 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_b_source_door" type="box" pos="5.904 6 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_b_source_handle" type="box" pos="5.897 5.91 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_b_storage" type="box" pos="6.15 6.9 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bed_b_storage_cabinet" type="box" pos="6.15 6.9 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_b_storage_kick" type="box" pos="6.15 6.9 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_b_storage_door" type="box" pos="5.904 6.9 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_b_storage_handle" type="box" pos="5.897 6.81 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_b_filler_cabinet" type="box" pos="6.15 6.45 0.4" size="0.24 0.14 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_b_filler_kick" type="box" pos="6.15 6.45 0.05" size="0.2 0.1 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_b_baserail" type="box" pos="6.15 6.45 0.106" size="0.24 0.72 0.006" rgba=".48 .37 .26 1" />
-    <geom name="chore_bed_c_source" type="box" pos="13 8.9 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bed_c_source_cabinet" type="box" pos="13 8.9 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_c_source_kick" type="box" pos="13 8.9 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_c_source_door" type="box" pos="12.754 8.9 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_c_source_handle" type="box" pos="12.747 8.81 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_c_storage" type="box" pos="13 9.8 0.725" size="0.26 0.28 0.025" rgba=".65 .51 .36 1" />
-    <geom name="chore_bed_c_storage_cabinet" type="box" pos="13 9.8 0.4" size="0.24 0.25 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_c_storage_kick" type="box" pos="13 9.8 0.05" size="0.2 0.21 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_c_storage_door" type="box" pos="12.754 9.8 0.4" size="0.004 0.115 0.28" rgba=".68 .54 .38 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_c_storage_handle" type="box" pos="12.747 9.71 0.55" size="0.006 0.012 0.05" rgba=".25 .22 .18 1" contype="0" conaffinity="0" />
-    <geom name="chore_bed_c_filler_cabinet" type="box" pos="13 9.35 0.4" size="0.24 0.14 0.3" rgba=".63 .49 .35 1" />
-    <geom name="chore_bed_c_filler_kick" type="box" pos="13 9.35 0.05" size="0.2 0.1 0.05" rgba=".32 .26 .20 1" />
-    <geom name="chore_bed_c_baserail" type="box" pos="13 9.35 0.106" size="0.24 0.72 0.006" rgba=".48 .37 .26 1" />
     <geom name="sofa_plinth" type="box" pos="-1.65 1.84 0.08" size="1.08 0.38 0.08" rgba=".23 .27 .25 1" />
     <geom name="sofa_base" type="box" pos="-1.65 1.84 0.3" size="1.08 0.38 0.14" rgba=".50 .59 .55 1" />
     <geom name="sofa_back" type="box" pos="-1.65 2.35 0.67" size="1.08 0.12 0.4" rgba=".46 .55 .51 1" />
@@ -612,16 +610,16 @@
     <geom name="table_leg_1.44_0.29" type="box" pos="10.44 8.04 0.35" size="0.035 0.035 0.35" rgba=".29 .22 .16 1" />
     <geom name="table_leg_2.56_-0.49" type="box" pos="11.56 7.26 0.35" size="0.035 0.035 0.35" rgba=".29 .22 .16 1" />
     <geom name="table_leg_2.56_0.29" type="box" pos="11.56 8.04 0.35" size="0.035 0.035 0.35" rgba=".29 .22 .16 1" />
-    <geom name="side_table_top" type="box" pos="0 1.96 0.505" size="0.33 0.33 0.025" rgba=".48 .32 .20 1" />
-    <geom name="side_table_leg_-0.27_1.69" type="box" pos="-0.27 1.69 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
-    <geom name="side_table_leg_-0.27_2.23" type="box" pos="-0.27 2.23 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
-    <geom name="side_table_leg_0.27_1.69" type="box" pos="0.27 1.69 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
-    <geom name="side_table_leg_0.27_2.23" type="box" pos="0.27 2.23 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
-    <geom name="basket_bottom" type="box" pos="0 1.96 0.55" size="0.28 0.27 0.02" rgba=".57 .43 .27 1" />
-    <geom name="basket_left" type="box" pos="-0.28 1.96 0.67" size="0.018 0.27 0.1" rgba=".64 .50 .32 1" />
-    <geom name="basket_right" type="box" pos="0.28 1.96 0.67" size="0.018 0.27 0.1" rgba=".64 .50 .32 1" />
-    <geom name="basket_back" type="box" pos="0 2.23 0.67" size="0.262 0.018 0.1" rgba=".64 .50 .32 1" />
-    <geom name="basket_front" type="box" pos="0 1.69 0.61" size="0.262 0.018 0.04" rgba=".64 .50 .32 1" />
+    <geom name="side_table_top" type="box" pos="0 2.31 0.505" size="0.33 0.33 0.025" rgba=".48 .32 .20 1" />
+    <geom name="side_table_leg_-0.27_2.04" type="box" pos="-0.27 2.04 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
+    <geom name="side_table_leg_-0.27_2.58" type="box" pos="-0.27 2.58 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
+    <geom name="side_table_leg_0.27_2.04" type="box" pos="0.27 2.04 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
+    <geom name="side_table_leg_0.27_2.58" type="box" pos="0.27 2.58 0.24" size="0.025 0.025 0.24" rgba=".23 .20 .15 1" />
+    <geom name="basket_bottom" type="box" pos="0 2.31 0.55" size="0.28 0.27 0.02" rgba=".57 .43 .27 1" solref=".005 1" />
+    <geom name="basket_left" type="box" pos="-0.28 2.31 0.67" size="0.018 0.27 0.1" rgba=".64 .50 .32 1" />
+    <geom name="basket_right" type="box" pos="0.28 2.31 0.67" size="0.018 0.27 0.1" rgba=".64 .50 .32 1" />
+    <geom name="basket_back" type="box" pos="0 2.58 0.67" size="0.262 0.018 0.1" rgba=".64 .50 .32 1" />
+    <geom name="basket_front" type="box" pos="0 2.04 0.61" size="0.262 0.018 0.04" rgba=".64 .50 .32 1" />
     <geom name="coffee_top" type="box" pos="-2 -0.35 0.39" size="0.65 0.34 0.025" rgba=".54 .34 .18 1" />
     <geom name="coffee_leg_-2.48" type="box" pos="-2.48 -0.35 0.18" size="0.035 0.25 0.18" rgba=".26 .21 .17 1" />
     <geom name="coffee_leg_-1.52" type="box" pos="-1.52 -0.35 0.18" size="0.035 0.25 0.18" rgba=".26 .21 .17 1" />
@@ -663,31 +661,6 @@
     <geom name="vase_bloom_1" type="ellipsoid" pos="11.331 7.979 0.924" size="0.014 0.013 0.012" rgba=".84 .72 .32 1" contype="0" conaffinity="0" />
     <geom name="vase_stem_2" type="cylinder" pos="11.322 7.957 0.868" size="0.0022 0.048" rgba=".48 .60 .36 1" contype="0" conaffinity="0" />
     <geom name="vase_bloom_2" type="ellipsoid" pos="11.322 7.957 0.924" size="0.014 0.013 0.012" rgba=".83 .81 .76 1" contype="0" conaffinity="0" />
-    <body name="dustpan" pos="-1 -3.95 0">
-      <freejoint name="dustpan_joint" />
-      <geom name="dustpan_ramp" type="box" pos="0 -0.075 0.005" size="0.128 0.05 0.002" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" euler=".06 0 0" friction=".65 .005 .0001" mass=".03" />
-      <geom name="dustpan_base" type="box" pos="0 0.05 0.006" size="0.128 0.075 0.004" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" mass=".03" />
-      <geom name="dustpan_side_rail_-1" type="box" pos="-0.134 0 0.011" size="0.006 0.125 0.009" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" mass=".012" />
-      <geom name="dustpan_side_wall_-1" type="box" pos="-0.134 0.034 0.052" size="0.006 0.079 0.033" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" mass=".02" />
-      <geom name="dustpan_side_rim_-1" type="box" pos="-0.134 0.034 0.06" size="0.0065 0.0885 0.003" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" euler=".4689 0 0" mass=".008" />
-      <geom name="dustpan_side_rail_1" type="box" pos="0.134 0 0.011" size="0.006 0.125 0.009" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" mass=".012" />
-      <geom name="dustpan_side_wall_1" type="box" pos="0.134 0.034 0.052" size="0.006 0.079 0.033" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" mass=".02" />
-      <geom name="dustpan_side_rim_1" type="box" pos="0.134 0.034 0.06" size="0.0065 0.0885 0.003" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" euler=".4689 0 0" mass=".008" />
-      <geom name="dustpan_back" type="box" pos="0 0.119 0.05" size="0.14 0.006 0.05" rgba=".70 .74 .71 1" solref=".004 1" solimp=".995 .999 .001" mass=".03" />
-      <geom name="dustpan_foot_-0.105_-0.08" type="cylinder" pos="-0.105 -0.08 0.001" size="0.012 0.001" rgba=".12 .15 .14 1" mass=".03" friction="8 .15 .06" condim="6" solref=".004 1" />
-      <geom name="dustpan_foot_-0.105_0.08" type="cylinder" pos="-0.105 0.08 0.001" size="0.012 0.001" rgba=".12 .15 .14 1" mass=".03" friction="8 .15 .06" condim="6" solref=".004 1" />
-      <geom name="dustpan_foot_0.105_-0.08" type="cylinder" pos="0.105 -0.08 0.001" size="0.012 0.001" rgba=".12 .15 .14 1" mass=".03" friction="8 .15 .06" condim="6" solref=".004 1" />
-      <geom name="dustpan_foot_0.105_0.08" type="cylinder" pos="0.105 0.08 0.001" size="0.012 0.001" rgba=".12 .15 .14 1" mass=".03" friction="8 .15 .06" condim="6" solref=".004 1" />
-      <geom name="dustpan_handle" type="cylinder" pos="0 0.3125 0.45" size="0.011 0.4612" rgba=".28 .34 .33 1" mass=".025" quat="0.97742 -0.21131 0 0" />
-      <geom name="dustpan_neck" type="box" pos="0 0.131 0.036" size="0.015 0.016 0.024" rgba=".28 .34 .33 1" mass=".01" />
-      <geom name="dustpan_grip" type="cylinder" pos="0 0.503 0.87" size="0.024 0.045" rgba=".16 .23 .20 1" mass=".015" quat="0.97742 -0.21131 0 0" friction="4 .15 .06" condim="6" priority="1" solref=".002 1" solimp=".995 .999 .001" />
-    </body>
-    <geom name="cleaning_dock" type="box" pos="-1 -3.95 0.001" size="0.2 0.145 0.001" rgba=".28 .44 .38 1" contype="0" conaffinity="0" />
-    <geom name="tool_rack_back" type="box" pos="-1.3 -4.115 0.68" size="0.58 0.015 0.62" rgba=".61 .66 .59 1" />
-    <geom name="tool_rack_post_-1.9" type="box" pos="-1.9 -4.1 0.65" size="0.018 0.018 0.65" rgba=".32 .40 .36 1" />
-    <geom name="tool_rack_post_-0.7" type="box" pos="-0.7 -4.1 0.65" size="0.018 0.018 0.65" rgba=".32 .40 .36 1" />
-    <geom name="tool_rack_base_visual" type="box" pos="-1.3 -3.82 0.004" size="0.62 0.29 0.001" rgba=".64 .68 .60 1" contype="0" conaffinity="0" />
-    <geom name="tool_rack_broom_support" type="box" pos="-1.6 -3.94 0.225" size="0.018 0.15 0.018" rgba=".32 .40 .36 1" />
     <geom name="printer_plinth" type="box" pos="12.58 6.35 0.325" size="0.55 0.47 0.325" rgba=".13 .18 .21 1" />
     <geom name="printer_bed" type="box" pos="12.58 6.35 0.7" size="0.48 0.4 0.05" rgba=".22 .28 .30 1" />
     <geom name="printer_column_2.49_-2.38" type="box" pos="13.09 5.92 1.325" size="0.035 0.035 0.525" rgba=".16 .23 .27 1" />
@@ -854,97 +827,35 @@
       <geom name="sofa_book_geom" type="box" pos="0 0 0.02" size="0.08 0.035 0.02" rgba=".50 .40 .63 1" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="sofa_book_pages" type="box" pos="0 0 0.0265" size="0.0735 0.0315 0.0125" rgba=".90 .88 .80 1" contype="0" conaffinity="0" mass="0" group="2" />
     </body>
-    <body name="chore_kitchen" pos="6.9 -0.8 0.75" euler="0 0 0">
+    <body name="chore_kitchen" pos="7.58 1.95 0.74" euler="0 0 0">
       <freejoint name="chore_kitchen_joint" />
       <geom name="chore_kitchen_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="chore_kitchen_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
-    <body name="chore_bath_a" pos="11 -2.3 0.75" euler="0 0 0">
+    <body name="chore_bath_a" pos="13.3 -3.6 0.8" euler="0 0 0">
       <freejoint name="chore_bath_a_joint" />
       <geom name="chore_bath_a_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="chore_bath_a_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
-    <body name="chore_bath_b" pos="11 1.2 0.75" euler="0 0 0">
+    <body name="chore_bath_b" pos="13.3 1.9 0.8" euler="0 0 0">
       <freejoint name="chore_bath_b_joint" />
       <geom name="chore_bath_b_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="chore_bath_b_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
-    <body name="chore_bed_a" pos="0.65 6 0.75" euler="0 0 0">
+    <body name="chore_bed_a" pos="2.27 6.42 0.8" euler="0 0 0">
       <freejoint name="chore_bed_a_joint" />
       <geom name="chore_bed_a_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="chore_bed_a_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
-    <body name="chore_bed_b" pos="6.15 6 0.75" euler="0 0 0">
+    <body name="chore_bed_b" pos="7.77 6.42 0.8" euler="0 0 0">
       <freejoint name="chore_bed_b_joint" />
       <geom name="chore_bed_b_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="chore_bed_b_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
     </body>
-    <body name="chore_bed_c" pos="13 8.9 0.75" euler="0 0 0">
+    <body name="chore_bed_c" pos="10.55 7.66 0.796" euler="0 0 0">
       <freejoint name="chore_bed_c_joint" />
       <geom name="chore_bed_c_geom" type="cylinder" pos="0 0 0.045" size="0.025 0.045" rgba=".28 .60 .63  0" mass=".12" friction="3 .08 .04" condim="6" solref=".004 1" solimp=".98 .99 .001" />
       <geom name="chore_bed_c_visual" type="mesh" mesh="prop_mug" pos="0 0 0" rgba=".28 .60 .63 1" group="2" mass="0" contype="0" conaffinity="0" />
-    </body>
-    <body name="broom_stand_left" pos="-1.632 -3.6 0.45">
-      <joint name="broom_stand_left_joint" type="slide" axis="-1 0 0" range="0 .14" damping="5" />
-      <geom name="broom_stand_left" type="box" pos="0 0 0" size="0.004 0.045 0.035" rgba=".28 .34 .33 1" mass=".15" friction=".5 .005 .001" />
-      <geom name="broom_stand_left_cheek_-1" type="box" pos="0 -0.029 0" size="0.024 0.004 0.035" rgba=".28 .34 .33 1" mass=".03" friction=".5 .005 .001" />
-      <geom name="broom_stand_left_cheek_1" type="box" pos="0 0.029 0" size="0.024 0.004 0.035" rgba=".28 .34 .33 1" mass=".03" friction=".5 .005 .001" />
-    </body>
-    <body name="broom_stand_right" pos="-1.568 -3.6 0.45">
-      <joint name="broom_stand_right_joint" type="slide" axis="1 0 0" range="0 .14" damping="5" />
-      <geom name="broom_stand_right" type="box" pos="0 0 0" size="0.004 0.045 0.035" rgba=".28 .34 .33 1" mass=".15" friction=".5 .005 .001" />
-      <geom name="broom_stand_right_cheek_-1" type="box" pos="0 -0.029 0" size="0.024 0.004 0.035" rgba=".28 .34 .33 1" mass=".03" friction=".5 .005 .001" />
-      <geom name="broom_stand_right_cheek_1" type="box" pos="0 0.029 0" size="0.024 0.004 0.035" rgba=".28 .34 .33 1" mass=".03" friction=".5 .005 .001" />
-    </body>
-    <geom name="broom_stand_post" type="box" pos="-1.6 -3.775 0.225" size="0.018 0.018 0.225" rgba=".28 .34 .33 1" />
-    <geom name="broom_stand_mount" type="box" pos="-1.6 -3.715 0.465" size="0.085 0.06 0.015" rgba=".28 .34 .33 1" />
-    <body name="broom" pos="-1.6 -3.6 0.026">
-      <freejoint name="broom_joint" />
-      <geom name="broom_shaft" type="cylinder" pos="0 0 0.57" size="0.012 0.54" rgba=".28 .34 .33 1" mass=".13" friction="3 .08 .08" condim="6" solref=".004 1" solimp=".98 .99 .001" />
-      <geom name="broom_handle" type="cylinder" pos="0 0 1.075" size="0.024 0.048" rgba=".16 .23 .20 1" mass=".035" friction="3 .10 .08" condim="6" solref=".004 1" solimp=".98 .99 .001" />
-      <geom name="broom_head" type="box" pos="0 0 0" size="0.12 0.02 0.025" rgba=".40 .52 .44 1" mass=".18" friction=".25 .003 .0001" condim="3" solref=".004 1" solimp=".995 .999 .001" />
-      <site name="broom_support" pos="0 0 .78" size=".005" rgba="0 0 0 0" />
-      <site name="broom_grip" pos="0 0 1.075" size=".005" rgba="0 0 0 0" />
-    </body>
-    <body name="debris_0" pos="0.945 -0.45 0.018">
-      <freejoint name="debris_0_joint" />
-      <geom name="debris_0_geom" type="sphere" pos="0 0 0" size="0.014" rgba=".82 .73 .54 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_1" pos="1.03 -0.4 0.018">
-      <freejoint name="debris_1_joint" />
-      <geom name="debris_1_geom" type="sphere" pos="0 0 0" size="0.016" rgba=".47 .31 .16 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_2" pos="0.98 -0.23 0.018">
-      <freejoint name="debris_2_joint" />
-      <geom name="debris_2_geom" type="sphere" pos="0 0 0" size="0.014" rgba=".47 .31 .16 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_3" pos="1.055 -0.12 0.018">
-      <freejoint name="debris_3_joint" />
-      <geom name="debris_3_geom" type="sphere" pos="0 0 0" size="0.016" rgba=".82 .73 .54 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_4" pos="0.94 0.02 0.018">
-      <freejoint name="debris_4_joint" />
-      <geom name="debris_4_geom" type="sphere" pos="0 0 0" size="0.014" rgba=".47 .31 .16 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_5" pos="1.03 0.1 0.018">
-      <freejoint name="debris_5_joint" />
-      <geom name="debris_5_geom" type="sphere" pos="0 0 0" size="0.016" rgba=".47 .31 .16 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_6" pos="0.97 0.24 0.018">
-      <freejoint name="debris_6_joint" />
-      <geom name="debris_6_geom" type="sphere" pos="0 0 0" size="0.014" rgba=".82 .73 .54 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_7" pos="1.05 0.31 0.018">
-      <freejoint name="debris_7_joint" />
-      <geom name="debris_7_geom" type="sphere" pos="0 0 0" size="0.016" rgba=".47 .31 .16 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_8" pos="0.95 0.44 0.018">
-      <freejoint name="debris_8_joint" />
-      <geom name="debris_8_geom" type="sphere" pos="0 0 0" size="0.014" rgba=".47 .31 .16 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
-    </body>
-    <body name="debris_9" pos="1.03 0.48 0.018">
-      <freejoint name="debris_9_joint" />
-      <geom name="debris_9_geom" type="sphere" pos="0 0 0" size="0.016" rgba=".82 .73 .54 1" mass=".006" friction=".35 .003 .004" condim="6" solref=".004 1" solimp=".995 .999 .001" />
     </body>
   </worldbody>
   <actuator>
@@ -973,12 +884,5 @@
     <general name="act_base_slide_x" joint="base_slide_x" ctrlrange="-3.2 13.9" ctrllimited="true" forcelimited="true" forcerange="-400 400" biastype="affine" gainprm="600" biasprm="0 -600 -120" />
     <general name="act_base_slide_y" joint="base_slide_y" ctrlrange="-4.5 10.8" ctrllimited="true" forcelimited="true" forcerange="-400 400" biastype="affine" gainprm="600" biasprm="0 -600 -120" />
     <general name="act_base_hinge_z" joint="base_hinge_z" ctrlrange="-3.2 3.2" ctrllimited="true" forcelimited="true" forcerange="-200 200" biastype="affine" gainprm="200" biasprm="0 -200 -40" />
-    <general name="act_broom_stand_left" joint="broom_stand_left_joint" gainprm="1000" biasprm="0 -1000 -30" biastype="affine" ctrlrange="0 .14" ctrllimited="true" forcerange="-200 200" forcelimited="true" />
-    <general name="act_broom_stand_right" joint="broom_stand_right_joint" gainprm="1000" biasprm="0 -1000 -30" biastype="affine" ctrlrange="0 .14" ctrllimited="true" forcerange="-200 200" forcelimited="true" />
   </actuator>
-  <equality>
-    <connect name="tool_support_lock" body1="left_gripper_link" body2="broom" anchor="0 0 -.0369" active="false" solref=".012 1" />
-    <weld name="dustpan_grip_lock" body1="right_gripper_link" body2="dustpan" active="false" solref=".002 1" torquescale="1" />
-    <weld name="tool_grip_lock" body1="right_gripper_link" body2="broom" active="false" solref=".002 1" torquescale="1" />
-  </equality>
 </mujoco>

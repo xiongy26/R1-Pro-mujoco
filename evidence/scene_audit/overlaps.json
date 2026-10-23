@@ -1,15 +1,6 @@
 [
  {
   "a": "house_wall_left_0",
-  "b": "house_wall_back_0",
-  "depth": [
-   0.06,
-   0.06,
-   1.1
-  ]
- },
- {
-  "a": "house_wall_left_0",
   "b": "house_wall_living_hall_0",
   "depth": [
    0.01,
@@ -19,6 +10,33 @@
  },
  {
   "a": "house_wall_left_0",
+  "b": "house_wall_balcony_partition_0",
+  "depth": [
+   0.01,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_left_0",
+  "b": "house_wall_balcony_rail_0",
+  "depth": [
+   0.01,
+   0.11,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_left_1",
+  "b": "house_wall_back_0",
+  "depth": [
+   0.06,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_left_1",
   "b": "house_wall_bedroom_hall_0",
   "depth": [
    0.01,
@@ -117,12 +135,345 @@
   ]
  },
  {
+  "a": "house_wall_kitchen_0",
+  "b": "house_wall_balcony_partition_1",
+  "depth": [
+   0.06,
+   0.12,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_kitchen_0",
+  "b": "house_wall_balcony_rail_0",
+  "depth": [
+   0.06,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_kitchen_0",
+  "b": "house_wall_balcony_east_0",
+  "depth": [
+   0.12,
+   1.4,
+   1.1
+  ]
+ },
+ {
   "a": "house_wall_bathrooms_1",
   "b": "house_wall_bath_divider_0",
   "depth": [
    0.06,
    0.12,
    1.1
+  ]
+ },
+ {
+  "a": "house_wall_balcony_partition_1",
+  "b": "house_wall_balcony_east_0",
+  "depth": [
+   0.06,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "house_wall_balcony_rail_0",
+  "b": "house_wall_balcony_east_0",
+  "depth": [
+   0.06,
+   0.06,
+   1.1
+  ]
+ },
+ {
+  "a": "bed_a_dresser",
+  "b": "bed_a_dresser_kick",
+  "depth": [
+   0.36,
+   0.84,
+   0.02
+  ]
+ },
+ {
+  "a": "bed_b_dresser",
+  "b": "bed_b_dresser_kick",
+  "depth": [
+   0.36,
+   0.84,
+   0.02
+  ]
+ },
+ {
+  "a": "kitchen_trolley_body",
+  "b": "kitchen_trolley_shelf",
+  "depth": [
+   0.72,
+   0.5,
+   0.024
+  ]
+ },
+ {
+  "a": "bath_0_vanity",
+  "b": "bath_0_vanity_kick",
+  "depth": [
+   0.36,
+   0.96,
+   0.02
+  ]
+ },
+ {
+  "a": "bath_1_vanity",
+  "b": "bath_1_vanity_kick",
+  "depth": [
+   0.36,
+   0.96,
+   0.02
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_0_0",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_0_1",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_0_2",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_0_3",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_0_4",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_0_5",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_0_6",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_1_0",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_1_1",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_1_2",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_1_3",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_1_4",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_1_5",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_1_6",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_2_0",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_2_1",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_2_2",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_2_3",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_2_4",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_2_5",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "study_bookcase",
+  "b": "study_book_2_6",
+  "depth": [
+   0.04,
+   0.13,
+   0.36
+  ]
+ },
+ {
+  "a": "balcony_washer",
+  "b": "balcony_washer_drawer",
+  "depth": [
+   0.102,
+   0.026,
+   0.084
+  ]
+ },
+ {
+  "a": "balcony_washer",
+  "b": "balcony_washer_display",
+  "depth": [
+   0.102,
+   0.026,
+   0.084
+  ]
+ },
+ {
+  "a": "balcony_shirt_body",
+  "b": "balcony_shirt_sleeve_-1",
+  "depth": [
+   0.06,
+   0.036,
+   0.135
+  ]
+ },
+ {
+  "a": "balcony_shirt_body",
+  "b": "balcony_shirt_sleeve_1",
+  "depth": [
+   0.06,
+   0.036,
+   0.135
+  ]
+ },
+ {
+  "a": "balcony_trousers_waist",
+  "b": "balcony_trousers_leg_-1",
+  "depth": [
+   0.146,
+   0.04,
+   0.01
+  ]
+ },
+ {
+  "a": "balcony_trousers_waist",
+  "b": "balcony_trousers_leg_1",
+  "depth": [
+   0.146,
+   0.04,
+   0.01
   ]
  }
 ]

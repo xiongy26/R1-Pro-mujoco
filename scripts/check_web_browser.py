@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-OUT = Path(__file__).resolve().parent.parent / 'evidence/cleaning'
+OUT = Path(__file__).resolve().parent.parent / 'evidence/web-sim'
 OUT.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True,
@@ -27,8 +27,6 @@ with sync_playwright() as p:
           const sim=__home.sim;
           const reached=()=>{
             const s=sim.state;
-            if(checkpoint==='sweep') return s.status.includes('第 1 遍清扫');
-            if(checkpoint==='floor') return s.cleaned>=8 && !s.toolLocked;
             if(checkpoint==='shelf') return s.printer.shelfAvailable;
             if(checkpoint==='cup') return s.status==='确认物品抓稳' && s.active==='desk_cup';
             if(checkpoint==='desk') return s.organized>=3;
@@ -40,14 +38,6 @@ with sync_playwright() as p:
         }""", checkpoint)
         assert not result['error'], result
         return result
-    page.click('[data-view="sweep"]')
-    result = until('sweep')
-    assert result['toolLocked'], result
-    page.screenshot(path=str(OUT / 'sweeping.png'))
-    result = until('floor')
-    assert result['cleaned'] >= 8 and not result['toolLocked'], result
-    page.screenshot(path=str(OUT / 'floor-cleaned.png'))
-    print('FLOOR', result['cleaned'], flush=True)
     result = until('shelf')
     assert result['printer']['shelfAvailable'], result
     page.click('[data-view="table"]')
@@ -60,7 +50,7 @@ with sync_playwright() as p:
     until('sofa')
     page.screenshot(path=str(OUT / 'sofa-carry.png'))
     result = until('complete')
-    assert result['status'] == '完成' and result['organized'] == 6 and result['cleaned'] >= 8, result
+    assert result['status'] == '完成' and result['organized'] == 6, result
     page.screenshot(path=str(OUT / 'sofa-organized.png'))
     page.click('[data-view="overview"]')
     page.wait_for_timeout(150)
@@ -69,8 +59,8 @@ with sync_playwright() as p:
     page.click('#reset')
     page.evaluate('__home.pause(true)')
     restored = page.evaluate('__home.sim.state')
-    assert restored['organized'] == 0 and restored['cleaned'] == 0
-    for name in ('sweep', 'table', 'sofa', 'printer', 'overview'):
+    assert restored['organized'] == 0
+    for name in ('table', 'sofa', 'printer', 'overview'):
         page.click(f'[data-view="{name}"]')
         assert page.locator(f'[data-view="{name}"]').evaluate('(el)=>el.classList.contains("active")')
     page.set_viewport_size({'width': 390, 'height': 844})
@@ -80,4 +70,4 @@ with sync_playwright() as p:
     assert not errors, errors
     (OUT / 'browser-result.json').write_text(json.dumps({'task': result, 'reset': restored, 'errors': errors}, ensure_ascii=False, indent=2))
     browser.close()
-    print('PASS: 完整家务、前后截图、暂停、重置、五个视角、手机布局、零页面错误')
+    print('PASS: 完整家务、前后截图、暂停、重置、四个视角、手机布局、零页面错误')

@@ -15,14 +15,28 @@ with sync_playwright() as p:
     page.wait_for_function('!!window.__home', timeout=120000)
     page.evaluate('__home.pause(true)')
     page.click('[data-task="print"]'); page.click('#start'); page.evaluate('__home.pause(true)')
-    page.evaluate('__home.drive(18)')
+    def until(checkpoint):
+        result = page.evaluate("""(checkpoint) => {
+          const sim=__home.sim;
+          const reached=()=>{
+            const s=sim.state;
+            if(checkpoint==='printing') return s.printer.phase==='打印中';
+            if(checkpoint==='lifted') return s.lifted>.05;
+            return s.status==='完成' && s.printer.shelfAvailable;
+          };
+          for(let i=0;i<400000 && sim.state.running && !reached();i++) sim.step();
+          __home.drive(0);return sim.state;
+        }""", checkpoint)
+        assert not result['error'], result
+        return result
+    until('printing')
     assert abs(page.evaluate('__home.viz.printerModel.update(__home.sim.state.printer,__home.sim.data.time).doorAngle')) < .01
     page.screenshot(path=str(OUT/'printing.png'))
-    lifted = page.evaluate('__home.drive(25)')
-    assert lifted['lifted'] > .05 and not lifted['error'], lifted
+    lifted = until('lifted')
+    assert lifted['lifted'] > .05, lifted
     assert abs(page.evaluate('__home.viz.printerModel.update(__home.sim.state.printer,__home.sim.data.time).doorAngle')) > 1
     page.screenshot(path=str(OUT/'open-door-takeout.png'))
-    result = page.evaluate('__home.drive(65)')
+    result = until('complete')
     print('SHELF',page.evaluate("({position:__home.sim.bodyPosition('printed_shelf'), matrix:Array.from(__home.sim.data.xmat.slice(__home.sim.bodies.printed_shelf*9,__home.sim.bodies.printed_shelf*9+9)),checks:__home.sim.state.checks})"),flush=True)
     assert result['status'] == '完成' and result['printer']['shelfAvailable'], result
     page.click('[data-view="table"]')

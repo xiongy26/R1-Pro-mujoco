@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建生活化居家清洁场景及受关节限位约束的抓取/清扫轨迹。"""
+"""构建生活化居家场景及受关节限位约束的抓取轨迹。"""
 from pathlib import Path
 import json
 import sys
@@ -60,7 +60,7 @@ def geom(parent, name, typ, pos, size, color, **kwargs):
 
 
 def fixed(name, typ, pos, size, color, **kwargs):
-    if name == 'floor' or name.startswith('dustpan_'):
+    if name == 'floor':
         kwargs.setdefault('solref', '.004 1')
         kwargs.setdefault('solimp', '.995 .999 .001')
     return geom(world, name, typ, pos, size, color, **kwargs)
@@ -167,16 +167,20 @@ for x in (1.44, 2.56):
     for y in (-.49, .29):
         fixed(f'table_leg_{x}_{y}', 'box', [x, y, .35], [.035, .035, .35], '.29 .22 .16 1')
 # 沙发旁边的边几和收纳篮；篮底是放置判据对应的物理表面。
-fixed('side_table_top', 'box', [.0, 1.96, .505], [.33, .33, .025], '.48 .32 .20 1')
+fixed('side_table_top', 'box', [.0, 2.31, .505], [.33, .33, .025], '.48 .32 .20 1')
 for x in (-.27, .27):
-    for y in (1.69, 2.23):
+    for y in (2.04, 2.58):
         fixed(f'side_table_leg_{x}_{y}', 'box', [x, y, .24], [.025, .025, .24], '.23 .20 .15 1')
-fixed('basket_bottom', 'box', [0, 1.96, .55], [.28, .27, .02], '.57 .43 .27 1')
-for name, pos, size in [('basket_left', [-.28, 1.96, .67], [.018, .27, .10]),
-                        ('basket_right', [.28, 1.96, .67], [.018, .27, .10]),
-                        ('basket_back', [0, 2.23, .67], [.262, .018, .10]),
+# 沙发旁的收纳篮；净空区 BASKET 同步写入 layout，供放置判据(sim.js)消费——挪篮只改这一处。
+BASKET = {'x': 0., 'y': 2.31, 'hx': .24, 'hy': .25, 'floor': .55}
+layout['basket'] = BASKET
+# 篮底硬塑接触：默认 solref 偏软，物品落篮触底瞬时穿透 >5mm 触碰物理质量门，收紧接触。
+fixed('basket_bottom', 'box', [BASKET['x'], BASKET['y'], BASKET['floor']], [.28, .27, .02], '.57 .43 .27 1', solref='.005 1')
+for name, pos, size in [('basket_left', [BASKET['x'] - .28, BASKET['y'], .67], [.018, .27, .10]),
+                        ('basket_right', [BASKET['x'] + .28, BASKET['y'], .67], [.018, .27, .10]),
+                        ('basket_back', [BASKET['x'], BASKET['y'] + .27, .67], [.262, .018, .10]),
                         # Low front opening permits the wrist to enter without hitting a deep rim.
-                        ('basket_front', [0, 1.69, .61], [.262, .018, .04])]:
+                        ('basket_front', [BASKET['x'], BASKET['y'] - .27, .61], [.262, .018, .04])]:
     fixed(name, 'box', pos, size, '.64 .50 .32 1')
 # 工作桌的局部坐标先向前移 40 cm，房间平移在下方统一应用。
 for g in world.findall('geom'):
@@ -233,45 +237,6 @@ ET.SubElement(world, 'geom', name='table_vase_visual', type='mesh', mesh='prop_v
 for i, (dx, dy, col) in enumerate([(-.012, .006, '.79 .36 .40 1'), (.011, .009, '.84 .72 .32 1'), (.002, -.013, '.83 .81 .76 1')]):
     fixed(f'vase_stem_{i}', 'cylinder', [2.32 + dx, -.18 + dy, .868], [.0022, .048], '.48 .60 .36 1', contype='0', conaffinity='0')
     fixed(f'vase_bloom_{i}', 'ellipsoid', [2.32 + dx, -.18 + dy, .924], [.014, .013, .012], col, contype='0', conaffinity='0')
-# 家用长柄簸箕：外宽 28 cm、深 25 cm，前唇 2 cm、侧壁向后渐升到 7 cm、后背 10 cm，
-# 手柄（Φ22 mm、约 24° 后倾）从后背外侧一直连到顶部握把，柜旁固定收纳位。
-# 工具区的簸箕是自由刚体，由夹爪搬运。
-dustpan_storage = [-1.0, -3.95, 0]
-# 从收纳架前方偏左取簸箕，避免底座或手臂占用旁边扫帚的位置。
-dustpan_storage_base = [dustpan_storage[0]-.67, dustpan_storage[1]+.90, 0]
-dustpan_work = [1.0, .75, 0]
-dustpan = ET.SubElement(world, 'body', name='dustpan', pos=fmt(dustpan_storage))
-ET.SubElement(dustpan, 'freejoint', name='dustpan_joint')
-def pan(name, pos, size, **kwargs):
-    kwargs.setdefault('mass', '.03')
-    return geom(dustpan, 'dustpan_' + name, 'box', pos, size, '.70 .74 .71 1',
-                solref='.004 1', solimp='.995 .999 .001', **kwargs)
-pan('ramp', [0, -.075, .005], [.128, .05, .002], euler='.06 0 0', friction='.65 .005 .0001')
-pan('base', [0, .05, .006], [.128, .075, .004])
-# 侧壁：前唇 1.8 cm 平齐、上段墙升至 8.5 cm，顶端一条由唇沿斜升到后背顶（10 cm）
-# 的模塑沿口板，围出连续的簸箕斗体。
-for side in (-1, 1):
-    pan('side_rail_' + str(side), [side * .134, 0, .011], [.006, .125, .009], mass='.012')
-    pan('side_wall_' + str(side), [side * .134, .034, .052], [.006, .079, .033], mass='.02')
-    pan('side_rim_' + str(side), [side * .134, .034, .06], [.0065, .0885, .003],
-        euler='.4689 0 0', mass='.008')
-pan('back', [0, .119, .05], [.14, .006, .05])
-# Rubber feet keep a household plastic dustpan steady without fixing it to the world.
-for x in (-.105,.105):
-    for y in (-.08,.08):
-        geom(dustpan,f'dustpan_foot_{x}_{y}','cylinder',[x,y,.001],[.012,.001],'.12 .15 .14 1',mass='.03',friction='8 .15 .06',condim='6',solref='.004 1')
-# 手柄下端嵌进后背外侧的固定座，上端到握把中心，夹爪抓取契约点 [0,.503,.87] 不变。
-geom(dustpan, 'dustpan_handle', 'cylinder', [0, .3125, .45], [.011, .4612], '.28 .34 .33 1', mass='.025', quat='0.97742 -0.21131 0 0')
-geom(dustpan, 'dustpan_neck', 'box', [0, .131, .036], [.015, .016, .024], '.28 .34 .33 1', mass='.01')
-geom(dustpan, 'dustpan_grip', 'cylinder', [0, .503, .87], [.024, .045], '.16 .23 .20 1', mass='.015', quat='0.97742 -0.21131 0 0', friction='4 .15 .06', condim='6', priority='1', solref='.002 1', solimp='.995 .999 .001')
-fixed('cleaning_dock', 'box', [dustpan_storage[0], dustpan_storage[1], .001], [.20, .145, .001], '.28 .44 .38 1', contype='0', conaffinity='0')
-# 独立落地工具架：靠阳台外沿的西侧布置，背板不固定到玻璃上。
-fixed('tool_rack_back', 'box', [-1.3, -4.115, .68], [.58, .015, .62], '.61 .66 .59 1')
-for x in (-1.90, -.70):
-    fixed(f'tool_rack_post_{x}', 'box', [x, -4.10, .65], [.018, .018, .65], '.32 .40 .36 1')
-fixed('tool_rack_base_visual', 'box', [-1.3, -3.82, .004], [.62, .29, .001], '.64 .68 .60 1', contype='0', conaffinity='0')
-fixed('tool_rack_broom_support', 'box', [-1.6, -3.94, .225], [.018, .15, .018], '.32 .40 .36 1')
-
 # 大型封闭式 FDM 打印机，前方留出机器人取件通道。
 printer_pos = [1.98, -1.95, .873]
 fixed('printer_plinth', 'box', [1.98, -1.95, .325], [.55, .47, .325], '.13 .18 .21 1')
@@ -293,9 +258,9 @@ items = [
     {'name': 'desk_cup', 'label': '咖啡杯', 'kind': 'cup', 'area': 'desk', 'pos': [1.56, -.37, .75], 'size': [.025, .045], 'target': [1.93, -.23, .77], 'color': '.36 .52 .61 1'},
     {'name': 'desk_bottle', 'label': '水瓶', 'kind': 'bottle', 'area': 'desk', 'pos': [1.73, -.02, .75], 'size': [.026, .070], 'target': [1.93, .16, .77], 'color': '.43 .60 .52 1'},
     {'name': 'desk_toy', 'label': '积木', 'kind': 'block', 'yaw': -.20, 'area': 'desk', 'pos': [1.59, .29, .75], 'size': [.029, .027, .035], 'target': [1.93, -.03, .77], 'color': '.76 .43 .25 1'},
-    {'name': 'sofa_plush', 'label': '毛绒玩具', 'kind': 'plush', 'area': 'sofa', 'pos': [-2.26, 1.77, .50], 'size': [.040, .065], 'target': [-.16, 1.87, .57], 'color': '.70 .52 .37 1'},
-    {'name': 'sofa_remote', 'label': '遥控器', 'kind': 'remote', 'yaw': -.28, 'area': 'sofa', 'pos': [-1.62, 1.64, .50], 'size': [.075, .025, .012], 'target': [0, 1.90, .57], 'color': '.18 .20 .21 1'},
-    {'name': 'sofa_book', 'label': '口袋书', 'kind': 'book', 'yaw': .22, 'area': 'sofa', 'pos': [-.96, 1.82, .50], 'size': [.080, .035, .020], 'target': [.15, 2.03, .57], 'color': '.50 .40 .63 1'},
+    {'name': 'sofa_plush', 'label': '毛绒玩具', 'kind': 'plush', 'area': 'sofa', 'pos': [-2.26, 1.77, .50], 'size': [.040, .065], 'target': [-.16, 2.15, .57], 'color': '.70 .52 .37 1'},
+    {'name': 'sofa_remote', 'label': '遥控器', 'kind': 'remote', 'yaw': -.28, 'area': 'sofa', 'pos': [-1.62, 1.64, .50], 'size': [.075, .025, .012], 'target': [0, 2.18, .57], 'color': '.18 .20 .21 1'},
+    {'name': 'sofa_book', 'label': '口袋书', 'kind': 'book', 'yaw': .22, 'area': 'sofa', 'pos': [-.96, 1.82, .50], 'size': [.080, .035, .020], 'target': [.15, 2.31, .57], 'color': '.50 .40 .63 1'},
 ]
 items += layout['chores']
 for item in items:
@@ -361,54 +326,6 @@ for item in items:
                     '.75 .28 .22 1' if i == 0 else '.55 .60 .58 1')
     elif item['kind'] == 'book':
         vis(item['name'] + '_pages', 'box', [0, 0, .0265], [.0735, .0315, .0125], '.90 .88 .80 1')
-# Motorized broom holder opens only after bilateral grip confirmation.
-for side, label in ((-1, 'left'), (1, 'right')):
-    rail = ET.SubElement(world, 'body', name=f'broom_stand_{label}', pos=fmt([.98+side*.032, -.85, .45]))
-    ET.SubElement(rail, 'joint', name=f'broom_stand_{label}_joint', type='slide', axis=f'{side} 0 0', range='0 .14', damping='5')
-    geom(rail, f'broom_stand_{label}', 'box', [0,0,0], [.004,.045,.035], '.28 .34 .33 1', mass='.15', friction='.5 .005 .001')
-    for cheek in (-1,1):
-        geom(rail, f'broom_stand_{label}_cheek_{cheek}', 'box', [0,cheek*.029,0], [.024,.004,.035], '.28 .34 .33 1', mass='.03', friction='.5 .005 .001')
-    ET.SubElement(root.find('actuator'), 'general', name=f'act_broom_stand_{label}', joint=f'broom_stand_{label}_joint', gainprm='1000', biasprm='0 -1000 -30', biastype='affine', ctrlrange='0 .14', ctrllimited='true', forcerange='-200 200', forcelimited='true')
-
-fixed('broom_stand_post','box',[.98,-1.025,.225],[.018,.018,.225],'.28 .34 .33 1')
-fixed('broom_stand_mount','box',[.98,-.965,.465],[.085,.06,.015],'.28 .34 .33 1')
-
-# 扫帚是自由刚体，手柄和刷头都参与碰撞。
-broom_pos = [-1.6, -3.6, .026]
-for node in list(world):
-    if node.get('name','').startswith('broom_stand_'):
-        p=list(map(float,node.get('pos','0 0 0').split()));p[0]+=broom_pos[0]-.98;p[1]+=broom_pos[1]+.85;node.set('pos',fmt(p))
-broom = ET.SubElement(world, 'body', name='broom', pos=fmt(broom_pos))
-ET.SubElement(broom, 'freejoint', name='broom_joint')
-geom(broom, 'broom_shaft', 'cylinder', [0, 0, .57], [.012, .54], '.28 .34 .33 1', mass='.13',
-     friction='3 .08 .08', condim='6', solref='.004 1', solimp='.98 .99 .001')
-geom(broom, 'broom_handle', 'cylinder', [0, 0, 1.075], [.024, .048], '.16 .23 .20 1', mass='.035',
-     friction='3 .10 .08', condim='6', solref='.004 1', solimp='.98 .99 .001')
-geom(broom, 'broom_head', 'box', [0, 0, 0], [.12, .02, .025], '.40 .52 .44 1', mass='.18',
-     friction='.25 .003 .0001', condim='3', solref='.010 1')
-ET.SubElement(broom, 'site', name='broom_support', pos='0 0 .78', size='.005', rgba='0 0 0 0')
-ET.SubElement(broom, 'site', name='broom_grip', pos='0 0 1.075', size='.005', rgba='0 0 0 0')
-# 纸屑和碎屑有各自的自由关节及质量。
-debris = []
-for i, (x, y) in enumerate([(.87, -.45), (1.04, -.40), (.94, -.23), (1.09, -.12), (.86, .02), (1.04, .10), (.92, .24), (1.08, .31), (.88, .44), (1.04, .48)]):
-    name = f'debris_{i}'
-    pos = [1.0+(x-.98)*.5, y, .018]
-    b = ET.SubElement(world, 'body', name=name, pos=fmt(pos))
-    ET.SubElement(b, 'freejoint', name=name + '_joint')
-    geom(b, name + '_geom', 'sphere', [0,0,0], [.014+.002*(i%2)], '.82 .73 .54 1' if i%3==0 else '.47 .31 .16 1',mass='.006',friction='.35 .003 .004',condim='6')
-    debris.append({'name': name, 'pos': pos})
-
-for g in root.iter('geom'):
-    if g.get('name', '').startswith('debris_') or g.get('name') == 'broom_head':
-        g.set('solref', '.004 1')
-        g.set('solimp', '.995 .999 .001')
-
-# 仅清扫工具在真实双侧接触后启用握持锁紧，其他物品仍纯接触搬运。
-eq = ET.SubElement(root, 'equality')
-ET.SubElement(eq, 'connect', name='tool_support_lock', body1='left_gripper_link', body2='broom', anchor='0 0 -.0369', active='false', solref='.012 1')
-ET.SubElement(eq, 'weld', name='dustpan_grip_lock', body1='right_gripper_link', body2='dustpan', active='false', solref='.002 1', torquescale='1')
-ET.SubElement(eq, 'weld', name='tool_grip_lock', body1='right_gripper_link', body2='broom', active='false', solref='.002 1', torquescale='1')
-
 ET.indent(root)
 # 按功能区迁移整组家具，几何与物品契约共享相同平移。
 desk_shift = [9., 8.15]
@@ -437,60 +354,6 @@ for item in items:
 printer_pos = rack['pos']
 
 manifest = [{'vfs': 'assets/' + e.get('file'), 'url': '/assets/' + e.get('file')} for e in root.iter('mesh')]
-
-def dual_broom_seed(config):
-    """Calibrate the coupled torso and arm seed; execution still uses online IK."""
-    xml = ET.tostring(root, encoding='unicode').replace('meshdir="assets"', f'meshdir="{PROJECT_ROOT}/assets"')
-    model = mujoco.MjModel.from_xml_string(xml)
-    data = mujoco.MjData(model)
-    base_names = ['base_slide_x', 'base_slide_y', 'base_hinge_z']
-    for name, value in {**config['home'], **config['plans']['broom']['grasp'],
-                        **dict(zip(base_names, config['broom']['base']))}.items():
-        data.qpos[model.joint(name).qposadr] = value
-    names = [f'torso_joint{i}' for i in range(1, 5)] + [f'{side}_arm_joint{i}' for side in ('right', 'left') for i in range(1, 8)]
-    adrs = [int(model.joint(name).qposadr[0]) for name in names]
-    bounds = np.array([model.joint(name).range for name in names])
-    right, left = model.site('grasp_site').id, model.site('left_grasp_site').id
-    upper = np.array(config['broom']['grip'])
-    lower = upper - [0, 0, .295]
-    rotation = np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]])
-    robot_id=model.body('base_link').id
-    hands={model.body('right_gripper_link').id,model.body('left_gripper_link').id}
-    robot_bodies=set();hand_bodies=set()
-    for body in range(1,model.nbody):
-        ancestry=[];parent=body
-        while parent>0:
-            ancestry.append(parent);parent=model.body_parentid[parent]
-        if robot_id in ancestry: robot_bodies.add(body)
-        if hands.intersection(ancestry): hand_bodies.add(body)
-    def collision_depth():
-        depth=0
-        for contact in data.contact:
-            b1,b2=model.geom_bodyid[contact.geom1],model.geom_bodyid[contact.geom2]
-            if (b1 in robot_bodies)==(b2 in robot_bodies): continue
-            if b1 in hand_bodies or b2 in hand_bodies: continue
-            if model.geom_type[contact.geom1]==0 or model.geom_type[contact.geom2]==0: continue
-            depth=max(depth,-contact.dist)
-        return depth
-    def residual(q):
-        data.qpos[adrs] = q
-        mujoco.mj_forward(model, data)
-        return np.r_[8 * (lower - data.site_xpos[left]),
-                     .3 * (rotation - data.site_xmat[left].reshape(3, 3)).ravel(),
-                     8 * (upper - data.site_xpos[right]),
-                     .3 * (rotation - data.site_xmat[right].reshape(3, 3)).ravel(), .01 * q, 30*collision_depth()]
-    rng = np.random.default_rng(4)
-    best = None
-    for attempt in range(8):
-        seed = data.qpos[adrs].copy() if attempt == 0 else rng.uniform(bounds[:, 0] + .001, bounds[:, 1] - .001)
-        result = least_squares(residual, seed, bounds=(bounds[:, 0] + .0001, bounds[:, 1] - .0001), max_nfev=500)
-        score = np.linalg.norm(residual(result.x))
-        if best is None or score < best[0]:
-            best = (score, result.x.copy())
-    residual(best[1])
-    assert max(np.linalg.norm(data.site_xpos[left] - lower), np.linalg.norm(data.site_xpos[right] - upper)) < .004
-    config['broom']['dualSeed'] = dict(zip(names, map(float, best[1])))
-    config['broom'].pop('leftSeed', None)
 
 def chore_seeds(config):
     xml = ET.tostring(root, encoding='unicode').replace('meshdir="assets"', f'meshdir="{PROJECT_ROOT}/assets"')
@@ -532,43 +395,57 @@ def chore_seeds(config):
         assert dist < .004 and angle < .07, (point, base, dist, angle)
         return {n: float(v) for n, v in zip(names, x)}
 
-    item = next(i for i in config['items'] if i.get('room'))
-    pick=np.array(item['pos'])+[0,0,item['graspHeight']]
-    grasp=solve(pick,item['base'])
-    for height in np.linspace(0,.25,9)[1:]: above=solve(pick+[0,0,height],item['base'])
-    for item in config['items']:
-        if item.get('room'):
-            config['plans'][item['name']]={'grasp':grasp,'above':above,'place':grasp,'placeAbove':above}
-    x=start.copy()
-    point=np.array(dustpan_storage)+[0,.503,.87]
-    base=dustpan_storage_base
-    rot=Rotation.from_euler('y',-np.pi/2).as_matrix()
-    grasp=solve(point,base,rot)
-    for height in np.linspace(0,.25,9)[1:]: above=solve(point+[0,0,height],base,rot)
-    config['plans']['dustpan']={'grasp':grasp,'above':above,'place':grasp,'placeAbove':above}
-
-def configure_tools(config):
-    config['broom'].update({'initial':broom_pos,'base':[broom_pos[0]-.67,broom_pos[1],0],
-                            'grip':[broom_pos[0],broom_pos[1],broom_pos[2]+1.075],
-                            'work':[1.0,-.85,.026],'workBase':[.33,-.85,0]})
-    config['dustpan']={'name':'dustpan','storage':dustpan_storage,'work':dustpan_work,
-                       'innerHalfWidth':.128,'innerDepth':.238,'graspHeight':.87,'graspOffset':[0,.503,0],'rotation':[0,0,-1,0,1,0,1,0,0],
-                       'base':dustpan_storage_base,
-                       'workBase':[dustpan_work[0]-.67,dustpan_work[1]+.453,0],'close':.013}
-    config['toolStation']={'name':'阳台工具收纳架','visit':[-1.4,-2.95,0],'bounds':[-1.95,-.65,-4.13,-3.35]}
+    # 六个杯位几何各不相同(推车/洗手台/斗柜/书桌/条案)，抓取种子逐位标定。
+    def worst_pen():
+        worst=0.; hit=''
+        for i in range(d.ncon):
+            c=d.contact[i]
+            n1=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_BODY,int(m.geom_bodyid[c.geom1]))
+            n2=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_BODY,int(m.geom_bodyid[c.geom2]))
+            if not any(n and 'link' in n for n in (n1,n2)): continue
+            if any(n and n.startswith('chore') and not n.endswith('_storage') for n in (n1,n2)): continue
+            if -c.dist>worst:
+                worst=-c.dist
+                hit=f'{n1}×{n2}@({c.pos[0]:.2f},{c.pos[1]:.2f},{c.pos[2]:.2f})'
+        return worst,hit
+    for it in config['items']:
+        if not it.get('room'): continue
+        pick=np.array(it['pos'])+[0,0,it['graspHeight']]
+        grasp=solve(pick,it['base'])
+        for height in np.linspace(0,.25,9)[1:]:
+            above=solve(pick+[0,0,height],it['base'])
+            pen,hit=worst_pen()
+            assert pen<.003, f"杯位 {it['name']} 对准 {height:.2f}m 处机械臂穿模 {pen*100:.1f}cm [{hit}]"
+        # 放置种子在归位站位上单独标定：南向站位若沿用取杯种子，在线求解需扭转 ~90°，杯会在爪中滑移。
+        # 从自然姿态重解，避免继承取杯侧的臂型落入穿模局部极小。
+        x=start.copy()
+        drop=np.array(it['target'])+[0,0,it['graspHeight']]
+        place=solve(drop,it['destBase'])
+        for height in np.linspace(0,.25,9)[1:]:
+            placeAbove=solve(drop+[0,0,height],it['destBase'])
+            pen,hit=worst_pen()
+            assert pen<.003, f"杯位 {it['name']} 归位对准 {height:.2f}m 处机械臂穿模 {pen*100:.1f}cm [{hit}]"
+        config['plans'][it['name']]={'grasp':grasp,'above':above,'place':place,'placeAbove':placeAbove}
 
 def configure_chores(config):
     config['items'] = [i for i in config['items'] if not i.get('room')]
     for generated in items:
         if not generated.get('room'): continue
         item = dict(generated)
-        item['base'] = [item['pos'][0]-.8,item['pos'][1]-.05,0]
-        item['destBase'] = [item['target'][0]-.8,item['target'][1]-.05,0]
+        # 杯位回归真实家具后，站位由布局显式给出；缺省时退回 +x 0.8m 惯例。
+        # 站位第三分量是期望偏航(弧度)，缺省 0=朝东；南向站位(门边条案)显式给 -pi/2。
+        item['base'] = (list(item['base'])+[0])[:3] if 'base' in item else [item['pos'][0]-.8,item['pos'][1]-.05,0]
+        item['destBase'] = (list(item['destBase'])+[0])[:3] if 'destBase' in item else [item['target'][0]-.8,item['target'][1]-.05,0]
         item['close'] = .013
         config['items'].append(item)
     chore_seeds(config)
 
-# 重建几何时保留工具标定，并重算家务物品的自然抓取计划。
+def stance_for(area, dest):
+    # 站位由归位点与家具朝向推出：桌/打印区面向 +x，其余(收纳篮)从南侧正对，偏航 pi/2 朝西。
+    # x 下限 -0.05：篮位北移后站位若随目标西偏，间隙环(半径 .28)会撞上沙发东扶手(x=-0.35)导致 A* 无解。
+    return [1.04 if area == 'desk' else .92, max(dest[1] - .05, 1.55), 0] if area in ('desk', 'printer') else [max(dest[0] - .08, -.05), dest[1] - .78, np.pi / 2]
+
+# 重建几何时保留打印机标定，并重算家务物品的自然抓取计划。
 if '--scene-only' in sys.argv:
     config = json.loads((OUT / 'poses.json').read_text())
     previous=config['printer']['rack']['pos']
@@ -582,103 +459,41 @@ if '--scene-only' in sys.argv:
     for item in config['items']:
         generated=next(i for i in items if i['name']==item['name'])
         delta=[generated['pos'][k]-item['pos'][k] for k in range(3)]
-        item['base']=[v+(delta[k] if k<2 else 0) for k,v in enumerate(item['base'])]
+        # 站位不再随位移动差值：杯位迁入真实家具后由布局直接给定。
+        item['base']=(list(generated['base'])+[0])[:3] if 'base' in generated else [v+(delta[k] if k<2 else 0) for k,v in enumerate(item['base'])]
+        # 归位站位同样由公式从新归位点重算，避免落到 +x 0.8m 惯例(会把站位推进沙发)。
+        item['destBase']=stance_for(generated['area'], generated['target'])
         item['pos']=generated['pos']
         item['target']=generated['target']
         item['graspHeight']=generated['graspHeight']
         if 'rotation' in generated:
             item['rotation']=generated['rotation']
 
-    configure_tools(config)
     configure_chores(config)
-    dual_broom_seed(config)
     calibrate_household_plans(config, ET.tostring(root, encoding='unicode').replace('meshdir="assets"', f'meshdir="{PROJECT_ROOT}/assets"'))
     config['layout'] = layout
-    config['debris'] = debris
     (OUT / 'home.xml').write_text(ET.tostring(root, encoding='unicode'))
     (OUT / 'assets.json').write_text(json.dumps(manifest, indent=2))
     (OUT / 'poses.json').write_text(json.dumps(config, indent=2, ensure_ascii=False))
     print('Generated scene; calibrated upright household grasp plans')
     sys.exit(0)
 
-# 针对本场景解完整躯干与右臂 IK，左臂保持安全收拢。
+# 构建后自检：解析模型以输出自由度与几何数量。
 xml = ET.tostring(root, encoding='unicode').replace('meshdir="assets"', f'meshdir="{PROJECT_ROOT}/assets"')
 m = mujoco.MjModel.from_xml_string(xml)
-d = mujoco.MjData(m)
-for n, q in HOME_QPOS_BY_JOINT.items():
-    d.qpos[m.joint(n).qposadr] = q
-names = [f'torso_joint{i}' for i in range(1, 5)] + [f'right_arm_joint{i}' for i in range(1, 8)]
-adrs = [int(m.joint(n).qposadr[0]) for n in names]
-bounds = np.array([m.joint(n).range for n in names])
-site = m.site('grasp_site').id
-home = d.qpos[adrs].copy()
-x = home.copy()
-
-
-def solve(point, base, rot=None):
-    global x
-    for n, q in zip(('base_slide_x', 'base_slide_y', 'base_hinge_z'), base):
-        d.qpos[m.joint(n).qposadr] = q
-    desired = np.eye(3) if rot is None else rot
-    anchor = x.copy()
-    # 姿态正则约束避免不必要地扭转躯干；允许弯腰够到沙发坐垫。
-    weights = np.array([.018, .018, .018, .004] + [.003] * 7)
-
-    def error(q):
-        d.qpos[adrs] = q
-        mujoco.mj_forward(m, d)
-        r = Rotation.from_matrix(desired.T @ d.site_xmat[site].reshape(3, 3)).as_rotvec()
-        return np.r_[9 * (d.site_xpos[site] - point), r, weights * (q - anchor), .025 * (q[:3] - home[:3])]
-
-    # 求解器偶发停滞在新版 scipy 上：确定性扰动重启，取残差最小解，不通过即报错。
-    rng = np.random.default_rng(7)
-    best = None
-    seed = x.copy()
-    for attempt in range(4):
-        result = least_squares(error, seed, bounds=(bounds[:, 0] + 1e-4, bounds[:, 1] - 1e-4), max_nfev=1200)
-        res = error(result.x)
-        score = np.linalg.norm(res)
-        if best is None or score < best[0]:
-            best = (score, result.x.copy())
-        if np.linalg.norm(res[:3]) / 9 < .0035 and np.linalg.norm(res[3:6]) < .06:
-            break
-        seed = np.clip(anchor + rng.uniform(-.5, .5, len(anchor)), bounds[:, 0] + 1e-3, bounds[:, 1] - 1e-3)
-    x = best[1]
-    error(x)
-    dist = np.linalg.norm(d.site_xpos[site] - point)
-    angle = np.linalg.norm(Rotation.from_matrix(desired.T @ d.site_xmat[site].reshape(3, 3)).as_rotvec())
-    assert dist < .004 and angle < .07, (point, base, dist, angle)
-    return {n: float(v) for n, v in zip(names, x)}
-
 
 # Household plans are calibrated below from an upright reference, not the legacy bent pose.
 plans = {}
 for item in [i for i in items if not i.get('room')] + [rack]:
     p, dest = np.array(item['pos']), np.array(item['target'])
     item['base'] = [p[0] - 1.06 if item['area'] == 'printer' else .92, p[1] - .05, 0] if item['area'] in ('desk', 'printer') else [p[0] - .05, min(p[1] - .70, 1.05), np.pi / 2]
-    item['destBase'] = [1.04 if item['area'] == 'desk' else .92, max(dest[1] - .05, 1.55), 0] if item['area'] in ('desk', 'printer') else [dest[0] - .08, dest[1] - .78, np.pi / 2]
+    item['destBase'] = stance_for(item['area'], dest)
     item['close'] = item.get('close', max(.001, item['size'][0 if len(item['size']) == 2 else 1] - .012))
 
-x = home.copy()
-broom_base = [.31, -.85, 0]
-broom_grip = [.98, -.85, 1.101]
-rot = Rotation.from_euler('y', -np.pi / 2).as_matrix()
-broom_grasp = solve(broom_grip, broom_base, rot)
-broom_lift = [solve(np.array(broom_grip) + [0, 0, t * .189], broom_base, rot) for t in np.linspace(0, 1, 9)[1:]]
-broom_above = broom_lift[-1]
-broom_down_path = [solve([.98, -.85, 1.29 - t * .190], broom_base, rot) for t in np.linspace(0, 1, 9)[1:]]
-broom_down = broom_down_path[-1]
-broom_retreat = [solve([.98 - t * .24, -.85, 1.101], broom_base, rot) for t in np.linspace(0, 1, 9)[1:]]
-plans['broom'] = {'retreatPath': broom_retreat, 'grasp': broom_grasp, 'above': broom_above, 'down': broom_down,
-                  'liftPath': broom_lift, 'downPath': broom_down_path,
-                  'raisePath': list(reversed(broom_down_path[:-1])) + [broom_above]}
-config = {'layout': layout, 'home': HOME_QPOS_BY_JOINT, 'startBase': [0, -.60, 0], 'items': items, 'debris': debris,
+config = {'layout': layout, 'home': HOME_QPOS_BY_JOINT, 'startBase': [0, -.60, 0], 'items': items,
           'printer': {'rack': rack, 'printSeconds': 16, 'coolSeconds': 3},
-          'dustpan': {'storage': dustpan_storage, 'work': dustpan_work, 'innerHalfWidth': .128, 'innerDepth': .238},
-          'plans': plans, 'toolGripAssist': True, 'broom': {'base': broom_base, 'initial': broom_pos, 'grip': broom_grip}}
-configure_tools(config)
+          'plans': plans}
 configure_chores(config)
-dual_broom_seed(config)
 calibrate_household_plans(config, xml)
 (OUT / 'home.xml').write_text(ET.tostring(root, encoding='unicode'))
 (OUT / 'assets.json').write_text(json.dumps(manifest, indent=2))

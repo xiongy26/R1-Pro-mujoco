@@ -54,7 +54,7 @@ for name, (az, el, d, t) in views.items():
     look_at(az, el, d, t, name)
 
 # ---- static-geom AABB overlap audit ----
-SKIP_PREFIX = ('floor', 'room_floor', 'hall_floor', 'rug', 'cleaning_dock')
+SKIP_PREFIX = ('floor', 'room_floor', 'hall_floor', 'rug')
 # intentional parent-child nesting pairs (child supported by parent)
 ALLOWED = set()
 def is_allowed(a, b):
@@ -69,7 +69,7 @@ def is_allowed(a, b):
                  ('shower_tray', 'shower_arm'), ('printer_plinth', 'printer'), ('printer_bed', 'printer_rail'), ('plinth', 'printer_column'),
                  ('desk', 'desk_leg'), ('table_top', 'table_leg'), ('coffee_top', 'coffee_leg'),
                  ('side_table_top', 'side_table_leg'), ('shelf_table_top', 'shelf_table_leg'),
-                 ('chore', 'chore'), ('_top', '_leg'), ('_base', '_top'), ('broom_stand', 'broom_stand'),
+                 ('chore', 'chore'), ('_top', '_leg'), ('_base', '_top'),
                  ('baserail', 'cabinet'), ('cabinet', 'worktop'), ('kick', 'counter'), ('wardrobe', 'wardrobe'),
                  ('bed_', 'pillow'), ('duvet', 'pillow'),
                  ('worktop', 'kitchen_tap'), ('desk_top', 'desk_leg'), ('bedroom_desk', 'bedroom_desk_leg'),

@@ -40,22 +40,11 @@ with sync_playwright() as p:
     page.click('#reset')
     page.evaluate('__home.pause(true)')
     assert page.evaluate('__home.sim.state.visitedRooms.length') == 0
-    page.click('[data-task="sweep"]')
-    page.click('#start')
-    page.evaluate('__home.pause(true)')
-    sweep = page.evaluate('''()=>{
-      const s=__home.sim;
-      for(let i=0;i<200000 && s.state.running && s.state.twoHandSweep.dualGripSeconds<2;i++)s.step();
-      __home.drive(0);return s.state;
-    }''')
-    assert not sweep['error'] and sweep['twoHandSweep']['dualGripSeconds'] >= 2, sweep
-    page.wait_for_timeout(300)
-    page.screenshot(path=str(ROOT / 'evidence/two-hand-sweep/sweeping.png'))
     page.set_viewport_size({'width': 390, 'height': 844})
     page.wait_for_timeout(300)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.screenshot(path=str(OUT / 'mobile.png'), full_page=True)
     assert not errors, errors
-    (OUT / 'browser.json').write_text(json.dumps({'tour': state, 'sweep': sweep, 'errors': errors}, ensure_ascii=False, indent=2))
+    (OUT / 'browser.json').write_text(json.dumps({'tour': state, 'errors': errors}, ensure_ascii=False, indent=2))
     browser.close()
-    print('PASS: complete eight-area browser tour, dual-hand sweep rendering, room views, reset, mobile and no page errors')
+    print('PASS: complete eight-area browser tour, room views, reset, mobile and no page errors')

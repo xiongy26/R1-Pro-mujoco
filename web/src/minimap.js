@@ -28,7 +28,6 @@ export function createMinimap(container, sim, onNavigate = () => {}) {
     ctx.save();ctx.beginPath();ctx.rect(ox,oy,(bounds[1]-bounds[0])*scale,(bounds[3]-bounds[2])*scale);ctx.clip();
     ctx.font='9px system-ui';ctx.fillStyle='#617663';ctx.textAlign='center';
     for(const room of sim.config.layout.rooms){const b=room.bounds,p=point([(b[0]+b[1])/2,(b[2]+b[3])/2]);ctx.fillText(room.name,...p);}
-    const dock=point(sim.config.toolStation.visit);ctx.fillStyle='#ad783b';ctx.fillText('工具区',...dock);
     const home=point(sim.config.startBase);ctx.fillStyle='#406ca2';ctx.fillText('待命区',home[0],home[1]+11);
     ctx.textAlign='left';
     ctx.strokeStyle='#e3eadf';ctx.lineWidth=.7;

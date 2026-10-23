@@ -20,11 +20,11 @@ try {
   checkRest();
   for(let i=0;i<1000;i++)sim.step();
   checkRest();
-  for(const mode of ['desk','sofa','print','home','tour','sweep','tools']) {
+  for(const mode of ['desk','sofa','print','home','tour']) {
     sim.start(mode,{shelfAvailable:true});
     checkRest();
     sim.reset();
     checkRest();
   }
-  console.log('PASS: 初始及稳定待命躯干直立、双手低于肩部；7 类任务启动/重置保持自然姿态');
+  console.log('PASS: 初始及稳定待命躯干直立、双手低于肩部；5 类任务启动/重置保持自然姿态');
 } finally {sim.dispose();}

@@ -92,7 +92,6 @@ export function createViewer(container, sim) {
   function cylinder(radius, length) {
     const g = new THREE.CylinderGeometry(radius, radius, length, 24); g.rotateX(Math.PI / 2); return g;
   }
-  const details = new Map();
   for (let i = 0; i < m.ngeom; i++) {
     if (m.geom_group[i] === 3 || m.geom_rgba[i * 4 + 3] === 0) continue;
     const name = mjName('GEOM', i);
@@ -115,27 +114,12 @@ export function createViewer(container, sim) {
     if (t === 7) mat.metalness = .13;
     if (rgba[3] < 1) { mat.transparent = true; mat.opacity = rgba[3]; mat.depthWrite = false; }
     const mesh = new THREE.Mesh(g, mat); mesh.castShadow = t !== 0; mesh.receiveShadow = true;
-    mesh.matrixAutoUpdate = false; scene.add(mesh); meshes[i] = mesh; details.set(name, mesh);
+    mesh.matrixAutoUpdate = false; scene.add(mesh); meshes[i] = mesh;
   }
   function mjName(type, id) { return sim.mj.mj_id2name(m, sim.mj.mjtObj['mjOBJ_' + type].value, id) || ''; }
 
   // 杯 / 瓶 / 积木 / 毛绒 / 遥控器 / 书本的外观由模型内网格与几何细节直接还原，
-  // 不再用浏览器端贴片补形；这里只保留扫帚等未建模细节的追随装饰。
-  const shaft = details.get('broom_shaft');
-  const toolHandle = details.get('broom_handle');
-  for (let z = -.04; z <= .04; z += .008) deco(new THREE.TorusGeometry(.0242, .0012, 5, 24), 0x405147, [0, 0, z], toolHandle);
-  for (let z of [.48, .50, .52]) deco(cylinder(.013, .014), 0xa5b1a1, [0, 0, z], shaft);
-  const brush = details.get('broom_head');
-  brush.geometry = roundedBox(.24, .04, .022, .008); brush.geometry.translate(0, 0, .014);
-  const fibers = new THREE.InstancedMesh(cylinder(.0015, .032), material(0x596c48), 208);
-  fibers.castShadow = false;
-  const fiberMatrix = new THREE.Matrix4();
-  let fiberCount = 0;
-  for (let x = -.11; x < .111; x += .007) for (const y of [-.014, -.005, .005, .014]) {
-    fiberMatrix.makeTranslation(x, y, -.008); fibers.setMatrixAt(fiberCount++, fiberMatrix);
-  }
-  fibers.count = fiberCount; brush.add(fibers);
-
+  // 不再用浏览器端贴片补形。
 
   for (const x of [-2.54, -1.97]) {
     const pillow = deco(roundedBox(.37, .13, .36, .07), x < -2.4 ? 0xc6b591 : 0x7e978c, [x, 2.20, .70], scene, fabric);
@@ -174,13 +158,6 @@ export function createViewer(container, sim) {
     const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),depthTest:false,transparent:true}));
     const b=room.bounds;label.position.set((b[0]+b[1])/2,b[2]+.35,.12);label.scale.set(1.3,.245,1);scene.add(label);mapLabels.push(label);
   }
-  {
-    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
-    const ctx=canvas.getContext('2d');ctx.fillStyle='#edf2e8ed';ctx.fillRect(0,0,512,96);
-    ctx.font='bold 38px sans-serif';ctx.fillStyle='#355944';ctx.textAlign='center';ctx.fillText('阳台工具收纳架',256,62);
-    const label=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),depthTest:false,transparent:true}));
-    label.position.set(-1.3,-3.95,.1);label.scale.set(1.8,.34,1);scene.add(label);mapLabels.push(label);
-  }
   // 阳台外沿用玻璃栏板和金属扶手呈现，底层碰撞墙仍约束通行。
   deco(roundedBox(7.4, .035, .035, .008), 0x657879, [.7, -4.2, 1.1]);
   for (const x of [-2.9, -1.1, .7, 2.5, 4.3]) deco(roundedBox(.025, .025, 1.1, .005), 0x657879, [x, -4.2, .55]);
@@ -197,7 +174,6 @@ export function createViewer(container, sim) {
     const presets = {
       overview: [[18, -16, 19], [5.3, 3.15, .25]],
       balcony: [[.7, -.1, 7.5], [.7, -3.45, .3]],
-      sweep: [[3.25, -2.65, 3], [.25, 0, .85]],
       table: [[3.7, -2.6, 3.0], [1.70, .50, .90]],
       printer: [[-.1, -4.3, 2.7], [1.95, -1.90, 1.10]],
       sofa: [[.8, -2.6, 2.8], [-1.3, 1.65, .75]],
