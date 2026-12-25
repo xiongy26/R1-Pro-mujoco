@@ -720,7 +720,8 @@
       "color": ".28 .60 .63 1",
       "halfHeight": 0.045,
       "graspHeight": 0.058,
-      "close": 0.013
+      "close": 0.013,
+      "approachHeight": 0.25
     },
     {
       "name": "chore_bath_a",
@@ -755,7 +756,8 @@
       "color": ".28 .60 .63 1",
       "halfHeight": 0.045,
       "graspHeight": 0.058,
-      "close": 0.013
+      "close": 0.013,
+      "approachHeight": 0.25
     },
     {
       "name": "chore_bath_b",
@@ -790,7 +792,8 @@
       "color": ".28 .60 .63 1",
       "halfHeight": 0.045,
       "graspHeight": 0.058,
-      "close": 0.013
+      "close": 0.013,
+      "approachHeight": 0.25
     },
     {
       "name": "chore_bed_a",
@@ -825,7 +828,8 @@
       "color": ".28 .60 .63 1",
       "halfHeight": 0.045,
       "graspHeight": 0.058,
-      "close": 0.013
+      "close": 0.013,
+      "approachHeight": 0.25
     },
     {
       "name": "chore_bed_b",
@@ -860,7 +864,8 @@
       "color": ".28 .60 .63 1",
       "halfHeight": 0.045,
       "graspHeight": 0.058,
-      "close": 0.013
+      "close": 0.013,
+      "approachHeight": 0.25
     },
     {
       "name": "chore_bed_c",
@@ -895,7 +900,8 @@
       "color": ".28 .60 .63 1",
       "halfHeight": 0.045,
       "graspHeight": 0.058,
-      "close": 0.013
+      "close": 0.013,
+      "approachHeight": 0.25
     }
   ],
   "printer": {

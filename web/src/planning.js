@@ -1,3 +1,12 @@
+// Binary min-heap keyed by the second tuple element; keeps A* expansion O(log n)
+// instead of sorting the whole open list on every pop.
+class MinHeap {
+  constructor(){this.a=[];}
+  get size(){return this.a.length;}
+  push(x){const a=this.a;a.push(x);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(a[p][0]<=a[i][0])break;[a[p],a[i]]=[a[i],a[p]];i=p;}}
+  pop(){const a=this.a;if(!a.length)return null;const top=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<a.length&&a[l][0]<a[m][0])m=l;if(r<a.length&&a[r][0]<a[m][0])m=r;if(m===i)break;[a[m],a[i]]=[a[i],a[m]];i=m;}}return top;}
+}
+
 // Online occupancy planning from a sensor snapshot; no scene-specific waypoints.
 export function planPath(start, goal, obstacles, radius = .28, resolution = .08, bounds = [-2.9,3.7,-2.7,2.7]) {
   const lo = [bounds[0],bounds[2]], hi = [bounds[1],bounds[3]];
@@ -8,18 +17,19 @@ export function planPath(start, goal, obstacles, radius = .28, resolution = .08,
   if (clear(start,goal)) return [start,goal];
   const cell=p=>p.map((v,k)=>Math.round((v-lo[k])/resolution));
   const point=c=>c.map((v,k)=>lo[k]+v*resolution), key=c=>c.join(',');
-  const s=cell(start), g=cell(goal), open=[s], costs=new Map([[key(s),0]]), parents=new Map(), closed=new Set();
+  const s=cell(start), g=cell(goal), open=new MinHeap(), costs=new Map([[key(s),0]]), parents=new Map(), closed=new Set();
+  open.push([Math.hypot(s[0]-g[0],s[1]-g[1]),s]);
   let end=null;
-  while(open.length) {
-    open.sort((a,b)=>costs.get(key(b))+Math.hypot(b[0]-g[0],b[1]-g[1])-costs.get(key(a))-Math.hypot(a[0]-g[0],a[1]-g[1]));
-    const c=open.pop(), ck=key(c); if(closed.has(ck)) continue; closed.add(ck);
+  while(open.size) {
+    const entry=open.pop(), c=entry[1], ck=key(c);
+    if(closed.has(ck)) continue; closed.add(ck);
     if(c[0]===g[0] && c[1]===g[1]) {end=c;break;}
     for(let x=-1;x<=1;x++) for(let y=-1;y<=1;y++) {
       if(!x&&!y) continue;
       const n=[c[0]+x,c[1]+y], p=point(n), nk=key(n);
       if(p.some((v,k)=>v<lo[k]||v>hi[k]) || closed.has(nk) || !clear(point(c),p)) continue;
       const cost=costs.get(ck)+Math.hypot(x,y);
-      if(cost<(costs.get(nk)??Infinity)){costs.set(nk,cost);parents.set(nk,c);open.push(n);}
+      if(cost<(costs.get(nk)??Infinity)){costs.set(nk,cost);parents.set(nk,c);open.push([cost+Math.hypot(n[0]-g[0],n[1]-g[1]),n]);}
     }
   }
   if(!end) return resolution>.04 ? planPath(start,goal,obstacles,radius,.04,bounds) : null;

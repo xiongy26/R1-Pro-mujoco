@@ -437,6 +437,9 @@ def configure_chores(config):
         item['base'] = (list(item['base'])+[0])[:3] if 'base' in item else [item['pos'][0]-.8,item['pos'][1]-.05,0]
         item['destBase'] = (list(item['destBase'])+[0])[:3] if 'destBase' in item else [item['target'][0]-.8,item['target'][1]-.05,0]
         item['close'] = .013
+        # 房间杯也使用自然抬升/实测暖启动；缺少该字段会让运行时退回 1.2m 抬臂支路，
+        # 随后 IK 由移动关节插值硬种子，易跳到另一关节分支（对准阶段下探/超调）。
+        item['approachHeight'] = .25
         config['items'].append(item)
     chore_seeds(config)
 

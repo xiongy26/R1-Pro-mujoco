@@ -171,8 +171,7 @@ export async function createSimulation(read, onProgress = () => {}) {
     if (area === 'sofa') navigation('绕过茶几，进入沙发前通道', [0, .96, 0], 7);
     for (const item of config.items.filter(x => x.area === area && !completed.includes(x.name))) {
       const liftHeight=item.approachHeight ?? (item.room?.25:.42);
-      add('收拢双臂，准备靠近物品',3,travelPose());
-      navigation(`靠近${item.room ? config.layout.rooms.find(r=>r.id===item.room).name : area === 'desk' ? '桌面' : '沙发'}上的${item.label}`, item.base, 6);
+      navigation(`靠近${item.room ? config.layout.rooms.find(r=>r.id===item.room).name : area === 'desk' ? '桌面' : '沙发'}上的${item.label}`, item.base, 4);
       sequence.at(-1).goalObject=item;
       // Keep the arms folded throughout empty travel; reach only after the base has stopped.
       add('到位后抬臂，避开物品和家具',3,grip(.05),{cartesian:{item,raise:true},object:item.name});
@@ -182,7 +181,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       cart(`提起${item.label}`,4,item,false,liftHeight,{carrying:true, fixedPick:true});
       add('确认物品抓稳', 1.2, {}, { carrying: true, check: 'lift' });
       if (item.destBase) {
-        navigation(`将${item.label}搬向${item.room ? '房间收纳台' : area === 'desk' ? '打印置物架' : '收纳篮'}`, item.destBase, 10);
+        navigation(`将${item.label}搬向${item.room ? '房间收纳台' : area === 'desk' ? '打印置物架' : '收纳篮'}`, item.destBase, 4);
         sequence.at(-1).carrying = true;
       }
       cart(item.room ? '对准房间收纳台' : area === 'desk' ? '移向打印置物架' : '对准收纳篮',6,item,true,item.placeClearance??.3,{carrying:true});
@@ -193,7 +192,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       add('收臂，准备下一件', 4, travelPose());
       if(item.room) add(item.label+'已归位',1,{}, {visitRoom:item.room});
     }
-    if(!config.layout.rooms.some(r=>r.id===area)) navigation('整理完成，返回待命区', config.startBase, 8);
+    if(!config.layout.rooms.some(r=>r.id===area)) navigation('整理完成，返回待命区', config.startBase, 4);
   }
 
   function travelPose() {
@@ -227,10 +226,12 @@ export async function createSimulation(read, onProgress = () => {}) {
       index=-1;elapsed=0;error='';active=null;itemLift=itemHold=0;nominalBase=readBase();
     } else {reset(!!options.shelfAvailable);nominalBase=config.startBase.slice();}
     replans=0;sensorSamples=0;mapSignature=''; lastSense=-1; trackingError=0; mode = selected; sequence = [];
+    // 整段任务只收臂一次；后续物品/房间的收臂阶段已保持行进姿态，重复收臂只是空等。
+    if (['home','desk','sofa','all'].includes(mode)) add('收拢双臂，准备靠近物品',3,travelPose());
     if (mode === 'tour') buildTour();
     if (mode === 'home') {
       for(const room of ['kitchen','bath_a','bath_b','bed_c','bed_b','bed_a']) buildTidy(room);
-      navigation('六个房间整理完成，返回客厅',config.startBase,8);
+      navigation('六个房间整理完成，返回客厅',config.startBase,4);
     }
     if (['print', 'desk', 'all'].includes(mode)) ensureShelf();
     if (mode === 'desk' || mode === 'all') buildTidy('desk');
@@ -264,6 +265,11 @@ export async function createSimulation(read, onProgress = () => {}) {
   }
 
   function next() {
+    const previous = sequence[index];
+    // 空载导航结束后把底座目标钉在实测位姿：否则残余前引/积分会让底座在抬臂时继续爬行，
+    // 房间杯的标定站位被带偏，暖启动 IK 可能在洗手台/柜体边缘穿模。搬运导航不冻结，
+    // 让底座在放置对准期间继续收敛到标定的 destBase。
+    if (previous?.navigation && !previous.carrying) for (const n of ['base_slide_x','base_slide_y','base_hinge_z']) targets[n] = data.qpos[joints[n].q];
     index++; elapsed = 0; from = { ...targets }; settled = 0; route = []; lastSense = -1;mapSignature='';
     if (index >= sequence.length) { running = false; status = '完成'; active = null; return; }
     let stage = sequence[index];
@@ -404,7 +410,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       const offset=item.graspOffset ?? [0,0,0];
       const b=readBase(),forward=[Math.cos(b[2]),Math.sin(b[2])];
       const reach=forward.reduce((v,f,k)=>v+f*(cartStart[k]-b[k]),0),advance=Math.max(0,.15-reach);
-      const naturalRaise=c.raise && item.approachHeight!==undefined;
+      const naturalRaise=c.raise && (item.approachHeight!==undefined || item.room);
       const raised=naturalRaise ? [cartStart[0]+forward[0]*advance,cartStart[1]+forward[1]*advance,Math.max(cartStart[2]+.08,point[2]+item.graspHeight+.18)] : [cartStart[0],cartStart[1],Math.max(cartStart[2]+.2,1.2,point[2]+item.graspHeight+.5)];
       const final=c.raise ? raised : point.map((v,k)=>v+offset[k]+(k===2?item.graspHeight+c.height:0));
       if(c.destination && item.area==='sofa') final[2]=item.target[2]+item.graspHeight+(item.releaseClearance??.04)+c.height;
@@ -458,7 +464,7 @@ export async function createSimulation(read, onProgress = () => {}) {
     if(stage.cartesian && !stage.retract) {
       const c=stage.cartesian, p=config.plans[c.item.name];
       const seed=c.destination ? (c.height ? (p.placeAbove??p.above) : (p.place??p.grasp)) : (c.raise || c.height ? p.above : p.grasp);
-      if(c.item.approachHeight!==undefined) {
+      if(!(c.item.room && c.destination) && (c.item.approachHeight!==undefined || c.item.room)) {
         // Warm-start from measured joints. A weak posture objective selects a natural
         // solution without sweeping through the furniture along joint interpolation.
         postureReference=solvingNames.map(n=>from[n]+(seed[n]-from[n])*blend);
@@ -503,7 +509,7 @@ export async function createSimulation(read, onProgress = () => {}) {
           replans++;
           if(!route) { const nearby=observed.filter(o=>[current,stage.navigation].some(p=>Math.hypot(Math.max(0,Math.abs(p[0]-o.x)-o.hx),Math.max(0,Math.abs(p[1]-o.y)-o.hy))<.30)).map(o=>Number.isInteger(o.id) && o.id>=0 && o.id<model.ngeom ? (mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,o.id)||'模型障碍') : '外部障碍'); return fail('实时规划停止：目标或通道被障碍占据 '+(nearby.join('、') || lastCollision?.join(' / ') || '路径无法通过')); }
           }
-          if(route && !stage.timeout){const length=route.slice(1).reduce((d,p,i)=>d+Math.hypot(p[0]-route[i][0],p[1]-route[i][1]),0);stage.timeout=Math.min(180,Math.max(stage.duration+30,length/(stage.carrying?.12:.18)*1.8+10));}
+          if(route && !stage.timeout){const length=route.slice(1).reduce((d,p,i)=>d+Math.hypot(p[0]-route[i][0],p[1]-route[i][1]),0);stage.timeout=Math.min(180,Math.max(stage.duration+30,length/(stage.carrying?.15:.22)*1.8+10));}
           mapSignature=signature;
         }
         if(stage.cartesian || stage.navigation && stage.carrying) { try {
@@ -524,7 +530,7 @@ export async function createSimulation(read, onProgress = () => {}) {
       if(stage.navigation && route?.length) {
         const current=readBase(), waypoint=route[1] ?? stage.navigation;
         const d=Math.hypot(waypoint[0]-current[0],waypoint[1]-current[1]);
-        const speed=stage.carrying?.12:.18;
+        const speed=stage.carrying?.15:.22;
         for(const [k,n] of ['base_slide_x','base_slide_y'].entries()) {
           const e=waypoint[k]-current[k];baseIntegral[k]=Math.max(-.12,Math.min(.12,baseIntegral[k]+(e/Math.max(d,.001)*Math.min(speed,d*2)-data.qvel[joints[n].v])*model.opt.timestep*.4));
           targets[n]=current[k]+e*Math.min(1,speed*.15/Math.max(d,.001))+baseIntegral[k];
